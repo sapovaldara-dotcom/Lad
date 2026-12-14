@@ -40,7 +40,7 @@ jobs:
         run: |
           F=$(node -p "const p=require('@capacitor/core/package.json'); require('path').join(require('path').dirname(require.resolve('@capacitor/core/package.json')), p.unpkg || 'dist/capacitor.js')")
           cp "$F" web/capacitor.js
-          echo "{\"n\":$RUN,\"src\":\"$SRC\",\"sc\":1}" > web/build.json
+          echo "{\"n\":$RUN,\"src\":\"$SRC\",\"sc\":1,\"nb\":1}" > web/build.json
           cat web/build.json
 
       - name: Створити Android-проєкт
@@ -51,6 +51,7 @@ jobs:
           RUN: ${{ github.run_number }}
         run: |
           cp -r android-res/* android/app/src/main/res/
+          mkdir -p android/app/src/main/java/ua/lad/app && cp android-src/*.java android/app/src/main/java/ua/lad/app/
           find android/app/src/main/res -name splash.png -path '*land*' -exec cp splash/splash-land.png {} \;
           find android/app/src/main/res -name splash.png ! -path '*land*' -exec cp splash/splash-port.png {} \;
           python3 - <<'PY'
@@ -61,6 +62,13 @@ jobs:
           perms = ['POST_NOTIFICATIONS', 'SCHEDULE_EXACT_ALARM', 'USE_EXACT_ALARM', 'RECEIVE_BOOT_COMPLETED', 'WAKE_LOCK']
           add = ''.join('    <uses-permission android:name="android.permission.%s" />\n' % p for p in perms if 'permission.%s"' % p not in s)
           s = s.replace('</manifest>', add + '</manifest>', 1)
+          if 'LadNotifService' not in s:
+              svc = '\n        <service android:name=".LadNotifService" android:label="Лад: оплати з банку" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">\n            <intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter>\n        </service>\n'
+              s = s.replace('</application>', svc + '    </application>', 1)
+          if 'android.intent.action.SEND' not in s:
+              share = '\n            <intent-filter>\n                <action android:name="android.intent.action.SEND" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <data android:mimeType="text/plain" />\n            </intent-filter>\n        '
+              s = s.replace('</activity>', share + '</activity>', 1)
+          assert 'LadNotifService' in s and 'android.intent.action.SEND' in s, 'manifest patch failed'
           if 'android.app.shortcuts' not in s:
               s = s.replace('</activity>', '    <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />\n        </activity>', 1)
           assert 'android.app.shortcuts' in s, 'shortcuts meta-data not added'
