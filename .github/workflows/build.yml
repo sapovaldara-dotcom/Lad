@@ -1,0 +1,116 @@
+name: Зібрати Лад
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lad-build
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Взяти файли
+        uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Встановити Capacitor
+        run: npm install --no-audit --no-fund
+
+      - name: Підготувати вебчастину
+        env:
+          RUN: ${{ github.run_number }}
+          SRC: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/web/
+        run: |
+          F=$(node -p "const p=require('@capacitor/core/package.json'); require('path').join(require('path').dirname(require.resolve('@capacitor/core/package.json')), p.unpkg || 'dist/capacitor.js')")
+          cp "$F" web/capacitor.js
+          echo "{\"n\":$RUN,\"src\":\"$SRC\"}" > web/build.json
+          cat web/build.json
+
+      - name: Створити Android-проєкт
+        run: npx cap add android
+
+      - name: Іконки, сповіщення, підпис
+        env:
+          RUN: ${{ github.run_number }}
+        run: |
+          cp -r android-res/* android/app/src/main/res/
+          find android/app/src/main/res -name splash.png -path '*land*' -exec cp splash/splash-land.png {} \;
+          find android/app/src/main/res -name splash.png ! -path '*land*' -exec cp splash/splash-port.png {} \;
+          python3 - <<'PY'
+          import os, re
+          run = os.environ['RUN']
+          m = 'android/app/src/main/AndroidManifest.xml'
+          s = open(m).read()
+          perms = ['POST_NOTIFICATIONS', 'SCHEDULE_EXACT_ALARM', 'USE_EXACT_ALARM', 'RECEIVE_BOOT_COMPLETED', 'WAKE_LOCK']
+          add = ''.join('    <uses-permission android:name="android.permission.%s" />\n' % p for p in perms if 'permission.%s"' % p not in s)
+          s = s.replace('</manifest>', add + '</manifest>', 1)
+          open(m, 'w').write(s)
+          g = 'android/app/build.gradle'
+          s = open(g).read()
+          s = re.sub(r'versionCode \d+', 'versionCode ' + run, s)
+          s = re.sub(r'versionName "[^"]*"', 'versionName "1.%s"' % run, s)
+          s += '''
+          android {
+              signingConfigs {
+                  lad {
+                      storeFile file("../../android-key/debug.keystore")
+                      storePassword "android"
+                      keyAlias "androiddebugkey"
+                      keyPassword "android"
+                  }
+              }
+              buildTypes {
+                  debug { signingConfig signingConfigs.lad }
+              }
+          }
+          '''
+          open(g, 'w').write(s)
+          st = 'android/app/src/main/res/values/styles.xml'
+          s = open(st).read()
+          if 'windowSplashScreenBackground' not in s:
+              s = s.replace('parent="Theme.SplashScreen">', 'parent="Theme.SplashScreen">\n        <item name="windowSplashScreenBackground">@color/lad_paper</item>', 1)
+          open(st, 'w').write(s)
+          print('patched, build', run)
+          PY
+
+      - name: Синхронізувати плагіни
+        run: npx cap sync android
+
+      - name: Зібрати APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk ../Lad.apk
+
+      - name: Зберегти APK у збірці
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lad-apk
+          path: Lad.apk
+
+      - name: Опублікувати в Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.run_number }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest Lad.apk --title "Лад · збірка $RUN" --notes "Відкрийте цю сторінку на телефоні, завантажте Lad.apk і встановіть. Нові версії інтерфейсу застосунок завантажує сам." --latest

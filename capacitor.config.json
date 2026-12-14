@@ -1,0 +1,14 @@
+{
+  "appId": "ua.lad.app",
+  "appName": "Лад",
+  "webDir": "web",
+  "android": {
+    "backgroundColor": "#DED8CC"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_lad",
+      "iconColor": "#8A5A2B"
+    }
+  }
+}
