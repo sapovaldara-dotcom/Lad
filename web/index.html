@@ -1123,6 +1123,52 @@ body.locked{overflow:hidden}
 .subadd .btn{min-width:46px;justify-content:center}
 .subc{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);font-size:11px;font-weight:600;line-height:1.5;color:var(--mute);vertical-align:middle;text-decoration:none!important;font-variant-numeric:tabular-nums}
 .subc.full{color:var(--ink)}
+.shg{margin:10px 0 0;border:1px solid var(--line);border-radius:var(--rad,14px);overflow:hidden;background:var(--card,transparent)}
+.shg.hot{border-color:color-mix(in srgb,var(--rust,#B4532A) 45%,var(--line))}
+.shg-h{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 14px;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.shg-h>span:first-child{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.shg-h b{font-size:16px}
+.shg-h small{font-size:12.5px;color:var(--mute)}
+.shg.hot .shg-h small{color:var(--rust,#B4532A)}
+.shg-c{min-width:28px;height:28px;padding:0 8px;border-radius:999px;display:grid;place-items:center;background:var(--soft);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.shg-h i{font-style:normal;font-size:22px;line-height:1;color:var(--mute);transition:transform .25s}
+.shg.open .shg-h i{transform:rotate(90deg)}
+.shg-b{padding:0 14px 4px}
+.shg-b .shc:first-child{border-top:1px solid var(--line)}
+.shperm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.shpub .prow{margin-top:8px}
+.w-gr.ac .w-orb{background:radial-gradient(circle at 34% 28%,#fff,color-mix(in srgb,var(--ac) 24%,#fff) 42%,color-mix(in srgb,var(--ac) 58%,#D9CCBD) 90%);box-shadow:0 4px 10px color-mix(in srgb,var(--ac) 32%,transparent)}
+.w-gr.ac.on .w-orb{background:radial-gradient(circle at 34% 28%,#fff,color-mix(in srgb,var(--ac) 45%,#fff) 30%,var(--ac) 72%,color-mix(in srgb,var(--ac) 80%,#000));box-shadow:0 8px 16px -2px color-mix(in srgb,var(--ac) 55%,transparent)}
+.w-adot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ac);margin-right:7px;vertical-align:0;flex:none}
+.shperm{display:grid;grid-template-columns:auto auto;gap:6px;justify-items:end;align-items:center}
+.shperm .m11{grid-column:1/-1}
+.shpg-sub{margin:8px 0 2px;font-size:14px;opacity:.9}
+.shpg{padding-top:14px}
+.shpg-stg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.shpg-stg::-webkit-scrollbar{display:none}
+.shpg-st{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:62px;padding:8px 4px;border:0;background:none;color:var(--mute);font-family:inherit;font-size:12px;cursor:pointer}
+.shpg-st i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--paper)}
+.shpg-st.past i{background:var(--mute);border-color:var(--mute)}
+.shpg-st.on{color:var(--ink);font-weight:700}
+.shpg-st.on i{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 15%,transparent)}
+.shpg-next{width:100%;justify-content:center;margin:10px 0 4px}
+.shpg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.shpg-c{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:var(--rad,14px);background:var(--card,transparent)}
+.shpg-c b{font-size:20px;line-height:1.2}
+.shpg-c small{font-size:12.5px;line-height:1.4;color:var(--mute)}
+.shpg-c.hot{border-color:color-mix(in srgb,var(--rust,#B4532A) 50%,var(--line))}
+.shpg-c.hot small{color:var(--rust,#B4532A)}
+.shpg-c .prow{margin-top:2px;padding:0;min-height:36px}
+.shpg-c .btn{text-decoration:none}
+.shpg-link{word-break:break-all}
+.shpg-note{white-space:pre-wrap;font-size:15px;line-height:1.5;padding:12px 14px;border-radius:var(--rad,12px);background:var(--soft)}
+@media (max-width:380px){.shpg-grid{grid-template-columns:1fr}}
+.qtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
+.qtile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:62px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--rad,14px);background:var(--card,transparent);color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}
+.qtile b{font-size:15px;font-weight:600}
+.qtile small{font-size:12px;line-height:1.3;color:var(--mute)}
+.qtile:active{transform:scale(.98)}
+.rem-soon .m11{min-width:0}
 </style>
 </head>
 <body>
@@ -4005,7 +4051,7 @@ ${D.comp !== 'none' ? `<span class="w-gcomp">${compSVG(D.comp, D.md.mood, 'cgu')
 <div class="w-cta"><button class="w-pill" data-a="newTask" data-date="${D.t}">Додати</button><button class="w-circ" data-a="newTask" data-date="${D.t}" aria-label="Додати справу">${IC.plus}</button></div></div>
 ${D.md.total ? `<a class="w-blk" href="#calendar"><b data-cnt="${pct}">${pct}%</b><span>виконано за день · ${esc(D.nm)} ${esc(D.moodW)}</span><span class="w-blk-a">Календар<i>›</i></span></a>` : `<button class="w-blk w-blk0" data-a="quick"><b>Справ немає</b><span>Можливо, щось забули записати?</span><span class="w-blk-a">Записати<i>+</i></span></button>`}</section>${dayBanners()}
 <div class="w-gcard"><div class="w-gh"><b>Фокус</b><span>${D.doneF}/${D.focus.length}</span><button class="w-circ sm" data-a="pickFocus" aria-label="Обрати фокус">${IC.plus}</button></div>`;
-h += D.focus.length ? D.focus.map((x) => `<div class="w-gr${x.done ? ' on' : ''}${fxc(x)}"><button class="w-orb" ${tglAttrs(x)}><i></i></button><button class="w-gt" data-a="editTask" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span>${esc(areaName(x))}${x.time ? ' · ' + esc(x.time) : ''}</span></button></div>`).join('') : '<p class="w-none">Оберіть 1–3 головні справи дня.</p>';
+h += D.focus.length ? D.focus.map((x) => `<div class="w-gr${x.done ? ' on' : ''}${fxc(x)}${areaOf(x.area) ? ' ac' : ''}"${areaOf(x.area) ? ` style="--ac:${aColor(x.area)}"` : ''}><button class="w-orb" ${tglAttrs(x)}><i></i></button><button class="w-gt" data-a="editTask" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span>${areaOf(x.area) ? '<i class="w-adot" aria-hidden="true"></i>' : ''}${esc(areaName(x))}${x.time ? ' · ' + esc(x.time) : ''}</span></button></div>`).join('') : '<p class="w-none">Оберіть 1–3 головні справи дня.</p>';
 h += '</div>';
 return worldTail(h + remSec(D), D);
 }
@@ -4816,7 +4862,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.14.6';
+const APP_V = '2026.12.14.7';
 let BUILD = null;
 const PL = {};
 function plug(n) {
@@ -5006,7 +5052,7 @@ return `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class=
 }
 
 /* ===== easier everyday use: quick line, notification buttons, shortcuts, carry-over, simpler settings, gesture hint, weekly backup, update window ===== */
-const LAD_NEWS = [{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
+const LAD_NEWS = [{"v":"2026.12.14g","d":"14 грудня","items":[["Сторінка зйомки","Натисніть на зйомку, і відкриється її повна сторінка: етапи, оплата, дедлайн, галерея, публікація, нотатки."],["Один блок нагадувань","«Не забути» тепер усередині «Нагадувань»."],["Кнопка «+»","Пропонує, що саме додати: справу, подію, нагадування, думку, посилання, бажання, зйомку, постійну задачу."],["Колір сфери в справах","У фокусі дня кожна перлина й крапка біля назви сфери тепер кольору своєї сфери."],["Зйомки за статусами","Розділи розгортаються: Віддати, В обробці, Відзнято, На публікацію, Заплановано, Заявки, Віддано."],["Етап «Віддати»","Після обробки зйомка переходить у «Віддати», а потім у «Віддано»."],["Публікація","У зйомці можна позначити, чи дозволив клієнт публікувати, і чи вже опубліковано. Без відповіді Лад нагадає спитати."]]},{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
 const APK_URL = 'https://github.com/sapovaldara-dotcom/Lad/releases/latest/download/Lad.apk';
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
@@ -5776,6 +5822,169 @@ if (ready) render(true);
 }
 { let n = 0; const go = () => { if (!ready || !setts()) { if (++n < 600) setTimeout(go, 1000); return; } migWork(); }; setTimeout(go, 600); }
 { const ps0 = putSeq; putSeq = async function (e) { const r = await ps0(e); if (setts() && ui.ob) { ui.ob = null; render(true); } setTimeout(migWork, 300); return r; }; }
+
+/* ===== shoots: folding sections by status, a «to deliver» stage, publication with the client's permission ===== */
+STG.splice(STG.findIndex((s) => s[0] === 'done'), 0, ['ready', 'Віддати']);
+STG.forEach((s) => { if (s[0] === 'edit') s[1] = 'В обробці'; });
+STG.forEach(([k, n]) => { STN[k] = n; });
+const SHG = [
+['ready', 'Віддати', 'оброблено, треба передати клієнту'],
+['edit', 'В обробці', ''],
+['shot', 'Відзнято', 'чекає обробки'],
+['pub', 'На публікацію', 'з дозволом клієнта'],
+['booked', 'Заплановано', ''],
+['lead', 'Заявки', ''],
+['done', 'Віддано', '']
+];
+const SH_DL = (s) => ['shot', 'edit', 'ready'].includes(s.stage) && s.deadline;
+const SH_AFTER = ['shot', 'edit', 'ready', 'done'];
+const pubList = (A0) => A0.filter((s) => SH_AFTER.includes(s.stage) && !s.pubDone && (s.pubOk === 'yes' || (!s.pubOk && (s.stage === 'ready' || s.stage === 'done'))));
+function shRow(s, mk, inPub) {
+const t = today(), d = s.date ? parseD(s.date) : null, i = STG.findIndex((x) => x[0] === s.stage), nx = STG[i + 1], ow = owes(s), dl = SH_DL(s);
+const pubPill = s.pubOk === 'yes' ? `<span class="pill ok">${s.pubDone ? 'ОПУБЛІКОВАНО' : 'МОЖНА ПУБЛІКУВАТИ'}</span>` : s.pubOk === 'no' ? '<span class="pill">БЕЗ ПУБЛІКАЦІЇ</span>' : '';
+let act = '';
+if (inPub) act = s.pubOk === 'yes' ? `<button class="btn sm" data-a="shPubDone" data-id="${esc(s.id)}">✓ Опубліковано</button>` : `<span class="shperm"><span class="m11">ДОЗВІЛ?</span><button class="btn sm" data-a="shPerm" data-id="${esc(s.id)}" data-v="yes">Можна</button><button class="btn sm" data-a="shPerm" data-id="${esc(s.id)}" data-v="no">Ні</button></span>`;
+else if (nx) act = `<button class="btn sm" data-a="shootNext" data-id="${esc(s.id)}" aria-label="Перевести на етап ${esc(nx[1])}">→ ${esc(nx[1])}</button>`;
+return `<div class="shc" style="--m:${mk.m}"><span class="udt"><b>${d ? d.getDate() : '—'}</b><span>${d ? MS[d.getMonth()] : 'БЕЗ ДАТИ'}${s.time ? ' · ' + esc(s.time) : ''}</span></span><button class="ttl" data-a="editShoot" data-id="${esc(s.id)}"><b>${esc(s.title || s.client || 'Зйомка')}</b><span class="m11" style="color:var(--mute)">${esc([s.client && s.title ? s.client : '', s.place].filter(Boolean).join(' · ').toUpperCase())}</span><span class="shp">${inPub ? `<span class="pill${s.stage === 'done' ? ' ok' : ' go'}">${esc(STN[s.stage] || '').toUpperCase()}</span>` : ''}${s.price && !inPub ? `<span class="pill${!ow ? ' ok' : ''}">${!ow ? 'ОПЛАЧЕНО' : s.prepaid ? 'ПЕРЕДОПЛАТА ' + money(s.prepaid) : 'НЕ ОПЛАЧЕНО'}</span>` : ''}${inPub ? '' : pubPill}${dl && !inPub ? `<span class="m11" style="font-weight:600;${daysBetween(t, s.deadline) <= 3 ? 'color:var(--rust)' : ''}">ВІДДАТИ ДО ${dShort(s.deadline)}</span>` : ''}</span></button><span class="shr">${s.price && !inPub ? `<b class="fig">${money(s.price)}</b>` : ''}${act}</span></div>`;
+}
+MODS.shoots.view = (id, mk) => {
+const A0 = all('shoot').filter((s) => s.area === id), t = today(), mk0 = t.slice(0, 7);
+const M = A0.filter((s) => String(s.date).startsWith(mk0) && s.stage !== 'lead'), inc = M.reduce((s, x) => s + (Number(x.price) || 0), 0), un = A0.filter((s) => s.stage !== 'lead').reduce((s, x) => s + owes(x), 0);
+const todo = A0.filter((s) => SH_DL(s)).sort((a, b) => String(a.deadline || '9999').localeCompare(String(b.deadline || '9999')));
+let h = `<div class="dgrid" style="padding:12px 0 0;--m:${mk.m};--m3:${mk.st(0.3)}"><div class="dc kpi"><span class="k">Зйомок у ${MS[parseD(t).getMonth()]}</span><span class="kv2"><b>${M.length}</b></span><span class="dlt eq">ДОХІД <b style="color:var(--ink)">${money(inc)}</b></span></div><div class="dc kpi"><span class="k">Чекаю оплату</span><span class="kv2"><b style="font-size:28px">${money(un)}</b></span><span class="dlt eq">ЩЕ ВІДДАТИ ${todo.length}${todo[0] && todo[0].deadline ? ' · НАЙБЛИЖЧИЙ ДЕДЛАЙН ' + dShort(todo[0].deadline) : ''}</span></div></div>`;
+h += `<div class="sbtns" style="justify-content:flex-start;margin-top:12px"><button class="btn fill" data-a="editShoot" data-area="${esc(id)}">+ Зйомка</button></div>`;
+const open = ui.shOpen || {};
+let any = false;
+for (const [g, name, sub] of SHG) {
+const L = g === 'pub' ? pubList(A0) : A0.filter((s) => s.stage === g);
+if (!L.length) continue;
+any = true;
+L.sort((a, b) => (g === 'done' ? String(b.date || '').localeCompare(String(a.date || '')) : String((SH_DL(a) ? a.deadline : a.date) || '9999').localeCompare(String((SH_DL(b) ? b.deadline : b.date) || '9999'))));
+const on = open[g] != null ? open[g] : g !== 'done';
+const near = g !== 'pub' && L.find((s) => SH_DL(s));
+const note = g === 'pub' ? `${L.filter((s) => s.pubOk === 'yes').length} можна · ${L.filter((s) => !s.pubOk).length} спитати дозвіл` : near ? 'найближчий дедлайн ' + dShort(near.deadline).toLowerCase() : sub;
+const shown = g === 'done' ? L.slice(0, 20) : L;
+h += `<section class="shg${on ? ' open' : ''}${g === 'ready' ? ' hot' : ''}" data-g="${g}"><button class="shg-h" data-a="shGrp" data-g="${g}" aria-expanded="${on}"><span><b>${name}</b>${note ? `<small>${esc(note)}</small>` : ''}</span><span class="shg-c">${L.length}</span><i aria-hidden="true">›</i></button><div class="shg-b"${on ? '' : ' hidden'}>${shown.map((s) => shRow(s, mk, g === 'pub')).join('')}</div></section>`;
+}
+if (!any) h += '<p class="empty">Тут будуть ваші зйомки: від заявки до відданої галереї й публікації.</p>';
+const ms = []; for (let i = 5; i >= 0; i--) { const dd = new Date(parseD(t).getFullYear(), parseD(t).getMonth() - i, 1), k = dd.getFullYear() + '-' + pad(dd.getMonth() + 1); ms.push({ l: MS[dd.getMonth()], v: A0.filter((s) => String(s.date).startsWith(k) && s.stage !== 'lead').reduce((a, s) => a + (Number(s.price) || 0), 0) }); }
+const mx = Math.max(1, ...ms.map((x) => x.v));
+h += `<div style="--m:${mk.m};--m3:${mk.st(0.5)}"><p class="k" style="margin:20px 0 8px">ДОХІД ЗА 6 МІСЯЦІВ</p><div class="wcol" style="grid-template-columns:repeat(6,minmax(0,1fr))" role="img" aria-label="Дохід за місяцями: ${ms.map((x) => x.l + ' ' + Math.round(x.v)).join(', ')}">${ms.map((x, i) => `<span data-tip="${x.l}: ${money(x.v)}">${i === 5 && x.v ? `<b>${Math.round(x.v / 100) / 10}к</b>` : ''}<i class="${i === 5 ? 'mx' : ''}" style="height:${(x.v / mx) * 72}px"></i></span>`).join('')}</div><div class="wlab" style="grid-template-columns:repeat(6,minmax(0,1fr))">${ms.map((x) => `<span>${x.l}</span>`).join('')}</div></div>`;
+return h;
+};
+A.shGrp = (d, el) => {
+ui.shOpen = ui.shOpen || {};
+const s = el && el.closest('.shg'); const on = s ? !s.classList.contains('open') : !ui.shOpen[d.g];
+ui.shOpen[d.g] = on;
+if (!s) return render(true);
+s.classList.toggle('open', on); el.setAttribute('aria-expanded', on);
+const b = s.querySelector('.shg-b'); if (b) b.hidden = !on;
+};
+A.shPubDone = (d) => { const x = S[d.id]; if (!x) return; undoBuf = [[d.id, x]]; put(d.id, Object.assign({}, x, { pubDone: true, pubOk: 'yes' })); toast('Позначено як опубліковане', true); render(true); };
+A.shPerm = (d) => { const x = S[d.id]; if (!x) return; put(d.id, Object.assign({}, x, { pubOk: d.v })); toast(d.v === 'yes' ? 'Можна публікувати' : 'Без публікації'); render(true); };
+
+/* the shoot form: publication permission and «published» */
+{ const es0 = A.editShoot; A.editShoot = function (d) {
+es0.call(this, d);
+const x = (d.id && S[d.id]) || {};
+ctx.pubOk = x.pubOk || ''; ctx.pubDone = !!x.pubDone;
+const link = document.querySelector('#sheet #sLink'), f = link && link.closest('.field');
+if (!f) return;
+const box = document.createElement('div'); box.className = 'shpub';
+box.innerHTML = `<span class="k" style="display:block;margin:14px 0 6px">ПУБЛІКАЦІЯ: ЧИ МОЖНА?</span><div class="dchips" id="sPubC">${[['yes', 'Можна'], ['no', 'Не можна'], ['', 'Ще не питала']].map(([k, l]) => `<button class="pchip${ctx.pubOk === k ? ' on' : ''}" data-a="sPub" data-v="${k}" aria-pressed="${ctx.pubOk === k}">${l}</button>`).join('')}</div><button class="prow" data-a="sPubDone" id="sPubDoneRow" style="${ctx.pubOk === 'yes' ? '' : 'display:none'}"><span class="cbx${ctx.pubDone ? ' on' : ''}" id="sPubDoneBox">${IC.check}</span><span class="t14">Уже опубліковано</span></button>`;
+f.after(box);
+}; }
+A.sPub = (d) => {
+ctx.pubOk = d.v;
+document.querySelectorAll('#sPubC .pchip').forEach((b) => { const on = b.dataset.v === d.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+const r = document.getElementById('sPubDoneRow'); if (r) r.style.display = d.v === 'yes' ? '' : 'none';
+};
+A.sPubDone = () => { ctx.pubDone = !ctx.pubDone; const b = document.getElementById('sPubDoneBox'); if (b) b.classList.toggle('on', ctx.pubDone); };
+{ const ss0 = A.saveShoot; A.saveShoot = function () {
+const id0 = ctx.id, pubOk = ctx.pubOk || '', pubDone = pubOk === 'yes' && !!ctx.pubDone, before = new Set(all('shoot').map((s) => s.id)), was = id0 ? S[id0] : null;
+ss0.call(this);
+const id = id0 || all('shoot').map((s) => s.id).find((k) => !before.has(k));
+if (!id || !S[id] || (id0 && S[id0] === was)) return;
+put(id, Object.assign({}, S[id], { pubOk, pubDone })); render(true);
+}; }
+
+/* ===== a full page for one shoot (#area-<area>/shoot-<id>); a new shoot still opens in the sheet ===== */
+function shootPage(id, aid) {
+const s = S[id];
+if (!s) return topbar() + `<p class="empty" style="padding:20px">Цієї зйомки вже немає. <a href="#area-${esc(aid || '')}">До зйомок</a></p>`;
+const a = areaOf(s.area || aid), c = a ? pc(a.color) : '#7A6A5A', tc = inkFor(c), t = today();
+const d = s.date ? parseD(s.date) : null, i = STG.findIndex((x) => x[0] === s.stage), nx = STG[i + 1], ow = owes(s);
+const when = d ? `${WD[d.getDay()].toLowerCase()}, ${d.getDate()} ${MG[d.getMonth()]}${s.time ? ' о ' + s.time : ''}` : 'дату не вказано';
+let h = `<div class="ahead shpg-h" style="--c:${c};--t:${tc}"><div class="top" style="padding-left:0;padding-right:0"><a class="ib" href="#area-${esc(s.area || aid)}" aria-label="До зйомок" style="border-color:${tc};color:${tc}">${IC.back}</a><button class="btn" data-a="shEdit" data-id="${esc(id)}" style="border-color:${tc};color:${tc}">Змінити</button></div><span class="k" style="color:${tc};opacity:.85">ЗЙОМКА${a ? ' // ' + esc(a.name.toUpperCase()) : ''}</span><h1 class="h1">${esc(s.title || s.client || 'Зйомка')}</h1><p class="shpg-sub" style="color:${tc}">${esc([s.client && s.title ? s.client : '', when, s.place].filter(Boolean).join(' · '))}</p></div>`;
+h += `<div class="sec shpg"><span class="k" style="display:block;margin:4px 0 8px">ЕТАП</span><div class="shpg-stg" role="group" aria-label="Етап зйомки">${STG.map(([k, n], j) => `<button class="shpg-st${k === s.stage ? ' on' : j < i ? ' past' : ''}" data-a="shStage" data-id="${esc(id)}" data-v="${k}" aria-pressed="${k === s.stage}"><i aria-hidden="true"></i><span>${esc(n)}</span></button>`).join('')}</div>${nx ? `<button class="btn fill shpg-next" data-a="shootNext" data-id="${esc(id)}">Далі: ${esc(nx[1])}</button>` : ''}`;
+h += '<div class="shpg-grid">';
+h += `<section class="shpg-c"><span class="k">ОПЛАТА</span><b class="fig">${s.price ? money(s.price) : '—'}</b><small>${!s.price ? 'ціну не вказано' : !ow ? 'оплачено повністю' : s.prepaid ? `передоплата ${money(s.prepaid)}, лишилось ${money(ow)}` : 'ще не оплачено'}</small>${s.price ? `<button class="prow" data-a="shPaid" data-id="${esc(id)}"><span class="cbx${s.paid ? ' on' : ''}">${IC.check}</span><span class="t14">Оплачено повністю</span></button>` : ''}</section>`;
+const dlOn = ['shot', 'edit', 'ready'].includes(s.stage);
+const left = s.deadline ? daysBetween(t, s.deadline) : null;
+h += `<section class="shpg-c${dlOn && left != null && left <= 3 ? ' hot' : ''}"><span class="k">${s.stage === 'done' ? 'ФОТО' : 'ВІДДАТИ ДО'}</span><b>${s.stage === 'done' ? 'Віддано' : s.deadline ? fmtDay(s.deadline) : 'не вказано'}</b><small>${s.stage === 'done' ? 'галерея у клієнта' : !dlOn ? 'дедлайн зʼявиться після зйомки' : left == null ? 'вкажіть дату через «Змінити»' : left < 0 ? 'прострочено на ' + -left + ' ' + pl(-left, ['день', 'дні', 'днів']) : left === 0 ? 'сьогодні' : 'лишилось ' + left + ' ' + pl(left, ['день', 'дні', 'днів'])}</small></section>`;
+h += `<section class="shpg-c"><span class="k">ГАЛЕРЕЯ</span>${/^https:\/\//i.test(s.link || '') ? `<a class="btn" href="${esc(s.link)}" target="_blank" rel="noopener">Відкрити галерею ↗</a><small class="shpg-link">${esc(String(s.link).replace(/^https:\/\//i, '').slice(0, 60))}</small>` : `<small>Посилання ще немає.</small><button class="btn" data-a="shEdit" data-id="${esc(id)}">Додати посилання</button>`}</section>`;
+h += `<section class="shpg-c"><span class="k">ПУБЛІКАЦІЯ: ЧИ МОЖНА?</span><div class="dchips">${[['yes', 'Можна'], ['no', 'Не можна'], ['', 'Ще не питала']].map(([k, l]) => `<button class="pchip${(s.pubOk || '') === k ? ' on' : ''}" data-a="shPerm" data-id="${esc(id)}" data-v="${k}" aria-pressed="${(s.pubOk || '') === k}">${l}</button>`).join('')}</div>${s.pubOk === 'yes' ? `<button class="prow" data-a="shPubTog" data-id="${esc(id)}"><span class="cbx${s.pubDone ? ' on' : ''}">${IC.check}</span><span class="t14">Уже опубліковано</span></button>` : ''}</section>`;
+h += '</div>';
+h += `<span class="k" style="display:block;margin:18px 0 6px">НОТАТКИ: ПОБАЖАННЯ, РЕФЕРЕНСИ</span>${s.note ? `<div class="shpg-note">${esc(s.note)}</div>` : `<p class="empty" style="margin:0">Поки порожньо. Додайте через «Змінити».</p>`}`;
+h += `<div class="sbtns" style="margin-top:22px"><button class="btn" data-a="shDel" data-id="${esc(id)}">Видалити зйомку</button><button class="btn fill" data-a="shEdit" data-id="${esc(id)}">Змінити</button></div></div>`;
+return h;
+}
+{ const va1 = viewArea; viewArea = function (arg) { const m = /^(.*)\/shoot-(.+)$/.exec(String(arg || '')); if (m) return shootPage(m[2], m[1]); return va1(arg); }; }
+A.shOpen = (d) => { const s = S[d.id]; if (!s) return; location.hash = `#area-${s.area || ui.areaId || ''}/shoot-${d.id}`; };
+A.shEdit = (d) => A.editShoot({ id: d.id });
+A.shStage = (d) => { const x = S[d.id]; if (!x || x.stage === d.v) return; const ch = { stage: d.v }; if (d.v === 'edit' && !x.deadline) ch.deadline = addD(today(), 14); undoBuf = [[d.id, x]]; put(d.id, Object.assign({}, x, ch)); render(true); toast('Етап: ' + (STN[d.v] || d.v) + (ch.deadline ? ' · віддати до ' + fmtDay(ch.deadline) : ''), true); };
+A.shPaid = (d) => { const x = S[d.id]; if (!x) return; put(d.id, Object.assign({}, x, { paid: !x.paid })); render(true); };
+A.shPubTog = (d) => { const x = S[d.id]; if (!x) return; put(d.id, Object.assign({}, x, { pubDone: !x.pubDone })); render(true); };
+A.shDel = (d) => { const x = S[d.id]; if (!x) return; if (!ctx.shDelOk || ctx.shDelOk !== d.id) { ctx.shDelOk = d.id; toast('Натисніть ще раз, щоб видалити'); setTimeout(() => { if (ctx.shDelOk === d.id) ctx.shDelOk = ''; }, 4000); return; } ctx.shDelOk = ''; const back = '#area-' + (x.area || ''); removeMany([d.id], 'Зйомку видалено'); location.hash = back; };
+
+/* every existing shoot opens as a page, wherever it is listed */
+function shootLinks() { document.querySelectorAll('#view [data-a="editShoot"][data-id]').forEach((b) => { if (b.dataset.id && S[b.dataset.id]) b.dataset.a = 'shOpen'; }); }
+
+/* «Не забути» and «Нагадування» as one block */
+function mergeRem() {
+const v = document.getElementById('view'); if (!v) return;
+const heads = [...v.querySelectorAll('.sh')];
+const kOf = (sh) => { const k = sh.querySelector('.k'); return k ? k.textContent.trim().toUpperCase() : ''; };
+const soon = heads.find((s) => kOf(s).startsWith('НЕ ЗАБУТИ')), rem = heads.find((s) => kOf(s).startsWith('НАГАДУВАННЯ'));
+if (!soon) return;
+const soonSec = soon.nextElementSibling;
+if (!rem) { const k = soon.querySelector('.k'); if (k) k.textContent = k.textContent.replace(/^НЕ ЗАБУТИ/i, 'НАГАДУВАННЯ'); return; }
+const remSec0 = rem.nextElementSibling;
+if (!soonSec || !remSec0 || !soonSec.classList.contains('sec') || !remSec0.classList.contains('sec')) return;
+const rows = [...soonSec.children].filter((e) => e.classList.contains('rem'));
+const empty = remSec0.querySelector(':scope > p.empty'); if (empty && rows.length) empty.remove();
+rows.forEach((r) => { r.classList.add('rem-soon'); remSec0.appendChild(r); });
+const n = remSec0.querySelectorAll(':scope > .rem').length;
+const ks = rem.querySelectorAll('.k');
+if (ks[0]) ks[0].textContent = 'НАГАДУВАННЯ // ' + pad(n);
+if (ks[1] && rows.length) ks[1].textContent = 'СЬОГОДНІ Й ДАЛІ';
+soon.remove(); soonSec.remove();
+}
+{ const ar1 = afterRender; afterRender = function (fresh) { ar1(fresh); try { mergeRem(); shootLinks(); } catch (e) {} }; }
+
+/* ===== «+»: one line, or pick what to add ===== */
+function qTiles() {
+const T = [['qNew', 'task', 'Справа', 'на сьогодні чи без дати'], ['qNew', 'event', 'Подія', 'зустріч, запис, поїздка'], ['qNew', 'rem', 'Нагадування', 'у певний час'], ['qThought', '', 'Думка', 'у вхідні, розібрати потім'], ['qLink', '', 'Посилання', 'у збережене'], ['qWish', '', 'Бажання', 'що хочеться']];
+if (modArea('duties')) T.push(['qDuty', '', 'Постійна задача', 'регулярна, за графіком']);
+if (modArea('shoots')) T.push(['qShoot', '', 'Зйомка', 'нова заявка чи дата']);
+if (typeof medsArea === 'function' && medsArea()) T.push(['qMed', '', 'Ліки, вітаміни', 'що й коли приймати']);
+T.push(['qState', '', 'Як я зараз', 'енергія, настрій, сон']);
+return T;
+}
+A.quick = () => {
+openSheet(`<h2>Що додати?</h2><label class="field"><span>Одним рядком</span><input class="inp" id="qText" placeholder="Напр.: завтра 15:00 зйомка #фото" data-enter="qGo" data-in="qType" autocomplete="off" enterkeyhint="done"></label><div id="qPrev" class="qprev" aria-live="polite"></div><div id="qBtns"></div><p class="qhint">Лад сам розпізнає <b>дату</b>, <b>час</b> і <b>#сферу</b>. Або оберіть нижче:</p><div class="qtiles">${qTiles().map(([a, k, n, s]) => `<button class="qtile" data-a="${a}"${k ? ` data-k="${k}"` : ''}><b>${n}</b><small>${s}</small></button>`).join('')}</div>`);
+ctx = { q: 1, qOff: {} };
+qPreview();
+};
+{ const qp0 = qPreview; qPreview = function () { qp0(); const bt = document.getElementById('qBtns'), raw = val('qText').trim(); if (!bt) return; if (!raw) { bt.innerHTML = ''; return; } if (ctx.qForce === 'inbox') { const p = qParse(raw, ctx.qOff); if (qMode(p) === 'inbox' || !(p.date || p.time)) { const m = bt.querySelector('.qmain'); if (m) { m.textContent = 'У вхідні'; m.dataset.a = 'qInbox'; } } } }; }
+A.qNew = (d) => sheetTask('', { title: val('qText').trim(), date: today(), kind: d.k });
+A.qThought = () => { if (val('qText').trim()) return A.qInbox(); const i = document.getElementById('qText'); ctx.qForce = 'inbox'; if (i) { i.placeholder = 'Що спало на думку?'; i.focus(); } };
+A.qDuty = () => { const a = modArea('duties'); if (a) sheetDuty('', a.id); };
+A.qShoot = () => { const a = modArea('shoots'); if (a) A.editShoot({ area: a.id }); };
+A.qState = () => A.chkOpen();
+/* the big «Додати» on the day screen opens this choice too */
+function addLinks() { document.querySelectorAll('#view .w-cta [data-a="newTask"], #view .w-rb[data-a="newTask"]').forEach((b) => { b.dataset.a = 'quick'; b.setAttribute('aria-label', 'Додати'); }); }
+{ const ar2 = afterRender; afterRender = function (fresh) { ar2(fresh); try { addLinks(); } catch (e) {} }; }
 
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
