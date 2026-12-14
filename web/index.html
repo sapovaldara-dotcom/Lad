@@ -995,6 +995,70 @@ body.locked{overflow:hidden}
 .w-gcomp{width:76px;height:90px}
 </style>
 
+<style>
+/* quick add */
+.qprev{display:flex;flex-wrap:wrap;gap:6px;min-height:8px;margin:2px 0 8px}
+.qchip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 11px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;animation:qIn .2s ease both}
+.qchip i{width:8px;height:8px;border-radius:50%;flex:none}
+.qchip.guess{border-style:dashed;background:transparent}
+.qchip span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:14px;line-height:1;opacity:.55}
+@keyframes qIn{from{opacity:0;transform:scale(.9)}}
+.qhint{margin:0 0 12px;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.qhint b{font-weight:600;color:var(--ink)}
+#qBtns .qmain{width:100%}
+.qsec{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qsec .btn{flex:1 1 auto}
+/* carry-over and backup banners */
+.carry-b{flex-wrap:wrap;position:relative;cursor:default}
+.carry-b>span{min-width:0;padding-right:22px}
+.carry-b small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-b small{white-space:normal}
+.carry-a{display:flex;gap:8px;width:100%}
+.carry-a .btn{flex:1;min-width:0;min-height:38px;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.carry-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer}
+.carry-l small{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+.carry-sb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.carry-sb .btn{justify-content:center}
+/* settings groups */
+.sgrp-t{margin:30px 0 10px!important}
+.sgrp{border:1px solid var(--line);border-radius:var(--rad,12px);margin:0 0 8px;background:var(--card,transparent);overflow:hidden}
+.sgrp-h{display:flex;align-items:center;gap:10px;width:100%;padding:14px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.sgrp-h span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.sgrp-h b{font-size:15px}
+.sgrp-h small{font-size:12.5px;color:var(--mute)}
+.sgrp-h i{font-style:normal;font-size:22px;line-height:1;color:var(--mute);transition:transform .25s}
+.sgrp.open .sgrp-h i{transform:rotate(90deg)}
+.sgrp-b{padding:0 14px 16px}
+.sgrp-b>p.k:first-child{margin-top:2px!important}
+.sx-note{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.sx-note a{color:var(--ink)}
+/* swipe hint */
+.coach{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:70;max-width:420px;margin:0 auto;padding:16px 16px 14px;border-radius:18px;background:var(--card,var(--paper));color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 44px rgba(0,0,0,.24);animation:coachIn .35s cubic-bezier(.2,.8,.2,1) both}
+.coach.out{opacity:0;transform:translateY(14px);transition:.25s}
+.coach b{display:block;font-size:16px;margin-bottom:4px}
+.coach p{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.coach-demo{position:relative;height:44px;border-radius:12px;background:var(--soft);overflow:hidden;margin:0 0 12px}
+.coach-demo span{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 12px;font-size:12px;font-weight:700}
+.coach-demo .l{right:0;color:var(--green,#3D7A4A)}
+.coach-demo .r{left:0;color:var(--acc,var(--rust,#B4532A))}
+.coach-demo i{position:absolute;inset:4px;display:flex;align-items:center;padding:0 12px;border-radius:9px;background:var(--card,var(--paper));border:1px solid var(--line);font-style:normal;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:coachSw 4s ease-in-out 0.4s infinite}
+.coach .btn{width:100%;justify-content:center}
+@keyframes coachSw{0%,10%{transform:translateX(0)}28%,40%{transform:translateX(-84px)}52%,60%{transform:translateX(0)}78%,90%{transform:translateX(84px)}100%{transform:translateX(0)}}
+@keyframes coachIn{from{opacity:0;transform:translateY(18px)}}
+.sw-hl{animation:swHl 1.8s ease-in-out 3}
+@keyframes swHl{50%{box-shadow:0 0 0 2px var(--acc,var(--ink))}}
+/* what's new */
+.news ul{list-style:none;margin:8px 0 14px;padding:0;display:flex;flex-direction:column;gap:12px}
+.news li{display:flex;flex-direction:column;gap:2px;padding-left:18px;position:relative}
+.news li::before{content:'';position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--acc,var(--ink))}
+.news li b{font-size:15px}
+.news li span{font-size:13.5px;line-height:1.45;color:var(--mute)}
+.news-apk{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;margin:0 0 12px}
+.news-apk span{font-size:13px;line-height:1.45;color:var(--mute)}
+.news-apk .btn{align-self:flex-start;text-decoration:none;color:var(--ink)}
+.news-note{margin:0 0 10px;font-size:12.5px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.coach,.coach-demo i,.qchip,.sw-hl{animation:none}}
+</style>
 </head>
 <body>
 <div id="app"><main id="view"><p class="k" style="padding:40px 20px">Завантаження Ладу…</p></main></div>
@@ -4687,7 +4751,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.12';
+const APP_V = '2026.12.14';
 let BUILD = null;
 const PL = {};
 function plug(n) {
@@ -4723,11 +4787,11 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) flush
 window.addEventListener('pagehide', flushAll);
 render(true);
 if (native) { nativeSetup(); notifKick(2000); setTimeout(() => updCheck(false), 5000); }
-try { const was = localStorage.getItem('lad-v'), now = APP_V + (BUILD ? '.' + BUILD.n : ''); if (was && was !== now) setTimeout(() => toast('Лад оновлено · версія ' + now), 900); localStorage.setItem('lad-v', now); } catch (e) {}
+try { const was = localStorage.getItem('lad-v'), now = APP_V + (BUILD ? '.' + BUILD.n : ''); localStorage.setItem('lad-v', now); newsBoot(was, now); } catch (e) {}
 }
 function nativeSetup() {
 const App = plug('App'), LN = plug('LocalNotifications');
-if (LN) try { LN.addListener('localNotificationActionPerformed', () => { location.hash = '#today'; }); } catch (e) {}
+if (LN) try { LN.addListener('localNotificationActionPerformed', (a) => notifAction(a)); } catch (e) {}
 if (App) try {
 App.addListener('backButton', (e) => {
 if (document.body.classList.contains('sheet')) return closeSheet();
@@ -4735,7 +4799,7 @@ const h = location.hash.replace('#', '');
 if (h && h !== 'today') { if (e && e.canGoBack) history.back(); else location.hash = '#today'; return; }
 if (App.minimizeApp) App.minimizeApp(); else App.exitApp();
 });
-App.addListener('appStateChange', (s) => { if (!s.isActive) flushAll(); else if (ready) { render(true); notifKick(1000); } });
+App.addListener('appStateChange', (s) => { if (!s.isActive) flushAll(); else if (ready) { render(true); notifKick(1000); updResume(); bkAuto(); } });
 } catch (e) {}
 statusBar();
 }
@@ -4758,19 +4822,20 @@ function notifKick(ms) { if (!LOCAL || !window.Capacitor) return; clearTimeout(n
 function notifList() {
 const now = Date.now(), end = now + 30 * 864e5, L = [];
 const at = (d, t) => new Date(d + 'T' + (t || '09:00') + ':00');
-const add = (key, when, title, body) => { const ms = when.getTime(); if (ms > now + 30000 && ms < end) L.push({ id: nid(key), title, body, schedule: { at: when, allowWhileIdle: true }, extra: { key } }); };
+const add = (key, when, title, body, ex) => { const ms = when.getTime(); if (ms > now + 30000 && ms < end) L.push(Object.assign({ id: nid(key), title, body, schedule: { at: when, allowWhileIdle: true }, extra: Object.assign({ key }, ex || {}) }, ex && ex.ty ? { actionTypeId: 'lad-' + ex.ty } : {})); };
 for (const x of all('task')) {
 if (x.done) continue;
 const an = areaOf(x.area);
-if (x.remind === -2 && x.remOn) add('r' + x.id + x.remOn, at(x.remOn, x.remAt), x.title, 'Нагадування' + (an ? ' · ' + an.name : ''));
-else if (x.date && x.time && x.remind >= 0) { const ev = at(x.date, x.time).getTime(), w = ev - x.remind * 60000; add('t' + x.id + x.date + x.time, new Date(w > now + 30000 ? w : ev > now + 20000 ? ev : w), x.title, (w > now + 30000 ? x.time : 'Зараз · ' + x.time) + (an ? ' · ' + an.name : '')); }
+if (x.remind === -2 && x.remOn) add('r' + x.id + x.remOn, at(x.remOn, x.remAt), x.title, 'Нагадування' + (an ? ' · ' + an.name : ''), { ty: 'task', id: x.id });
+else if (x.date && x.time && x.remind >= 0) { const ev = at(x.date, x.time).getTime(), w = ev - x.remind * 60000; add('t' + x.id + x.date + x.time, new Date(w > now + 30000 ? w : ev > now + 20000 ? ev : w), x.title, (w > now + 30000 ? x.time : 'Зараз · ' + x.time) + (an ? ' · ' + an.name : ''), { ty: 'task', id: x.id }); }
 }
 const t = parseD(today());
-for (const p of all('pay')) for (let k = 0; k < 2; k++) { const d = payDue(p, t.getFullYear(), t.getMonth() + k), mk = d.slice(0, 7); if (!(p.paid || {})[mk]) add('p' + p.id + mk, at(d, '09:00'), 'Оплатити: ' + p.title, money(p.amount)); }
-for (const x of all('date')) { if (!x.md) continue; const n = nextOcc(x.md), r = x.remind ?? 7; add('d' + x.id + n, at(n, '09:00'), x.title, (DT[x.type] || 'Важлива дата') + ' сьогодні'); if (r > 0) add('dr' + x.id + n, at(addD(n, -r), '09:00'), x.title, (DT[x.type] || 'Дата') + ' через ' + r + ' ' + pl(r, ['день', 'дні', 'днів'])); }
-for (const s of all('shoot')) { if (s.stage === 'lead' || s.stage === 'done' || !s.date || !s.time) continue; add('s' + s.id + s.date, new Date(at(s.date, s.time).getTime() - 120 * 60000), 'Зйомка: ' + (s.title || s.client || ''), s.time + (s.place ? ' · ' + s.place : '')); }
+for (const p of all('pay')) for (let k = 0; k < 2; k++) { const d = payDue(p, t.getFullYear(), t.getMonth() + k), mk = d.slice(0, 7); if (!(p.paid || {})[mk]) add('p' + p.id + mk, at(d, '09:00'), 'Оплатити: ' + p.title, money(p.amount), { ty: 'pay', id: p.id, mk }); }
+for (const x of all('date')) { if (!x.md) continue; const n = nextOcc(x.md), r = x.remind ?? 7; add('d' + x.id + n, at(n, '09:00'), x.title, (DT[x.type] || 'Важлива дата') + ' сьогодні', { ty: 'snz' }); if (r > 0) add('dr' + x.id + n, at(addD(n, -r), '09:00'), x.title, (DT[x.type] || 'Дата') + ' через ' + r + ' ' + pl(r, ['день', 'дні', 'днів']), { ty: 'snz' }); }
+for (const s of all('shoot')) { if (s.stage === 'lead' || s.stage === 'done' || !s.date || !s.time) continue; add('s' + s.id + s.date, new Date(at(s.date, s.time).getTime() - 120 * 60000), 'Зйомка: ' + (s.title || s.client || ''), s.time + (s.place ? ' · ' + s.place : ''), { ty: 'snz' }); }
 const stn = setts() || {};
 if (stn.digest !== false) { const wk = /^\d\d:\d\d$/.test(stn.wake || '') ? stn.wake : '08:30'; for (let k = 0; k < 3; k++) { const d = addD(today(), k), n = all('task').filter((x) => !x.done && (x.date === d || x.focus === d)).length; add('m' + d, at(d, wk), k === 0 ? 'Доброго ранку' + (stn.uname ? ', ' + stn.uname : '') : 'Доброго ранку' + (stn.uname ? ', ' + stn.uname : ''), n ? `На сьогодні ${n} ${pl(n, ['справа', 'справи', 'справ'])}. Гарного дня!` : 'Справ на сьогодні ще немає. Що буде головним?'); } }
+for (const z of snzGet()) { if (z.ex && z.ex.ty === 'task' && (!S[z.ex.id] || S[z.ex.id].done)) continue; add('z' + z.key + z.at, new Date(z.at), z.title, 'Відкладено · ' + z.body, z.ex); }
 return L.sort((a, b) => a.schedule.at - b.schedule.at).slice(0, 60);
 }
 async function notifSync() {
@@ -4828,7 +4893,7 @@ await w('capacitor.js', capjs); await w('build.json', JSON.stringify(Object.assi
 const r = await w('index.html', remote);
 const path = decodeURIComponent(String(r.uri).replace(/^file:\/\//, '')).replace(/\/index\.html$/, '');
 localStorage.setItem('lad-upd', JSON.stringify({ id, path, sig: sg, bn: cur.n, tries: 0 }));
-if (manual) updSheet(); else toast('Нова версія Ладу готова · відкриється наступного разу');
+if (manual) updSheet(); else updPop(remote);
 } catch (e) { if (manual) toast('Не вдалося зберегти оновлення'); }
 finally { updBusy = false; }
 }
@@ -4875,7 +4940,411 @@ const nat = !!plug('LocalNotifications'), u = updGet();
 return `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class="kv"><span>Версія</span><span>${APP_V}${BUILD ? ' · збірка ' + BUILD.n : ''}</span></div><div class="kv"><span>Дані</span><span>на цьому телефоні</span></div><div class="kv"><span>Сповіщення</span><span>${nat ? 'нагадування, оплати, дати' : 'лише в застосунку'}</span></div>${nat ? `<p class="k" style="margin:12px 0 4px">РАНКОВЕ ЗВЕДЕННЯ О ${esc((setts() || {}).wake || '08:30')}</p><div class="seg"><button class="${(setts() || {}).digest !== false ? 'on' : ''}" data-a="setDigest" data-v="on">Надсилати</button><button class="${(setts() || {}).digest === false ? 'on' : ''}" data-a="setDigest" data-v="off">Ні</button></div><div class="sbtns" style="margin-top:10px"><button class="btn" data-a="notifCheck">Перевірити сповіщення</button></div>` : ''}${plug('WebView') ? `<div class="sbtns" style="margin-top:10px"><button class="btn" data-a="${u ? 'updApply' : 'updCheck'}">${u ? 'Оновити зараз' : 'Перевірити оновлення'}</button></div>` : ''}<p class="m11" style="color:var(--mute);white-space:normal;margin:8px 0 0">РАЗ НА ТИЖДЕНЬ РОБІТЬ РЕЗЕРВНУ КОПІЮ: «ЕКСПОРТ У ФАЙЛ» НИЖЧЕ → ЗБЕРЕГТИ НА GOOGLE ДИСК.</p>`;
 }
 
-window.__lad = { A, render, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
+/* ===== easier everyday use: quick line, notification buttons, shortcuts, carry-over, simpler settings, gesture hint, weekly backup, update window ===== */
+const LAD_NEWS = [{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
+const APK_URL = 'https://github.com/sapovaldara-dotcom/Lad/releases/latest/download/Lad.apk';
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+
+/* run something once nothing else is on screen: no lock, cover, sheet, hint or first-run */
+function whenFree(fn, o) {
+o = o || {}; let n = 0;
+const tick = () => {
+if (!ready || !setts() || ui.forceOb) { if (++n < 240) setTimeout(tick, 1500); return; }
+const cv = document.getElementById('cover');
+if (cv && o.cover) { cv.classList.add('out'); ui.coverChecked = true; setTimeout(() => cv.remove(), 700); }
+const busy = document.getElementById('lock') || (!o.cover && cv) || (!o.sheet && document.body.classList.contains('sheet')) || document.querySelector('.coach');
+if (busy) { if (++n < 400) setTimeout(tick, 1500); return; }
+fn();
+};
+setTimeout(tick, o.delay == null ? 300 : o.delay);
+}
+
+/* --- 1. quick add: one line → date, time, area --- */
+const QMON = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+const QWDN = [['неділ', 'нд'], ['понеділ', 'пн'], ['вівтор', 'вт'], ['серед', 'ср'], ['четвер', 'чт'], ["п'ятниц", 'пт'], ['субот', 'сб']];
+const QB = '(?<![\\p{L}\\d])', QE = '(?![\\p{L}\\d])';
+const qRx = (s) => new RegExp(s, 'iu');
+const QNUM = { 'один': 1, 'одну': 1, 'два': 2, 'дві': 2, 'три': 3, 'чотири': 4, "п'ять": 5 };
+const QSTOP = new Set(['треба', 'потрібно', 'зробити', 'після', 'перед', 'через', 'також', 'дуже', 'сьогодні', 'завтра', 'нагадай', 'нагадати']);
+const qStem = (t) => String(t || '').toLowerCase().replace(/['’ʼ`]/g, '').split(/[^\p{L}\d]+/u).filter((w) => w.length >= 4 && !QSTOP.has(w)).map((w) => w.slice(0, Math.max(4, w.length - 2)));
+const qIso = (y, m, d) => { const x = new Date(y, m - 1, d); return x.getFullYear() === y && x.getMonth() === m - 1 && x.getDate() === d ? `${y}-${pad(m)}-${pad(d)}` : ''; };
+function qIndex() {
+const ix = new Map(), bump = (w, a, n) => { let o = ix.get(w); if (!o) ix.set(w, (o = {})); o[a] = (o[a] || 0) + n; };
+for (const x of all('task')) if (x.area && areaOf(x.area)) for (const w of new Set(qStem(x.title))) bump(w, x.area, 1);
+for (const a of areas()) for (const w of qStem(a.name)) bump(w, a.id, 3);
+return ix;
+}
+function qGuess(title) {
+const ix = ctx.qIdx || (ctx.qIdx = qIndex()), sc = {};
+for (const w of new Set(qStem(title))) { const o = ix.get(w); if (o) for (const a in o) sc[a] = (sc[a] || 0) + o[a]; }
+const e = Object.entries(sc).sort((a, b) => b[1] - a[1]); if (!e.length) return '';
+const tot = e.reduce((s, x) => s + x[1], 0);
+return e[0][1] >= 2 && e[0][1] / tot >= 0.6 ? e[0][0] : '';
+}
+function qParse(raw, off) {
+off = off || {};
+let s = ' ' + String(raw || '').replace(/[’ʼ`]/g, "'") + ' ';
+const t = today(), td = parseD(t), r = { kind: 'task', date: '', time: '', area: '', guess: false, focus: false, url: '', title: '' };
+const cut = (re, fn) => { s = s.replace(re, (...m) => { const k = fn(m); return k === false ? m[0] : typeof k === 'string' ? k : ' '; }); };
+const um = s.match(/https?:\/\/\S+/i); if (um) r.url = um[0];
+cut(qRx('^\\s*нагада(?:й|йте|ти)(?:\\s+мені)?' + QE), () => { r.kind = 'rem'; });
+cut(/(^|\s)!(?=\s)/, () => { r.focus = true; });
+cut(/#([\p{L}\d'_-]+)/u, (m) => {
+const tag = m[1].toLowerCase().replace(/'/g, ''), nm = (a) => a.name.toLowerCase().replace(/['’ʼ]/g, '');
+const a = areas().find((x) => nm(x).startsWith(tag)) || areas().find((x) => nm(x).split(/[^\p{L}\d]+/u).some((w) => w && w.startsWith(tag)));
+if (a) { r.area = a.id; return ' '; }
+return ' ' + m[1] + ' ';
+});
+cut(qRx(QB + '(сьогодні|сьогодня|завтра|післязавтра)' + QE), (m) => { const w = m[1].toLowerCase(); r.date = w.startsWith('сьог') ? t : addD(t, w === 'завтра' ? 1 : 2); });
+if (!r.date) cut(qRx(QB + "через\\s+(?:(\\d{1,3}|один|одну|два|дві|три|чотири|п'ять)\\s+)?(день|дні|днів|тиждень|тижні|тижнів|місяць|місяці|місяців)" + QE), (m) => {
+const n = m[1] ? (QNUM[m[1].toLowerCase()] || Number(m[1])) : 1, u = m[2].toLowerCase();
+if (!n || n > 400) return false;
+if (u.startsWith('д')) r.date = addD(t, n);
+else if (u.startsWith('т')) r.date = addD(t, n * 7);
+else { const x = new Date(td.getFullYear(), td.getMonth() + n, 1), dd = Math.min(td.getDate(), new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate()); r.date = qIso(x.getFullYear(), x.getMonth() + 1, dd); }
+});
+if (!r.date) cut(qRx(QB + "(?:(?:в|у|во)\\s+)?(?:(наступн\\p{L}*)\\s+)?(понеділ(?:ок|ка)|вівтор(?:ок|ка)|серед(?:а|у)|четвер(?:га)?|п'ятниц(?:я|ю|і)|субот(?:а|у|и)|неділ(?:я|ю|і)|пн|вт|ср|чт|пт|сб|нд)" + QE), (m) => {
+const w = m[2].toLowerCase(), i = QWDN.findIndex(([a, b]) => w.startsWith(a) || w === b); if (i < 0) return false;
+const cur = td.getDay();
+if (m[1]) { const iso = (x) => (x + 6) % 7, mon = addD(t, 7 - iso(cur)); r.date = addD(mon, iso(i)); }
+else { let k = (i - cur + 7) % 7; if (k === 0) k = 7; r.date = addD(t, k); }
+});
+if (!r.date) cut(/(?<![\p{L}\d.:\/])(\d{1,2})[.\/](\d{1,2})(?:[.\/](\d{4}|\d{2}))?(?![\p{L}\d.:\/])/u, (m) => {
+const y0 = m[3] ? (m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3])) : td.getFullYear();
+let iso = qIso(y0, Number(m[2]), Number(m[1])); if (!iso) return false;
+if (!m[3] && iso < t) iso = qIso(y0 + 1, Number(m[2]), Number(m[1])) || iso;
+r.date = iso;
+});
+if (!r.date) cut(qRx(QB + '(\\d{1,2})(?:-?(?:го|ого|е|те))?\\s+(' + QMON.join('|') + ')(?:\\s+(\\d{4}))?' + QE), (m) => {
+const mo = QMON.indexOf(m[2].toLowerCase()) + 1, y0 = m[3] ? Number(m[3]) : td.getFullYear();
+let iso = qIso(y0, mo, Number(m[1])); if (!iso) return false;
+if (!m[3] && iso < t) iso = qIso(y0 + 1, mo, Number(m[1])) || iso;
+r.date = iso;
+});
+const setT = (h, mi, part, bare) => {
+h = Number(h); mi = Number(mi || 0);
+const p = (part || '').toLowerCase();
+if ((p === 'вечора' || p === 'дня') && h < 12) h += 12;
+else if (p === 'ночі' && h === 12) h = 0;
+else if (!p && bare && h >= 1 && h <= 6) h += 12;
+if (h > 23 || mi > 59) return false;
+r.time = pad(h) + ':' + pad(mi);
+};
+cut(qRx(QB + '(?:(?:о|об|в|у|на)\\s+)?(\\d{1,2}):(\\d{2})(?:\\s+(ранку|вечора|дня|ночі))?' + QE), (m) => setT(m[1], m[2], m[3]));
+if (!r.time) cut(qRx(QB + '(о|об|в|у)\\s+(\\d{1,2})(\\s*(?:год(?:ині|ина)?)\\.?)?(?:\\s+(ранку|вечора|дня|ночі))?' + QE), (m) => { const vu = /^[ву]$/i.test(m[1]), hh = Number(m[2]); if (vu && !m[3] && !m[4] && (hh < 7 || hh > 23)) return false; return setT(m[2], 0, m[4], !vu); });
+let title = s.replace(/\s+/g, ' ').trim();
+for (let i = 0; i < 3; i++) title = title.replace(/^[,;:–—\-·.]+\s*|\s*[,;:–—\-·]+$/g, '').replace(qRx('^(?:о|об|в|у|на|і|та)\\s+'), '').replace(qRx('\\s+(?:о|об|в|у|на|і|та)$'), '').trim();
+r.title = title ? title.charAt(0).toUpperCase() + title.slice(1) : '';
+for (const k of ['time', 'area', 'focus', 'kind']) if (off[k] != null && off[k] === String(r[k])) r[k] = k === 'kind' ? 'task' : k === 'focus' ? false : '';
+if (!r.date && r.time) r.date = r.time > nowHM() ? t : addD(t, 1);
+if (!r.date && (r.focus || r.kind === 'rem')) r.date = t;
+if (off.date != null && off.date === r.date) r.date = '';
+if (!r.area && r.title && off.area == null) { const g = qGuess(r.title); if (g) { r.area = g; r.guess = true; } }
+return r;
+}
+const qMode = (p) => (p.url && !p.date && !p.time ? 'link' : p.date || p.time || p.focus || p.kind === 'rem' || p.area ? 'task' : 'inbox');
+function qDayLabel(iso) {
+const t = today();
+if (iso === t) return 'Сьогодні'; if (iso === addD(t, 1)) return 'Завтра'; if (iso === addD(t, 2)) return 'Післязавтра';
+const d = parseD(iso); return `${WD[d.getDay()].toLowerCase()}, ${d.getDate()} ${MG[d.getMonth()]}${d.getFullYear() !== parseD(t).getFullYear() ? ' ' + d.getFullYear() : ''}`;
+}
+function qChips(p) {
+const c = [], chip = (f, v, label, dot, cls) => `<button class="qchip${cls ? ' ' + cls : ''}" data-a="qOff" data-f="${f}" data-v="${esc(v)}" aria-label="Прибрати: ${esc(label)}">${dot ? `<i style="background:${dot}"></i>` : ''}${esc(label)}<span aria-hidden="true">×</span></button>`;
+if (p.kind === 'rem') c.push(chip('kind', 'rem', 'Нагадування'));
+if (p.date) c.push(chip('date', p.date, qDayLabel(p.date)));
+if (p.time) c.push(chip('time', p.time, p.time));
+if (p.area) { const a = areaOf(p.area); if (a) c.push(chip('area', p.guess ? 'g' : p.area, a.name + (p.guess ? '?' : ''), aColor(p.area), p.guess ? 'guess' : '')); }
+if (p.focus) c.push(chip('focus', 'true', 'У фокус дня'));
+return c.join('');
+}
+function qPreview() {
+const el = document.getElementById('qPrev'), bt = document.getElementById('qBtns'); if (!el || !bt) return;
+const raw = val('qText').trim(), p = qParse(raw, ctx.qOff), m = qMode(p);
+el.innerHTML = raw ? qChips(p) : '';
+const main = m === 'link' ? 'Зберегти посилання' : m === 'inbox' ? 'У вхідні' : p.kind === 'rem' ? 'Додати нагадування' : 'Додати справу';
+bt.innerHTML = `<button class="btn fill qmain" data-a="qGo">${main}</button><div class="qsec">${m !== 'inbox' ? '<button class="btn" data-a="qInbox">У вхідні</button>' : ''}<button class="btn" data-a="qMore">Детальніше…</button>${m !== 'link' ? '<button class="btn" data-a="qLink">Лінк…</button>' : ''}<button class="btn" data-a="qWish">Бажання…</button></div>`;
+}
+A.quick = () => {
+openSheet(`<h2>Швидко додати</h2><label class="field"><span>Що і коли?</span><input class="inp" id="qText" placeholder="Напр.: завтра 15:00 зйомка #фото" data-enter="qGo" data-in="qType" autocomplete="off" enterkeyhint="done"></label><div id="qPrev" class="qprev" aria-live="polite"></div><p class="qhint">Можна писати: <b>сьогодні</b>, <b>завтра</b>, <b>у пт</b>, <b>20.12</b>, <b>о 9</b>, <b>18:30</b>, <b>#сфера</b>, <b>!</b> у фокус, <b>нагадай</b> на початку. Без дати піде у вхідні.</p><div id="qBtns"></div>`);
+ctx = { q: 1, qOff: {} };
+qPreview();
+};
+IN.qType = () => qPreview();
+A.qOff = (d) => { ctx.qOff = ctx.qOff || {}; ctx.qOff[d.f] = d.v; qPreview(); const i = document.getElementById('qText'); if (i) i.focus({ preventScroll: true }); };
+A.qMore = () => { const p = qParse(val('qText').trim(), ctx.qOff); sheetTask('', { title: p.title || val('qText').trim(), date: p.date, time: p.time, area: p.area, kind: p.kind, focus: p.focus && (!p.date || p.date === today()) ? today() : '' }); };
+A.qGo = () => {
+const raw = val('qText').trim(); if (!raw) return toast('Напишіть хоч слово');
+const p = qParse(raw, ctx.qOff), m = qMode(p);
+if (m === 'link') return A.qLink();
+if (m === 'inbox') return A.qInbox();
+if (!p.title) return toast('Додайте, що саме зробити');
+if (p.kind === 'rem' && !p.time) return toast('Коли нагадати? Напр.: «нагадай о 18 подзвонити»');
+const id = 't-' + uid(), t = today();
+put(id, { k: 'task', kind: p.kind, title: p.title.slice(0, 200), area: p.area, date: p.date, rep: '', repDay: 0, time: p.time, remind: p.kind === 'rem' ? 0 : 15, remOn: '', remAt: '', end: '', until: '', goal: '', focus: p.focus ? p.date || t : '', fo: p.focus ? Date.now() : 0, done: false, doneAt: '', created: Date.now() });
+closeSheet(); undoBuf = [[id, null]];
+const a = areaOf(p.area), bits = [p.date ? qDayLabel(p.date).toLowerCase() : '', p.time, a ? a.name : ''].filter(Boolean);
+toast('Додано' + (bits.length ? ' · ' + bits.join(' · ') : ''), true); buzz('success'); render(true);
+};
+
+/* --- 2. buttons inside notifications --- */
+const NACT = [
+{ id: 'lad-task', actions: [{ id: 'done', title: 'Готово' }, { id: 'snooze', title: 'Відкласти на годину' }] },
+{ id: 'lad-pay', actions: [{ id: 'paid', title: 'Оплачено' }, { id: 'snooze', title: 'Відкласти на годину' }] },
+{ id: 'lad-snz', actions: [{ id: 'snooze', title: 'Відкласти на годину' }] }
+];
+const snzGet = () => { try { return JSON.parse(lsGet('lad-snz') || '[]').filter((z) => z && z.at > Date.now()); } catch (e) { return []; } };
+const snzSet = (L) => lsSet('lad-snz', JSON.stringify(L.slice(-30)));
+function snzAdd(n) {
+const ex = Object.assign({}, n.extra || {}), key = String(ex.key || n.id || uid());
+const L = snzGet().filter((z) => z.key !== key);
+L.push({ key, at: Date.now() + 3600e3, title: n.title || 'Лад', body: String(n.body || '').replace(/^Відкладено · /, ''), ex });
+snzSet(L);
+}
+function notifAction(a) {
+const n = (a && a.notification) || {}, ex = n.extra || {}, act = (a && a.actionId) || 'tap', x = ex.id ? S[ex.id] : null;
+if (act === 'done') { if (x && x.k === 'task' && !x.done) { A.toggle({ id: ex.id }); toast('Готово: ' + x.title); } else location.hash = '#today'; }
+else if (act === 'paid') { if (x && ex.mk) { const paid = Object.assign({}, x.paid || {}); paid[ex.mk] = paid[ex.mk] || today(); put(ex.id, Object.assign({}, x, { paid })); render(true); toast('Позначено як оплачене'); } }
+else if (act === 'snooze') { snzAdd(n); toast('Нагадаю через годину'); }
+else location.hash = '#today';
+notifKick(1200);
+}
+
+/* --- 3. shortcuts on the app icon (lad://add, lad://state, lad://read) --- */
+function readShortcut() {
+const tm = S['tm-read'], bks = all('book');
+let b = tm && S[tm.book] ? Object.assign({ id: tm.book }, S[tm.book]) : null;
+if (!b) { const r = bks.filter((x) => x.status === 'reading').sort((p, q) => (q.upd || q.created || 0) - (p.upd || p.created || 0))[0]; if (r) { A.readStart({ id: r.id }); b = r; toast('Таймер читання запущено · ' + r.title); } }
+const area = (b && b.area) || (bks[0] && bks[0].area);
+if (area && areaOf(area)) A.go({ h: 'area-' + area, t: 'books' });
+else toast('Додайте книгу в сфері, щоб засікати читання');
+}
+function scOpen(u) {
+const m = String(u || '').match(/^lad:\/\/([a-z]+)/i); if (!m) return;
+const k = m[1].toLowerCase();
+whenFree(() => {
+if (k === 'add') A.quick();
+else if (k === 'state') { if (location.hash !== '#today') location.hash = '#today'; setTimeout(() => A.chkOpen(), 250); }
+else if (k === 'read') { closeSheet(); readShortcut(); }
+}, { cover: true, sheet: true, delay: 250 });
+}
+
+/* --- 4. carry unfinished tasks into today with one tap --- */
+const carryList = () => { const t = today(); return all('task').filter((x) => !x.done && !x.rep && (x.kind || 'task') === 'task' && x.date && x.date < t && !(x.until && x.until >= t)).sort((a, b) => b.date.localeCompare(a.date)); };
+function carryMove(id, to) {
+const x = S[id]; if (!x) return;
+const t = today(), z = Object.assign({}, x);
+if (to === 'done') { z.done = true; z.doneAt = t; }
+else { const old = x.date; z.date = to; if (x.focus && x.focus === old) z.focus = to || ''; if (x.remOn && x.remOn < t) z.remOn = to || ''; if (!to && x.remind === -2) z.remind = 15; }
+put(id, z);
+}
+function carryBanner() {
+const L = carryList(); if (!L.length || lsGet('lad-carry') === today()) return '';
+const n = L.length, y = addD(today(), -1), allY = L.every((x) => x.date === y);
+const w = pl(n, ['справа', 'справи', 'справ']);
+const head = (allY ? 'Учора ' : 'З минулих днів ') + (n === 1 ? 'лишилась 1 справа' : `лишилось ${n} ${w}`);
+return `<div class="dclose-b carry-b"><span><b>${head}</b><small>${esc(L.slice(0, 2).map((x) => x.title).join(' · '))}${n > 2 ? ' …' : ''}</small></span><button class="carry-x" data-a="carryHide" aria-label="Сховати до завтра">×</button><div class="carry-a"><button class="btn fill" data-a="carryAll">На сьогодні</button><button class="btn" data-a="carryOpen">Вибрати</button></div></div>`;
+}
+A.carryAll = () => {
+const L = carryList(), t = today(); if (!L.length) return;
+undoBuf = L.map((x) => [x.id, S[x.id]]);
+L.forEach((x) => carryMove(x.id, t));
+toast(`На сьогодні: ${L.length} ${pl(L.length, ['справа', 'справи', 'справ'])}`, true); buzz('success'); render(true);
+};
+A.carryHide = () => { lsSet('lad-carry', today()); render(true); };
+A.carryOpen = () => {
+const L = carryList();
+openSheet(`<h2>Незроблене</h2><p class="obsub" style="margin:2px 0 10px">Позначте, що перенести. Решта залишиться як є.</p><div class="cdmv carry-l">${L.map((x) => { const d = parseD(x.date), a = areaOf(x.area); return `<label><input type="checkbox" data-id="${esc(x.id)}" checked><span>${esc(x.title)}<small>${d.getDate()} ${MG[d.getMonth()]}${a ? ' · ' + esc(a.name) : ''}</small></span></label>`; }).join('')}</div><div class="carry-sb"><button class="btn fill" data-a="carryDo" data-to="today">На сьогодні</button><button class="btn" data-a="carryDo" data-to="tomorrow">На завтра</button><button class="btn" data-a="carryDo" data-to="none">Без дати</button><button class="btn" data-a="carryDo" data-to="done">Вже зроблено</button></div>`);
+};
+A.carryDo = (d) => {
+const ids = [...document.querySelectorAll('#sheet .carry-l input:checked')].map((i) => i.dataset.id);
+if (!ids.length) return toast('Позначте хоч одну справу');
+const t = today(), to = d.to === 'today' ? t : d.to === 'tomorrow' ? addD(t, 1) : d.to === 'none' ? '' : 'done';
+undoBuf = ids.map((id) => [id, S[id]]);
+ids.forEach((id) => carryMove(id, to));
+closeSheet();
+toast((d.to === 'done' ? 'Позначено зробленими: ' : d.to === 'none' ? 'Без дати: ' : d.to === 'tomorrow' ? 'На завтра: ' : 'На сьогодні: ') + ids.length, true); render(true);
+};
+
+/* --- 7. weekly backup into Documents/Lad + a monthly nudge to keep one off the phone --- */
+const bkGet = () => { try { return JSON.parse(lsGet('lad-bk') || 'null') || {}; } catch (e) { return {}; } };
+const bkSet = (o) => lsSet('lad-bk', JSON.stringify(Object.assign(bkGet(), o)));
+let bkBusy = false;
+async function bkWrite(manual) {
+const FS = plug('Filesystem');
+if (!FS || !ready || !setts()) { if (manual) toast('Автокопії працюють у застосунку на телефоні'); return false; }
+if (bkBusy) return false; bkBusy = true;
+try {
+flushAll();
+const name = 'lad-' + today() + '.json', data = JSON.stringify({ app: 'lad', v: 1, exported: new Date().toISOString(), docs: S });
+for (const dir of ['DOCUMENTS', 'DATA']) {
+try {
+await FS.writeFile({ path: 'Lad/' + name, data, directory: dir, encoding: 'utf8', recursive: true });
+bkSet({ at: Date.now(), dir, name, err: '' });
+bkPrune(FS, dir);
+if (manual) { toast(dir === 'DOCUMENTS' ? 'Копію збережено: Документи → Lad' : 'Копію збережено в памʼяті застосунку'); render(true); }
+return true;
+} catch (e) { bkSet({ err: String((e && e.message) || e).slice(0, 140) }); }
+}
+if (manual) toast('Не вдалося зберегти копію');
+return false;
+} finally { bkBusy = false; }
+}
+async function bkPrune(FS, dir) {
+try {
+const r = await FS.readdir({ path: 'Lad', directory: dir });
+const names = (r.files || []).map((f) => (typeof f === 'string' ? f : f.name)).filter((n) => /^lad-\d{4}-\d\d-\d\d\.json$/.test(n)).sort();
+for (const n of names.slice(0, Math.max(0, names.length - 8))) await FS.deleteFile({ path: 'Lad/' + n, directory: dir });
+} catch (e) {}
+}
+function bkAuto() {
+if (!LOCAL || !plug('Filesystem') || !setts()) return;
+if (!lsGet('lad-first')) lsSet('lad-first', String(Date.now()));
+if ((setts() || {}).autobk === false) return;
+const b = bkGet(); if (b.at && Date.now() - b.at < 7 * 864e5) return;
+setTimeout(() => bkWrite(false), 8000);
+}
+function bkWhen(ms) { const d = new Date(ms); return `${d.getDate()} ${MG[d.getMonth()]}, ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+function bkBanner() {
+if (!LOCAL || !window.Capacitor || !plug('Filesystem')) return '';
+const b = bkGet(), now = Date.now(), first = Number(lsGet('lad-first') || now);
+if (now - first < 5 * 864e5 || (b.shared && now - b.shared < 30 * 864e5) || (b.later && b.later > now)) return '';
+return `<div class="dclose-b carry-b bk-b"><span><b>Копія є лише на телефоні</b><small>Надішліть її собі в Google Диск чи Telegram, на випадок якщо телефон загубиться.</small></span><div class="carry-a"><button class="btn fill" data-a="bkShare">Надіслати</button><button class="btn" data-a="bkLater">Пізніше</button></div></div>`;
+}
+A.bkNow = () => bkWrite(true);
+A.bkLater = () => { bkSet({ later: Date.now() + 14 * 864e5 }); render(true); };
+A.bkShare = async () => { await A.exp(); bkSet({ shared: Date.now() }); render(true); };
+A.setAutoBk = (d) => { put('settings', Object.assign({}, setts(), { autobk: d.v === 'on' })); render(true); if (d.v === 'on') bkAuto(); };
+
+/* --- 8. update window + «what's new» --- */
+const newsFrom = (html) => { try { const m = String(html).match(/const LAD_NEWS = (\[.*?\]); \/\/END-NEWS/); return m ? JSON.parse(m[1]) : null; } catch (e) { return null; } };
+function newsHTML(list, pre) {
+const it = list.reduce((s, x) => s.concat(x.items || []), []);
+return `<div class="news"><span class="k">${pre ? 'ЩО В НІЙ' : 'ОНОВЛЕННЯ ВІД ' + esc(String(list[0].d || '').toUpperCase())}</span><ul>${it.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul></div>`;
+}
+function newsSheet(list) {
+lsSet('lad-news', LAD_NEWS[0].v);
+const apk = LOCAL && !!window.Capacitor && !!BUILD && !BUILD.sc;
+openSheet(`<h2>Що нового в Ладі</h2>${newsHTML(list)}${apk ? `<div class="news-apk"><b>Щоб зʼявилися ярлики на іконці</b><span>Один раз встановіть нову версію застосунку поверх цієї. Усі дані залишаться.</span><a class="btn" href="${APK_URL}">Завантажити Lad.apk</a></div>` : ''}<div class="sbtns"><button class="btn fill" data-a="closeSheet">Чудово</button></div>`);
+}
+function newsBoot(was, now) {
+const seen = lsGet('lad-news') || '', top = LAD_NEWS[0].v;
+if (!was && !seen) { lsSet('lad-news', top); return; }
+if (seen >= top) { if (was && was !== now) setTimeout(() => toast('Лад оновлено ✓'), 900); return; }
+whenFree(() => newsSheet(LAD_NEWS.filter((x) => !seen || x.v > seen)), { delay: 1200 });
+}
+let updNext = '';
+function updPop(remote) {
+const nw = newsFrom(remote) || [], seen = lsGet('lad-news') || LAD_NEWS[0].v, list = nw.filter((x) => x.v > seen);
+whenFree(() => {
+updNext = list.length ? list[0].v : '';
+openSheet(`<h2>Є оновлення Ладу</h2>${list.length ? newsHTML(list, true) : '<p class="obsub" style="margin:4px 0 12px">Невеликі виправлення і покращення.</p>'}<p class="news-note">Дані залишаться на місці. Застосунок перезапуститься за секунду.</p><div class="sbtns"><button class="btn" data-a="closeSheet">Пізніше</button><button class="btn fill" data-a="updApply">Оновити зараз</button></div>`);
+}, { delay: 400 });
+}
+{ const ua0 = A.updApply; A.updApply = async () => { if (updNext) lsSet('lad-news', updNext); return ua0(); }; }
+let updLast = Date.now();
+function updResume() { if (Date.now() - updLast < 3 * 3600e3) return; updLast = Date.now(); setTimeout(() => updCheck(false), 1500); }
+
+/* --- native wiring: action buttons, shortcuts, backup --- */
+{
+const ns0 = nativeSetup;
+nativeSetup = function () {
+ns0();
+const App = plug('App'), LN = plug('LocalNotifications');
+if (LN && LN.registerActionTypes) try { Promise.resolve(LN.registerActionTypes({ types: NACT })).catch(() => {}); } catch (e) {}
+if (App) {
+try { App.addListener('appUrlOpen', (d) => scOpen(d && d.url)); } catch (e) {}
+try { Promise.resolve(App.getLaunchUrl && App.getLaunchUrl()).then((d) => { const u = d && d.url; if (!u) return; let seen = ''; try { seen = sessionStorage.getItem('lad-lu') || ''; sessionStorage.setItem('lad-lu', u); } catch (e) {} if (seen !== u) scOpen(u); }).catch(() => {}); } catch (e) {}
+}
+bkAuto();
+};
+}
+
+/* --- 5. settings: the essentials first, the rest folded into sections --- */
+const SET_TOP = ['ПРОФІЛЬ', 'ТЕМА', 'КОМПАНЬЙОН', 'СПОВІЩЕННЯ', 'ЗАХИСТ', 'РЕЗЕРВНА КОПІЯ'];
+const SET_GRP = [
+['look', 'Вигляд і календар', 'Вигляд сфер, період, обкладинка ранку, календар', ['ВИГЛЯД СФЕР', 'ПЕРІОД ЗА ЗАМОВЧУВАННЯМ', 'ОБКЛАДИНКА РАНКУ', 'КАЛЕНДАР']],
+['areas', 'Сфери і рутини', 'Назви, кольори, ранок і вечір', ['СФЕРИ', 'РУТИНИ']],
+['gcal', 'Google Календар', 'Підключення і показ подій', ['GOOGLE КАЛЕНДАР']],
+['data', 'Дані', 'Експорт, імпорт, таблиці', ['ДАНІ']],
+['app', 'Застосунок', 'Версія й оновлення', ['ЗАСТОСУНОК']],
+['more', 'Інше', 'Знайомство заново', ['ІНШЕ']]
+];
+function setRegroup(html) {
+const T = document.createElement('template'); T.innerHTML = html;
+const sec = T.content.querySelector('.sec'); if (!sec) return html;
+const head = [], secs = []; let cur = null;
+for (const n of [...sec.childNodes]) {
+if (n.nodeType === 1 && n.matches('p.k')) { cur = { t: n.textContent.trim().toUpperCase(), nodes: [n] }; secs.push(cur); }
+else if (cur) cur.nodes.push(n); else head.push(n);
+}
+if (!secs.length) return html;
+const used = new Set(), by = (t) => secs.filter((s) => !used.has(s) && s.t === t);
+if (LOCAL) by('ДАНІ').forEach((s) => used.add(s));
+sec.textContent = '';
+head.forEach((n) => sec.appendChild(n));
+for (const t of SET_TOP) for (const s of by(t)) { used.add(s); s.nodes.forEach((n) => sec.appendChild(n)); }
+const gr = SET_GRP.map(([k, n, sub, ts]) => [k, n, sub, ts.flatMap(by)]);
+gr.forEach((g) => g[3].forEach((s) => used.add(s)));
+const rest = secs.filter((s) => !used.has(s));
+if (rest.length) { const o = gr.find((g) => g[0] === 'more'); o[3] = rest.concat(o[3]); }
+const box = document.createElement('div'); box.className = 'sgrp-all';
+box.innerHTML = '<p class="k sgrp-t">БІЛЬШЕ НАЛАШТУВАНЬ</p>';
+const open = ui.sgrp || {};
+for (const [k, n, sub, ss] of gr) {
+if (!ss.length) continue;
+const S1 = document.createElement('section'); S1.className = 'sgrp' + (open[k] ? ' open' : ''); S1.dataset.g = k;
+S1.innerHTML = `<button class="sgrp-h" data-a="setGrp" data-g="${k}" aria-expanded="${!!open[k]}"><span><b>${n}</b><small>${sub}</small></span><i aria-hidden="true">›</i></button><div class="sgrp-b"${open[k] ? '' : ' hidden'}></div>`;
+const b = S1.querySelector('.sgrp-b'); ss.forEach((s) => s.nodes.forEach((x) => b.appendChild(x)));
+box.appendChild(S1);
+}
+sec.appendChild(box);
+const W = document.createElement('div'); W.appendChild(T.content); return W.innerHTML;
+}
+{ const vs0 = viewSettings; viewSettings = function () { const h = vs0(); try { return setRegroup(h); } catch (e) { console.error(e); return h; } }; }
+A.setGrp = (d, el) => {
+ui.sgrp = ui.sgrp || {}; const on = !ui.sgrp[d.g]; ui.sgrp[d.g] = on;
+const s = el && el.closest('.sgrp'); if (!s) return render(true);
+s.classList.toggle('open', on); el.setAttribute('aria-expanded', on);
+const b = s.querySelector('.sgrp-b'); if (b) b.hidden = !on;
+if (on) setTimeout(() => { try { s.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }, 60);
+};
+localSettings = function () {
+if (!LOCAL) return '';
+const st = setts() || {}, nat = !!plug('LocalNotifications'), u = updGet(), fs = !!plug('Filesystem'), b = bkGet();
+let h = '';
+if (nat) h += `<p class="k" style="margin-top:20px">СПОВІЩЕННЯ</p><div class="kv"><span>Що приходить</span><span>нагадування, оплати, дати</span></div><span class="k" style="display:block;margin:12px 0 4px">РАНКОВЕ ЗВЕДЕННЯ О ${esc(st.wake || '08:30')}</span><div class="seg"><button class="${st.digest !== false ? 'on' : ''}" data-a="setDigest" data-v="on">Надсилати</button><button class="${st.digest === false ? 'on' : ''}" data-a="setDigest" data-v="off">Ні</button></div><div class="sbtns" style="margin-top:10px"><button class="btn" data-a="notifCheck">Перевірити сповіщення</button></div><p class="sx-note">У нагадуваннях є кнопки «Готово» і «Відкласти на годину».</p>`;
+h += `<p class="k" style="margin-top:20px">РЕЗЕРВНА КОПІЯ</p>`;
+if (fs) h += `<span class="k" style="display:block;margin:6px 0 4px">АВТОКОПІЯ ЩОТИЖНЯ</span><div class="seg"><button class="${st.autobk !== false ? 'on' : ''}" data-a="setAutoBk" data-v="on">Увімкнено</button><button class="${st.autobk === false ? 'on' : ''}" data-a="setAutoBk" data-v="off">Вимкнено</button></div><div class="kv" style="margin-top:8px"><span>Остання копія</span><span>${b.at ? bkWhen(b.at) : 'ще не було'}</span></div><div class="kv"><span>Де лежить</span><span>${!b.at ? '—' : b.dir === 'DATA' ? 'у памʼяті застосунку' : 'Файли → Документи → Lad'}</span></div>`;
+h += `<div class="sbtns" style="margin-top:10px">${fs ? '<button class="btn" data-a="bkNow">Зробити зараз</button>' : ''}<button class="btn fill" data-a="bkShare">Надіслати в хмару</button></div><div class="sbtns" style="margin-top:8px"><button class="btn" data-a="imp">Відновити з файлу</button><button class="btn" data-a="csvSheet">Таблиці CSV</button></div><p class="sx-note">Копія на телефоні рятує, якщо застосунок випадково видалити. Якщо загубиться сам телефон, допоможе лише копія в Google Диску чи Telegram.</p>`;
+h += `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class="kv"><span>Версія</span><span>${APP_V}${BUILD ? ' · збірка ' + BUILD.n : ''}</span></div><div class="kv"><span>Дані</span><span>на цьому телефоні</span></div>${plug('WebView') ? `<div class="sbtns" style="margin-top:10px"><button class="btn" data-a="${u ? 'updApply' : 'updCheck'}">${u ? 'Оновити зараз' : 'Перевірити оновлення'}</button><button class="btn" data-a="newsOpen">Що нового</button></div>` : ''}${window.Capacitor && BUILD && !BUILD.sc ? `<p class="sx-note">Для ярликів на іконці встановіть нову версію застосунку: <a href="${APK_URL}">Lad.apk</a>. Дані залишаться.</p>` : ''}`;
+return h;
+};
+A.newsOpen = () => newsSheet(LAD_NEWS.slice(0, 1));
+
+/* --- 6. one-time hint about swiping tasks --- */
+const SW_SEL = '.trow,.w-gr,.w-todo,.w-lit li:not(.w-lit-add),.w-fl,.w-pi,.w-stg,.w-vt,.w-step:not(.add)';
+function coachSwipe() {
+if (lsGet('lad-hint-sw') || route().name !== 'today' || document.querySelector('.coach')) return;
+if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches)) return;
+const rows = [...document.querySelectorAll('#view :is(' + SW_SEL + ')')];
+const r = rows.find((el) => { const b = el.querySelector('[data-id]') || (el.dataset.id ? el : null), x = b && S[b.dataset.id]; return x && x.k === 'task'; });
+if (!r) return;
+const id = (r.querySelector('[data-id]') || r).dataset.id, title = (S[id] && S[id].title) || 'Ваша справа';
+const C = document.createElement('div'); C.className = 'coach'; C.setAttribute('role', 'dialog'); C.setAttribute('aria-label', 'Порада');
+C.innerHTML = `<b>Справи можна гортати пальцем</b><p>Проведіть справу вліво, і вона стане виконаною. Вправо, і вона переїде на завтра.</p><div class="coach-demo" aria-hidden="true"><span class="r">Завтра →</span><span class="l">← Готово</span><i>${esc(title)}</i></div><button class="btn fill" data-a="coachOk">Зрозуміло</button>`;
+document.body.appendChild(C);
+r.classList.add('sw-hl');
+}
+A.coachOk = () => { lsSet('lad-hint-sw', '1'); const c = document.querySelector('.coach'); if (c) { c.classList.add('out'); setTimeout(() => c.remove(), 260); } document.querySelectorAll('.sw-hl').forEach((x) => x.classList.remove('sw-hl')); };
+function coachTry() { if (!lsGet('lad-hint-sw')) whenFree(coachSwipe, { delay: 1800 }); }
+window.addEventListener('hashchange', () => { document.querySelectorAll('.coach').forEach((c) => c.remove()); if (location.hash === '#today' || location.hash === '') coachTry(); });
+
+/* banners on the day screen */
+{ const db0 = dayBanners; dayBanners = function () { return carryBanner() + bkBanner() + db0(); }; }
+coachTry();
+
+window.__lad = { A, render, qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
 boot();
 }
 </script>

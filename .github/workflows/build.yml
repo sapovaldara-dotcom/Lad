@@ -40,7 +40,7 @@ jobs:
         run: |
           F=$(node -p "const p=require('@capacitor/core/package.json'); require('path').join(require('path').dirname(require.resolve('@capacitor/core/package.json')), p.unpkg || 'dist/capacitor.js')")
           cp "$F" web/capacitor.js
-          echo "{\"n\":$RUN,\"src\":\"$SRC\"}" > web/build.json
+          echo "{\"n\":$RUN,\"src\":\"$SRC\",\"sc\":1}" > web/build.json
           cat web/build.json
 
       - name: Створити Android-проєкт
@@ -61,6 +61,9 @@ jobs:
           perms = ['POST_NOTIFICATIONS', 'SCHEDULE_EXACT_ALARM', 'USE_EXACT_ALARM', 'RECEIVE_BOOT_COMPLETED', 'WAKE_LOCK']
           add = ''.join('    <uses-permission android:name="android.permission.%s" />\n' % p for p in perms if 'permission.%s"' % p not in s)
           s = s.replace('</manifest>', add + '</manifest>', 1)
+          if 'android.app.shortcuts' not in s:
+              s = s.replace('</activity>', '    <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />\n        </activity>', 1)
+          assert 'android.app.shortcuts' in s, 'shortcuts meta-data not added'
           open(m, 'w').write(s)
           g = 'android/app/build.gradle'
           s = open(g).read()

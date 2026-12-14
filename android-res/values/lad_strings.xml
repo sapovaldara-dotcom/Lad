@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_add">Нова справа</string>
+    <string name="sc_add_long">Швидко додати справу</string>
+    <string name="sc_state">Як я сьогодні</string>
+    <string name="sc_read">Таймер читання</string>
+</resources>
