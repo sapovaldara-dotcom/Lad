@@ -833,7 +833,7 @@ html.desk .sgrab{display:none}
 .c-fly .cwing{transition:transform .6s}.c-calm .cfly,.c-bloom .cfly{animation:cFlut 1.6s ease-in-out infinite;transform-origin:75px 96px}
 .c-bloom.c-fly .cfly{animation-duration:.9s}
 .csv .ceye{transform-box:fill-box;transform-origin:center;animation:gBlink 5.5s infinite}
-.c-bloom .csun{animation:cRay 14s linear infinite;transform-origin:75px 82px}
+.c-bloom .crays{animation:cRay 14s linear infinite;transform-origin:75px 82px}
 .c-cactus.c-bloom g g{animation:cSway 4s ease-in-out infinite;transform-origin:75px 140px}
 .c-bot.c-bloom{animation:cHop 1.4s ease-in-out infinite}
 }
@@ -984,6 +984,15 @@ body.locked{overflow:hidden}
 @media (prefers-reduced-motion:no-preference){.moodok.just{animation:moodIn .55s cubic-bezier(.2,1.2,.4,1)}}
 @keyframes moodIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
 .dnote{margin-top:10px}.dnote summary{cursor:pointer;font-size:13.5px;color:var(--mute);list-style:none}.dnote summary::before{content:'+ '}.dnote[open] summary::before{content:'– '}
+</style>
+
+<style>
+/* companions: let the glow breathe instead of ending in a hard square */
+:is(.w-gcomp,.w-pcomp,.w-dcomp,.w-comp,.w-vcomp,.cpv,.w-bud,.art) svg{overflow:visible}
+.chalo{transform-box:fill-box;transform-origin:center}
+:is(.w-gcomp,.w-pcomp,.w-dcomp,.w-comp,.cpv) .chalo{transform:scale(.62);opacity:.75}
+.cpk{overflow:hidden}
+.w-gcomp{width:76px;height:90px}
 </style>
 
 </head>
@@ -1816,7 +1825,7 @@ const STAR = (x, y, r, o) => `<path d="M${x} ${y - r}L${x + r * 0.23} ${y - r * 
 function compSVG(kind, mood, gid) { if (kind === 'glow') return glowSVG(mood, gid); return compSVG0(kind, mood, gid); }
 function compSVG0(kind, mood, gid) {
 const glow = mood === 'bloom' ? [0.85, 0.45] : mood === 'sad' ? [0.22, 0.08] : [0.6, 0.25];
-let s = `<defs><radialGradient id="${gid}" cx="50%" cy="46%" r="52%"><stop offset="0" style="stop-color:var(--cglow,#F6A445)" stop-opacity="${glow[0]}"/><stop offset=".45" style="stop-color:var(--cglow2,#E8892B)" stop-opacity="${glow[1]}"/><stop offset="1" style="stop-color:var(--cglow2,#E8892B)" stop-opacity="0"/></radialGradient></defs><circle cx="76" cy="82" r="90" fill="url(#${gid})"/>`;
+let s = `<defs><radialGradient id="${gid}" cx="50%" cy="46%" r="52%"><stop offset="0" style="stop-color:var(--cglow,#F6A445)" stop-opacity="${glow[0]}"/><stop offset=".45" style="stop-color:var(--cglow2,#E8892B)" stop-opacity="${glow[1]}"/><stop offset="1" style="stop-color:var(--cglow2,#E8892B)" stop-opacity="0"/></radialGradient></defs><circle class="chalo" cx="76" cy="82" r="90" fill="url(#${gid})"/>`;
 if (kind === 'cat') {
 s += '<ellipse cx="75" cy="168" rx="54" ry="11" fill="#490B0C"/><ellipse cx="75" cy="165" rx="48" ry="7" fill="#6A1A1B"/><path d="M102 158C130 156 136 128 118 116" stroke="#C8742A" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M46 162C42 132 54 108 75 108C96 108 108 132 104 162Z" fill="#C8742A"/><path d="M75 108C96 108 108 132 104 162H84C90 140 88 120 75 108Z" fill="#A85F22"/><ellipse cx="73" cy="134" rx="10" ry="16" fill="#F3E5C2"/><ellipse cx="64" cy="161" rx="8" ry="4.5" fill="#F3E5C2"/><ellipse cx="84" cy="161" rx="8" ry="4.5" fill="#EAD6A8"/><path d="M54 80L57 52L73 66Z" fill="#C8742A"/><path d="M96 80L93 52L77 66Z" fill="#A85F22"/><path d="M58.5 72L60 59L68 66Z" fill="#E8A86A"/><path d="M91.5 72L90 59L82 66Z" fill="#E8A86A"/><circle cx="75" cy="88" r="25" fill="#C8742A"/><path d="M75 63A25 25 0 0 1 100 88A25 25 0 0 1 82 112C92 100 92 76 75 63Z" fill="#A85F22"/><path d="M70 66L72 74M75 64V73M80 66L78 74" stroke="#8A4A18" stroke-width="2.5" stroke-linecap="round"/>';
 s += mood === 'sad' ? '<path d="M62 89h9M79 89h9" stroke="#1D120E" stroke-width="2.2" stroke-linecap="round"/>' : '<path d="M61 88q5 5 10 0M79 88q5 5 10 0" stroke="#1D120E" stroke-width="2" fill="none" stroke-linecap="round"/>';
@@ -4043,7 +4052,7 @@ none: { n: 'Без компаньйона', def: 'День', w: { sad: 'важк
 compKind = function (st) { const c = st && st.comp; if (c === 'auto') return THEME_COMP[skin()] || 'ficus'; return COMPS[c] ? c : 'ficus'; };
 function compName(st, kind) { st = st || {}; const N = st.names || {}; if (N[kind]) return N[kind]; if (st.name && (kind === (st.comp === 'cat' ? 'cat' : 'ficus') || (st.comp === kind && kind !== 'none'))) return st.name; return COMPS[kind].def; }
 function compInfo(mood) { const st = setts() || {}, kind = compKind(st), C = COMPS[kind]; return { kind, nm: compName(st, kind), w: C.w[mood || 'calm'], C }; }
-const halo = (gid, mood) => { const g = mood === 'bloom' ? [0.85, 0.45] : mood === 'sad' ? [0.22, 0.08] : [0.6, 0.25]; return `<defs><radialGradient id="${gid}" cx="50%" cy="46%" r="52%"><stop offset="0" style="stop-color:var(--cglow,#F6A445)" stop-opacity="${g[0]}"/><stop offset=".45" style="stop-color:var(--cglow2,#E8892B)" stop-opacity="${g[1]}"/><stop offset="1" style="stop-color:var(--cglow2,#E8892B)" stop-opacity="0"/></radialGradient></defs><circle cx="76" cy="82" r="90" fill="url(#${gid})"/>`; };
+const halo = (gid, mood) => { const g = mood === 'bloom' ? [0.85, 0.45] : mood === 'sad' ? [0.22, 0.08] : [0.6, 0.25]; return `<defs><radialGradient id="${gid}" cx="50%" cy="46%" r="52%"><stop offset="0" style="stop-color:var(--cglow,#F6A445)" stop-opacity="${g[0]}"/><stop offset=".45" style="stop-color:var(--cglow2,#E8892B)" stop-opacity="${g[1]}"/><stop offset="1" style="stop-color:var(--cglow2,#E8892B)" stop-opacity="0"/></radialGradient></defs><circle class="chalo" cx="76" cy="82" r="90" fill="url(#${gid})"/>`; };
 const SV = (inner, cls, label) => `<svg viewBox="0 0 150 182" width="100%" height="100%" class="csv ${cls}" role="img" aria-label="${label}">${inner}</svg>`;
 const eyesF = (x1, x2, y, mood, col) => mood === 'sad' ? `<path d="M${x1 - 5} ${y}h10M${x2 - 5} ${y}h10" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>` : mood === 'bloom' ? `<path d="M${x1 - 5} ${y + 1}q5 -6 10 0M${x2 - 5} ${y + 1}q5 -6 10 0" stroke="${col}" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : `<g class="ceye"><ellipse cx="${x1}" cy="${y}" rx="3" ry="4" fill="${col}"/><ellipse cx="${x2}" cy="${y}" rx="3" ry="4" fill="${col}"/></g>`;
 function flySVG(mood, gid) {
@@ -4056,8 +4065,8 @@ const tilt = mood === 'sad' ? 'rotate(-7 75 150)' : '', fl = mood === 'bloom' ? 
 return SV(halo(gid, mood) + `<ellipse cx="75" cy="168" rx="46" ry="7" fill="rgba(120,80,40,.18)"/><path d="M44 132h62l-7 34H51Z" fill="#E7C7A6"/><rect x="40" y="126" width="70" height="12" rx="4" fill="#F1D6BA"/><g transform="${tilt}"><path d="M75 60C93 60 99 76 99 96V130H51V96C51 76 57 60 75 60Z" fill="#7FA37A"/><path d="M99 102h8c8 0 10-6 10-14V80" stroke="#7FA37A" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M51 110h-8c-8 0-10-6-10-14v-6" stroke="#7FA37A" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M63 70v52M75 64v62M87 70v52" stroke="#6A8F66" stroke-width="1.5" opacity=".6"/>${[[60, 80], [90, 84], [68, 104], [84, 112], [78, 76]].map(([x, y]) => `<path d="M${x} ${y}l-3 -2M${x} ${y}l3 -2" stroke="#F5EFD8" stroke-width="1.2" stroke-linecap="round"/>`).join('')}${eyesF(67, 83, 92, mood, '#2E3B2C')}<ellipse cx="61" cy="99" rx="4" ry="2.5" fill="#F2A08A" opacity=".7"/><ellipse cx="89" cy="99" rx="4" ry="2.5" fill="#F2A08A" opacity=".7"/>${fl}</g><circle cx="122" cy="160" r="7" fill="#F5EFE8"/><circle cx="31" cy="162" r="5" fill="#F5EFE8"/>`, 'c-cactus c-' + mood, 'Кактус');
 }
 function sunSVG(mood, gid) {
-const y = mood === 'bloom' ? 82 : mood === 'calm' ? 112 : 132;
-return SV(halo(gid, mood) + `<defs><radialGradient id="${gid}s" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#FFC27A"/><stop offset=".6" stop-color="#FF7A2A"/><stop offset="1" stop-color="#F0531A"/></radialGradient><clipPath id="${gid}c"><rect x="0" y="0" width="150" height="138"/></clipPath></defs><g clip-path="url(#${gid}c)"><g class="csun">${mood === 'bloom' ? Array.from({ length: 12 }, (_, i) => { const a = (i * 30 * Math.PI) / 180; return `<path d="M${(75 + 44 * Math.cos(a)).toFixed(1)} ${(y + 44 * Math.sin(a)).toFixed(1)}L${(75 + 58 * Math.cos(a)).toFixed(1)} ${(y + 58 * Math.sin(a)).toFixed(1)}" stroke="#FF8A3D" stroke-width="4" stroke-linecap="round"/>`; }).join('') : ''}<circle cx="75" cy="${y}" r="36" fill="url(#${gid}s)"/>${eyesF(64, 86, y - 4, mood, '#7A2A08')}<path d="M68 ${y + 10}q7 ${mood === 'sad' ? -3 : 6} 14 0" stroke="#7A2A08" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="58" cy="${y + 6}" rx="5" ry="3" fill="#FF5A3A" opacity=".4"/><ellipse cx="92" cy="${y + 6}" rx="5" ry="3" fill="#FF5A3A" opacity=".4"/></g></g><path d="M8 138H142" stroke="var(--ink,#111)" stroke-width="1.5" opacity=".5"/><path d="M30 150H120M50 160H100" stroke="var(--ink,#111)" stroke-width="1" opacity=".25"/>${mood === 'sad' ? '<path d="M70 118c0-10 10-16 18-12 4-8 18-8 22 2 10 0 14 12 6 18H74c-6 0-8-4-4-8z" fill="#FFFFFF" opacity=".95"/>' : ''}`, 'c-sun c-' + mood, 'Сонечко');
+const y = mood === 'bloom' ? 82 : mood === 'calm' ? 96 : 100;
+return SV(halo(gid, mood) + `<defs><radialGradient id="${gid}s" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#FFC27A"/><stop offset=".6" stop-color="#FF7A2A"/><stop offset="1" stop-color="#F0531A"/></radialGradient><clipPath id="${gid}c"><rect x="0" y="0" width="150" height="138"/></clipPath></defs><g clip-path="url(#${gid}c)"><g class="csun"><g class="crays">${mood === 'bloom' ? Array.from({ length: 12 }, (_, i) => { const a = (i * 30 * Math.PI) / 180; return `<path d="M${(75 + 44 * Math.cos(a)).toFixed(1)} ${(y + 44 * Math.sin(a)).toFixed(1)}L${(75 + 58 * Math.cos(a)).toFixed(1)} ${(y + 58 * Math.sin(a)).toFixed(1)}" stroke="#FF8A3D" stroke-width="4" stroke-linecap="round"/>`; }).join('') : ''}</g><circle cx="75" cy="${y}" r="36" fill="url(#${gid}s)"/>${eyesF(64, 86, y - 4, mood, '#7A2A08')}<path d="M68 ${y + 10}q7 ${mood === 'sad' ? -3 : 6} 14 0" stroke="#7A2A08" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="58" cy="${y + 6}" rx="5" ry="3" fill="#FF5A3A" opacity=".4"/><ellipse cx="92" cy="${y + 6}" rx="5" ry="3" fill="#FF5A3A" opacity=".4"/></g></g><path d="M8 138H142" stroke="var(--ink,#111)" stroke-width="1.5" opacity=".5"/><path d="M30 150H120M50 160H100" stroke="var(--ink,#111)" stroke-width="1" opacity=".25"/>${mood === 'sad' ? '<path d="M66 122c0-12 12-19 22-14 5-10 22-10 27 2 12 0 17 15 7 22H71c-7 0-10-5-5-10z" fill="#FFFFFF" opacity=".96"/>' : ''}`, 'c-sun c-' + mood, 'Сонечко');
 }
 function botSVG(mood, gid) {
 const lime = mood === 'sad' ? '#9AA07A' : '#D7F36F', ant = mood === 'sad' ? 'M75 52C78 44 86 42 90 46' : 'M75 52V36';
