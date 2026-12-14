@@ -1076,6 +1076,53 @@ body.locked{overflow:hidden}
 .sy-ch small{font-size:12.5px;line-height:1.4;color:var(--mute);padding:0 4px}
 .sy-st b{font-weight:600}
 .sy-err:empty{display:none}
+.wkb{margin:12px 16px 0;padding:14px 14px 10px;border-radius:var(--rad,14px);background:var(--card,var(--panel));border:1px solid var(--line);border-left:4px solid var(--wc,var(--ink))}
+.wkh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+.wkh>span{display:flex;flex-direction:column;gap:2px}
+.wkh b{font-size:17px}
+.wkn{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.wkok{margin:8px 0 2px;font-size:13px;color:var(--mute)}
+.wkl{display:flex;flex-direction:column}
+.dty{border-top:1px solid var(--line)}
+.wkl .dty:first-child{border-top:0}
+.dty-r{display:flex;align-items:center;gap:4px;min-height:48px}
+.dty-c{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;padding:0;cursor:pointer;color:var(--ink)}
+.dty-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:6px 0;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.dty-t span{font-size:15px;line-height:1.3}
+.dty-t small{font-size:12px;color:var(--mute)}
+.dty.done .dty-t span{text-decoration:line-through;opacity:.55}
+.dty-s{display:flex;flex-direction:column;padding:0 0 8px 44px}
+.dsubi{display:flex;align-items:center;gap:10px;min-height:36px;border:0;background:none;padding:0;text-align:left;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.dsubi .cbx{width:18px;height:18px}
+.dsubi.on span:last-child{text-decoration:line-through;opacity:.55}
+.wkset{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--rad,12px)}
+.wkset>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.wkset b{font-size:16px}
+.wkset small{font-size:12.5px;line-height:1.4;color:var(--mute)}
+.dall{display:flex;flex-direction:column}
+.dall-r{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 2px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.dall-r>span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dall-r b{font-weight:500;font-size:15px}
+.dall-r small{font-size:12px;color:var(--mute)}
+.dall-r i{font-style:normal;color:var(--mute);font-size:20px}
+.dchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.pchip{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-size:13.5px;cursor:pointer}
+.pchip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.inrow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.subs{margin:14px 0 4px}
+.subs>.k{display:block;margin-bottom:4px}
+.subr{display:flex;align-items:center;gap:6px;min-height:40px;border-bottom:1px solid var(--line)}
+.subcb{width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;background:none;padding:0;cursor:pointer;color:var(--ink)}
+.subcb .cbx{width:18px;height:18px}
+.subdot{width:6px;height:6px;margin:0 8px 0 6px;border-radius:50%;background:var(--mute);flex:none}
+.subt{flex:1;min-width:0;font-size:14.5px}
+.subt.x{text-decoration:line-through;opacity:.55}
+.subx{width:36px;height:36px;flex:none;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer}
+.subadd{display:flex;gap:8px;margin-top:8px}
+.subadd .inp{flex:1;min-height:42px}
+.subadd .btn{min-width:46px;justify-content:center}
+.subc{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);font-size:11px;font-weight:600;line-height:1.5;color:var(--mute);vertical-align:middle;text-decoration:none!important;font-variant-numeric:tabular-nums}
+.subc.full{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -2250,7 +2297,7 @@ ${all('goal').filter((g) => !g.done || g.id === v.goal).length ? `<label class="
 <label class="field"><span>Нагадати</span><select class="inp" id="tRem" onchange="var f=document.getElementById('tRemF');if(f)f.style.display=this.value==='-2'?'flex':'none'">${[[-1, 'Не нагадувати'], [0, 'Вчасно'], [10, 'За 10 хв'], [15, 'За 15 хв'], [30, 'За 30 хв'], [60, 'За 1 год'], [-2, 'У вибраний день…']].map(([n, l]) => `<option value="${n}"${Number(v.remind) === n ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
 <div class="inrow" id="tRemF" style="display:${Number(v.remind) === -2 ? 'flex' : 'none'}"><label class="field" style="flex:1"><span>День нагадування</span><input class="inp" type="date" id="tRemOn" value="${esc(v.remOn || '')}"></label><label class="field" style="flex:1"><span>О котрій</span><input class="inp" type="time" id="tRemAt" value="${esc(v.remAt || '')}"></label></div>
 <label class="field"><span>Повторювати</span><select class="inp" id="tRep">${REP.map(([k, l]) => `<option value="${k}"${(v.rep || '') === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
-<button class="prow" data-a="tFocus" id="tFocusRow" style="margin-top:12px;${ctx.kind !== 'task' ? 'display:none' : ''}"><span class="cbx${ctx.focus ? ' on' : ''}" id="tFocusBox">${IC.check}</span><span class="t14">У фокус дня (сьогодні)</span></button>
+${(ctx.subs = (v.subs || []).map((s) => Object.assign({}, s)), ctx.dsub = 0, subsEditor())}<button class="prow" data-a="tFocus" id="tFocusRow" style="margin-top:12px;${ctx.kind !== 'task' ? 'display:none' : ''}"><span class="cbx${ctx.focus ? ' on' : ''}" id="tFocusBox">${IC.check}</span><span class="t14">У фокус дня (сьогодні)</span></button>
 ${x ? gcBtn('task', id) : ''}<div class="sbtns">${x ? `<button class="btn" data-a="delTask" data-id="${esc(id)}">Видалити</button>` : '<button class="btn" data-a="closeSheet">Скасувати</button>'}<button class="btn fill" data-a="saveTask">Зберегти</button></div>`);
 }
 function sheetFocus() {
@@ -2268,7 +2315,7 @@ openSheet(`<h2>Огляд тижня ${wk.w}</h2><p style="margin:0 0 10px;color
 }
 function sheetArea(id) {
 const a = id ? areaOf(id) : null;
-ctx = { id: id || '', color: a ? okColor(a.color) : PAL[areas().length % PAL.length], confirm: false, mods: a ? modsOf(a).slice() : [] };
+ctx = { id: id || '', color: a ? okColor(a.color) : PAL[areas().length % PAL.length], confirm: false, mods: a ? modsOf(a).slice() : [], hide: a ? hidOf(a).slice() : [] };
 const draw = () => `<h2>${a ? 'Сфера' : 'Нова сфера'}</h2><label class="field"><span>Назва</span><input class="inp" id="aName" value="${esc(a ? a.name : '')}" maxlength="30" data-enter="saveArea"></label><p class="k" style="margin:12px 0 6px">КОЛІР ПАПКИ</p><div class="swatches">${PAL.map((c) => `<button class="swb${c === ctx.color ? ' on' : ''}" data-a="swPick" data-c="${c}" style="background:${pc(c)}" aria-label="Колір ${c}"></button>`).join('')}</div>${modPicker()}<div class="sbtns">${a ? '<button class="btn" data-a="delArea">Видалити</button>' : '<button class="btn" data-a="closeSheet">Скасувати</button>'}<button class="btn fill" data-a="saveArea">Зберегти</button></div>`;
 ctx.draw = draw;
 openSheet(draw());
@@ -2310,7 +2357,7 @@ const focus = ctx.focus && (ctx.kind || 'task') === 'task' ? t : x.focus === t ?
 const gl = document.getElementById('tGoal') ? val('tGoal') : x.goal || '';
 if (ctx.kind !== 'rem' && val('tUntil') && val('tDate') && val('tUntil') < val('tDate')) return toast('Дата кінця раніше за початок');
 const un = ctx.kind !== 'rem' && !val('tRep') && val('tDate') && val('tUntil') > val('tDate') ? val('tUntil') : '';
-put(id, Object.assign({}, x, { k: 'task', kind: ctx.kind || 'task', end: ctx.kind === 'event' ? val('tEnd') : '', until: un, goal: gl, title: title.slice(0, 200), area: gl && S[gl] ? S[gl].area : val('tArea'), date: val('tDate') || (val('tRep') || ctx.kind === 'rem' ? t : ''), rep: val('tRep'), repDay: val('tRep') ? Number((val('tDate') || t).slice(8)) : 0, time: val('tTime'), remind: Number(val('tRem')), remOn: remDay ? val('tRemOn') : '', remAt: remDay ? val('tRemAt') || val('tTime') || '09:00' : '', focus, fo: ctx.focus && x.focus !== t ? Date.now() : x.fo || 0, done: !!x.done, doneAt: x.doneAt || '', created: x.created || Date.now() }));
+put(id, Object.assign({}, x, { k: 'task', kind: ctx.kind || 'task', end: ctx.kind === 'event' ? val('tEnd') : '', until: un, goal: gl, title: title.slice(0, 200), area: gl && S[gl] ? S[gl].area : val('tArea'), date: val('tDate') || (val('tRep') || ctx.kind === 'rem' ? t : ''), rep: val('tRep'), repDay: val('tRep') ? Number((val('tDate') || t).slice(8)) : 0, time: val('tTime'), remind: Number(val('tRem')), remOn: remDay ? val('tRemOn') : '', remAt: remDay ? val('tRemAt') || val('tTime') || '09:00' : '', focus, fo: ctx.focus && x.focus !== t ? Date.now() : x.fo || 0, done: !!x.done, doneAt: x.doneAt || '', created: x.created || Date.now(), subs: (ctx.subs || x.subs || []).filter((s) => s.t).map((s) => ({ id: s.id, t: s.t, d: !!s.d })) }));
 if (ctx.inboxId) put(ctx.inboxId, null);
 closeSheet(); render(true);
 },
@@ -2325,7 +2372,7 @@ saveRate() { const wk = isoWeek(today()).key, s = {}; document.querySelectorAll(
 selSpine(d) { ui.sel = Number(d.i) || 0; render(true); },
 editArea(d) { sheetArea(d.id || ''); },
 swPick(d) { ctx.color = d.c; const n = val('aName'); $('#sheet').innerHTML = ctx.draw(); const i = $('#aName'); if (i) i.value = n; },
-saveArea() { const name = val('aName').trim(); if (!name) return toast('Назвіть сферу'); const id = ctx.id || 'a-' + uid(), x = S[id] || { o: areas().reduce((m, a) => Math.max(m, (a.o ?? 0) + 1), 0) }; put(id, Object.assign({}, x, { k: 'area', name: name.slice(0, 30), color: okColor(ctx.color), mods: (ctx.mods || []).slice() })); closeSheet(); render(true); },
+saveArea() { const name = val('aName').trim(); if (!name) return toast('Назвіть сферу'); const id = ctx.id || 'a-' + uid(), x = S[id] || { o: areas().reduce((m, a) => Math.max(m, (a.o ?? 0) + 1), 0) }; put(id, Object.assign({}, x, { k: 'area', name: name.slice(0, 30), color: okColor(ctx.color), mods: (ctx.mods || []).slice(), hide: (ctx.hide || []).slice() })); closeSheet(); render(true); },
 delArea() {
 if (!ctx.confirm) { ctx.confirm = true; const b = $('#sheet [data-a=delArea]'); if (b) b.textContent = 'Точно видалити?'; return; }
 const id = ctx.id; const tasks = all('task').filter((x) => x.area === id), notes = all('note').filter((x) => x.area === id);
@@ -4769,7 +4816,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.14.4';
+const APP_V = '2026.12.14.5';
 let BUILD = null;
 const PL = {};
 function plug(n) {
@@ -4959,7 +5006,7 @@ return `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class=
 }
 
 /* ===== easier everyday use: quick line, notification buttons, shortcuts, carry-over, simpler settings, gesture hint, weekly backup, update window ===== */
-const LAD_NEWS = [{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
+const LAD_NEWS = [{"v":"2026.12.14e","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: задачі з періодичністю. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Підзадачі","У будь-якій справі можна додати підзадачі й відмічати їх по одній."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
 const APK_URL = 'https://github.com/sapovaldara-dotcom/Lad/releases/latest/download/Lad.apk';
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
@@ -5512,7 +5559,7 @@ openSheet(`<h2>Дані є і тут, і в GitHub</h2><p class="obsub" style="m
 A.syMode = (d) => { const s = ctx.sy; if (!s) return; syConnectDone(s.cfg, d.m, s.R); };
 async function syConnectDone(cfg, mode, R) {
 sySetCfg({ token: cfg.token, repo: cfg.repo, on: true, err: '', st: '' });
-if (mode === 'pull') { if (window.Capacitor && setts()) { try { await bkWrite(false); } catch (e) {} } syReplaceLocal(R || {}); }
+if (mode === 'pull') { if (window.Capacitor && setts()) { try { await bkWrite(false); } catch (e) {} } syReplaceLocal(R || {}); if (setts()) ui.ob = null; }
 else if (mode === 'push') { const m = syMeta(), t = Date.now(); for (const k in S) { m.mt[k] = t; delete m.del[k]; } for (const k in R || {}) if (!(k in S)) m.del[k] = t; syMetaSaveNow(); }
 closeSheet();
 toast(mode === 'pull' ? 'Дані з GitHub на місці ✓' : 'Синхронізацію увімкнено ✓');
@@ -5529,6 +5576,205 @@ return `<p class="k" style="margin-top:20px">СИНХРОНІЗАЦІЯ</p><div 
 }
 { const ls1 = localSettings; localSettings = function () { return sySection() + ls1(); }; }
 SET_TOP.splice(SET_TOP.indexOf('РЕЗЕРВНА КОПІЯ'), 0, 'СИНХРОНІЗАЦІЯ');
+
+/* ===== standing tasks with a period, a work schedule per area, hidden area tabs, subtasks ===== */
+KINDS.add('duty');
+const clampN = (n, a, b) => Math.min(b, Math.max(a, n));
+const DPER = [['d', 'Щодня'], ['wd', 'По буднях'], ['w', 'Дні тижня'], ['m', 'Щомісяця'], ['n', 'Кожні N днів']];
+const WKD = [[1, 'Пн'], [2, 'Вт'], [3, 'Ср'], [4, 'Чт'], [5, 'Пт'], [6, 'Сб'], [0, 'Нд']];
+const WDEF = { on: true, from: '08:00', to: '17:00', days: [1, 2, 3, 4, 5] };
+const hidOf = (a) => (a && Array.isArray(a.hide) ? a.hide : []);
+const workOf = (a) => (a && a.work && a.work.on !== false ? a.work : null);
+const dutiesOf = (id) => all('duty').filter((x) => x.area === id).sort((a, b) => (a.time || '99').localeCompare(b.time || '99') || (a.created || 0) - (b.created || 0));
+function dutyDue(x, d) {
+const b = parseD(d), dw = b.getDay();
+if (x.start && d < x.start) return false;
+if (x.per === 'wd') return dw >= 1 && dw <= 5;
+if (x.per === 'w') return (x.days || []).includes(dw);
+if (x.per === 'm') return b.getDate() === Math.min(x.md || 1, lastDay(b.getFullYear(), b.getMonth()));
+if (x.per === 'n') { const n = Math.max(1, x.n || 1), diff = Math.round((b - parseD(x.start || d)) / 864e5); return diff >= 0 && diff % n === 0; }
+return true;
+}
+const dutyLog = (x, d) => (x && x.log && x.log[d]) || null;
+const dutyDone = (x, d) => !!(dutyLog(x, d) || {}).d;
+function perLabel(x) {
+if (x.per === 'wd') return 'по буднях';
+if (x.per === 'w') return (x.days || []).length ? WKD.filter(([n]) => x.days.includes(n)).map(([, l]) => l).join(', ') : 'дні не обрано';
+if (x.per === 'm') return 'щомісяця, ' + (x.md || 1) + '-го';
+if (x.per === 'n') return 'кожні ' + (x.n || 1) + ' ' + pl(x.n || 1, ['день', 'дні', 'днів']);
+return 'щодня';
+}
+function workLabel(w) {
+const d = w.days || [], wk = d.length === 5 && [1, 2, 3, 4, 5].every((x) => d.includes(x));
+return `${wk ? 'Пн–Пт' : d.length === 7 ? 'щодня' : WKD.filter(([n]) => d.includes(n)).map(([, l]) => l).join(', ') || 'дні не обрано'}, ${w.from}–${w.to}`;
+}
+function workNow(a, at) { const w = workOf(a); if (!w) return false; const n = at || new Date(), hm = pad(n.getHours()) + ':' + pad(n.getMinutes()); return (w.days || []).includes(n.getDay()) && hm >= w.from && hm < w.to; }
+
+/* one standing task row: tick for the day, optional subtasks ticked per day */
+function dutyRow(x, d, per) {
+const lg = dutyLog(x, d) || {}, done = !!lg.d, subs = x.subs || [], sd = (lg.s || []).filter((i) => subs.some((s) => s.id === i));
+const meta = [x.time, per ? perLabel(x) : '', subs.length ? `${sd.length}/${subs.length}` : ''].filter(Boolean).join(' · ');
+return `<div class="dty${done ? ' done' : ''}"><div class="dty-r"><button class="dty-c" data-a="dutyTog" data-id="${esc(x.id)}" data-d="${d}" aria-label="${done ? 'Повернути' : 'Виконано'}: ${esc(x.title)}"><span class="cbx${done ? ' on' : ''}">${IC.check}</span></button><button class="dty-t" data-a="dutyEdit" data-id="${esc(x.id)}"><span>${esc(x.title)}</span>${meta ? `<small>${esc(meta)}</small>` : ''}</button></div>${subs.length && !done ? `<div class="dty-s">${subs.map((s) => { const on = sd.includes(s.id); return `<button class="dsubi${on ? ' on' : ''}" data-a="dutySub" data-id="${esc(x.id)}" data-s="${esc(s.id)}" data-d="${d}" aria-pressed="${on}"><span class="cbx${on ? ' on' : ''}">${IC.check}</span><span>${esc(s.t)}</span></button>`; }).join('')}</div>` : ''}</div>`;
+}
+/* the work block on «Сьогодні»: only on work days, only inside working hours */
+function workBlock() {
+const t = today(), out = [];
+for (const a of areas()) {
+if (!workNow(a)) continue;
+const L = dutiesOf(a.id).filter((x) => dutyDue(x, t)); if (!L.length) continue;
+const dn = L.filter((x) => dutyDone(x, t)).length, w = workOf(a);
+out.push(`<section class="wkb" style="--wc:${pc(a.color)}"><div class="wkh"><span><span class="k">РОБОЧИЙ ЧАС · ДО ${esc(w.to)}</span><b>${esc(a.name)}</b></span><span class="wkn">${dn}/${L.length}</span></div><div class="wkl">${L.map((x) => dutyRow(x, t)).join('')}</div>${dn === L.length ? '<p class="wkok">Усе постійне на сьогодні зроблено ✓</p>' : ''}</section>`);
+}
+return out.join('');
+}
+function dutyPutLog(id, d, fn) {
+const x = S[id]; if (!x) return 0;
+const log = Object.assign({}, x.log || {}), cur = Object.assign({ d: 0, s: [] }, log[d] || {}); cur.s = (cur.s || []).slice();
+fn(cur, x); log[d] = cur;
+const cut = addD(today(), -90); for (const k in log) if (k < cut) delete log[k];
+put(id, Object.assign({}, x, { log }));
+return cur.d;
+}
+A.dutyTog = (d) => { const on = dutyPutLog(d.id, d.d || today(), (c) => { c.d = c.d ? 0 : 1; }); buzz(on ? 'success' : 'light'); render(true); };
+A.dutySub = (d) => { dutyPutLog(d.id, d.d || today(), (c, x) => { const i = c.s.indexOf(d.s); if (i >= 0) c.s.splice(i, 1); else c.s.push(d.s); if ((x.subs || []).length && x.subs.every((s) => c.s.includes(s.id))) c.d = 1; }); render(true); };
+
+/* subtasks editor, shared by the task form and the standing task form */
+function subsList() {
+const dsubi = !!ctx.dsubi;
+return (ctx.subs || []).map((s, i) => `<div class="subr">${dsubi ? '<i class="subdot" aria-hidden="true"></i>' : `<button class="subcb" data-a="subTog" data-i="${i}" aria-label="${s.d ? 'Повернути' : 'Виконано'}: ${esc(s.t)}"><span class="cbx${s.d ? ' on' : ''}">${IC.check}</span></button>`}<span class="subt${s.d && !dsubi ? ' x' : ''}">${esc(s.t)}</span><button class="subx" data-a="subDel" data-i="${i}" aria-label="Прибрати: ${esc(s.t)}">×</button></div>`).join('');
+}
+const subsEditor = () => `<div class="subs"><span class="k">ПІДЗАДАЧІ</span><div id="subL">${subsList()}</div><div class="subadd"><input class="inp" id="subIn" placeholder="Додати підзадачу" data-enter="subAdd" enterkeyhint="enter" autocomplete="off"><button class="btn" data-a="subAdd" aria-label="Додати підзадачу">+</button></div></div>`;
+function subsPaint() { const l = document.getElementById('subL'); if (l) l.innerHTML = subsList(); }
+function subsSave() { if (ctx.dsubi || !ctx.id || !S[ctx.id] || S[ctx.id].k !== 'task') return; put(ctx.id, Object.assign({}, S[ctx.id], { subs: (ctx.subs || []).map((s) => ({ id: s.id, t: s.t, d: !!s.d })) })); }
+A.subAdd = () => { const i = document.getElementById('subIn'), t = i ? i.value.trim() : ''; if (!t) return; ctx.subs = ctx.subs || []; ctx.subs.push({ id: 's' + uid().slice(-7), t: t.slice(0, 160), d: false }); i.value = ''; subsPaint(); i.focus(); subsSave(); };
+A.subTog = (d) => { const s = (ctx.subs || [])[Number(d.i)]; if (!s) return; s.d = !s.d; subsPaint(); subsSave(); };
+A.subDel = (d) => { (ctx.subs || []).splice(Number(d.i), 1); subsPaint(); subsSave(); };
+
+/* standing task form */
+function perExtra() {
+if (ctx.per === 'w') return `<div class="dchips" role="group" aria-label="Дні тижня">${WKD.map(([n, l]) => `<button class="pchip${ctx.days.includes(n) ? ' on' : ''}" data-a="dDay" data-n="${n}" aria-pressed="${ctx.days.includes(n)}">${l}</button>`).join('')}</div>`;
+if (ctx.per === 'm') return `<label class="field"><span>Якого числа</span><input class="inp" type="number" min="1" max="31" inputmode="numeric" id="dMd" value="${ctx.md || parseD(today()).getDate()}"></label>`;
+if (ctx.per === 'n') return `<div class="inrow2"><label class="field"><span>Кожні, днів</span><input class="inp" type="number" min="1" max="365" inputmode="numeric" id="dN" value="${ctx.n || 2}"></label><label class="field"><span>Починаючи з</span><input class="inp" type="date" id="dStart" value="${ctx.start || today()}"></label></div>`;
+return '';
+}
+function sheetDuty(id, area) {
+const x = id && S[id] ? S[id] : null, a = areaOf(x ? x.area : area), w = workOf(a);
+ctx = { id: id || '', area: x ? x.area : area, per: x ? x.per || 'd' : 'wd', days: x ? (x.days || []).slice() : [1], md: x ? x.md : 0, n: x ? x.n : 0, start: x ? x.start : '', subs: x ? (x.subs || []).map((s) => Object.assign({}, s)) : [], dsubi: 1 };
+openSheet(`<h2>${x ? 'Постійна задача' : 'Нова постійна задача'}</h2><label class="field"><span>Назва</span><input class="inp" id="dTitle" value="${esc(x ? x.title : '')}" placeholder="Напр.: перевірити пошту" autocomplete="off"></label><span class="k" style="display:block;margin:14px 0 6px">ЯК ЧАСТО</span><div class="dchips" id="dPerC">${DPER.map(([k, l]) => `<button class="pchip${ctx.per === k ? ' on' : ''}" data-a="dPer" data-p="${k}" aria-pressed="${ctx.per === k}">${l}</button>`).join('')}</div><div id="dPerX">${perExtra()}</div><label class="field"><span>Час, якщо потрібне нагадування</span><input class="inp" type="time" id="dTime" value="${esc(x ? x.time || '' : '')}"></label>${w ? `<p class="sx-note">На «Сьогодні» зʼявляється в робочий час: ${esc(workLabel(w))}.</p>` : ''}${subsEditor()}<div class="sbtns">${x ? `<button class="btn" data-a="dutyDel" data-id="${esc(id)}">Видалити</button>` : '<button class="btn" data-a="closeSheet">Скасувати</button>'}<button class="btn fill" data-a="dutySave">Зберегти</button></div>`);
+}
+A.dPer = (d) => {
+const md = document.getElementById('dMd'), n = document.getElementById('dN'), st = document.getElementById('dStart');
+if (md) ctx.md = Number(md.value) || ctx.md; if (n) ctx.n = Number(n.value) || ctx.n; if (st) ctx.start = st.value || ctx.start;
+ctx.per = d.p;
+document.querySelectorAll('#dPerC .pchip').forEach((b) => { const on = b.dataset.p === d.p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+const x = document.getElementById('dPerX'); if (x) x.innerHTML = perExtra();
+};
+A.dDay = (d, el) => { const n = Number(d.n), i = ctx.days.indexOf(n); if (i >= 0) ctx.days.splice(i, 1); else ctx.days.push(n); el.classList.toggle('on', i < 0); el.setAttribute('aria-pressed', i < 0); };
+A.dutySave = () => {
+const title = val('dTitle').trim(); if (!title) return toast('Додайте назву');
+if (ctx.per === 'w' && !ctx.days.length) return toast('Оберіть хоч один день');
+const id = ctx.id || 'du-' + uid(), x = S[id] || {};
+const o = Object.assign({}, x, { k: 'duty', area: ctx.area, title: title.slice(0, 200), per: ctx.per, days: ctx.per === 'w' ? ctx.days.slice().sort() : [], md: ctx.per === 'm' ? clampN(Number(val('dMd')) || 1, 1, 31) : 0, n: ctx.per === 'n' ? clampN(Number(val('dN')) || 2, 1, 365) : 0, start: ctx.per === 'n' ? val('dStart') || today() : '', time: val('dTime'), subs: (ctx.subs || []).filter((s) => s.t).map((s) => ({ id: s.id, t: s.t })), log: x.log || {}, created: x.created || Date.now() });
+put(id, o); closeSheet(); render(true);
+toast(ctx.id ? 'Збережено' : 'Додано · ' + perLabel(o));
+};
+A.dutyDel = (d) => { closeSheet(); undoBuf = [[d.id, S[d.id]]]; put(d.id, null); toast('Постійну задачу видалено', true); render(true); };
+A.dutyEdit = (d) => sheetDuty(d.id);
+A.dutyNew = (d) => sheetDuty('', d.area || ui.areaId);
+
+/* work schedule of an area */
+A.workEdit = (d) => {
+const a = areaOf(d.id); if (!a) return;
+const w = Object.assign({}, WDEF, a.work || {});
+ctx = { id: d.id, wdays: (w.days || []).slice() };
+openSheet(`<h2>Робочий графік</h2><p class="obsub" style="margin:2px 0 12px">${esc(a.name)}: у ці години постійні задачі будуть на екрані «Сьогодні».</p><div class="inrow2"><label class="field"><span>Початок</span><input class="inp" type="time" id="wFrom" value="${esc(w.from)}"></label><label class="field"><span>Кінець</span><input class="inp" type="time" id="wTo" value="${esc(w.to)}"></label></div><span class="k" style="display:block;margin:12px 0 6px">РОБОЧІ ДНІ</span><div class="dchips">${WKD.map(([n, l]) => `<button class="pchip${ctx.wdays.includes(n) ? ' on' : ''}" data-a="wDay" data-n="${n}" aria-pressed="${ctx.wdays.includes(n)}">${l}</button>`).join('')}</div><div class="sbtns" style="margin-top:16px">${a.work ? '<button class="btn" data-a="workOff">Без графіка</button>' : '<button class="btn" data-a="closeSheet">Скасувати</button>'}<button class="btn fill" data-a="workSave">Зберегти</button></div>`);
+};
+A.wDay = (d, el) => { const n = Number(d.n), i = ctx.wdays.indexOf(n); if (i >= 0) ctx.wdays.splice(i, 1); else ctx.wdays.push(n); el.classList.toggle('on', i < 0); el.setAttribute('aria-pressed', i < 0); };
+A.workSave = () => {
+const f = val('wFrom') || '08:00', t = val('wTo') || '17:00';
+if (t <= f) return toast('Кінець має бути пізніше за початок');
+if (!ctx.wdays.length) return toast('Оберіть робочі дні');
+const w = { on: true, from: f, to: t, days: ctx.wdays.slice().sort() };
+put(ctx.id, Object.assign({}, S[ctx.id], { work: w })); closeSheet(); render(true); toast('Графік: ' + workLabel(w));
+};
+A.workOff = () => { const z = Object.assign({}, S[ctx.id]); delete z.work; put(ctx.id, z); closeSheet(); render(true); toast('Графік прибрано'); };
+
+/* «Постійні» as an area block */
+MODS.duties = { n: 'Постійні', d: 'регулярні задачі за робочим графіком' };
+MODS.duties.view = (id) => {
+const a = areaOf(id), w = workOf(a), t = today(), L = dutiesOf(id), due = L.filter((x) => dutyDue(x, t));
+let h = `<div class="wkset"><span><span class="k">РОБОЧИЙ ГРАФІК</span><b>${w ? esc(workLabel(w)) : 'не задано'}</b><small>${w ? (workNow(a) ? 'Зараз робочий час: постійні задачі видно на екрані «Сьогодні».' : 'У робочий час постійні задачі зʼявляються на екрані «Сьогодні».') : 'Задайте години, і постійні задачі будуть на «Сьогодні» лише в робочий час.'}</small></span><button class="btn" data-a="workEdit" data-id="${esc(id)}">${w ? 'Змінити' : 'Задати'}</button></div>`;
+h += `<div class="mhd"><span class="k">СЬОГОДНІ // ${pad(due.length)}</span><button class="btn" data-a="dutyNew" data-area="${esc(id)}">+ Задача</button></div>`;
+h += due.length ? `<div class="wkl">${due.map((x) => dutyRow(x, t)).join('')}</div>` : `<p class="empty">${L.length ? 'Сьогодні постійних задач немає.' : 'Додайте задачі, які повторюються: щодня, по буднях, у певні дні чи раз на місяць.'}</p>`;
+if (L.length) h += `<p class="k" style="margin:22px 0 6px">УСІ ПОСТІЙНІ // ${pad(L.length)}</p><div class="dall">${L.map((x) => `<button class="dall-r" data-a="dutyEdit" data-id="${esc(x.id)}"><span><b>${esc(x.title)}</b><small>${esc([perLabel(x), x.time, (x.subs || []).length ? x.subs.length + ' ' + pl(x.subs.length, ['підзадача', 'підзадачі', 'підзадач']) : ''].filter(Boolean).join(' · '))}</small></span><i aria-hidden="true">›</i></button>`).join('')}</div>`;
+return h;
+};
+MODS.duties.dash = (id) => {
+const t = today(), L = dutiesOf(id).filter((x) => dutyDue(x, t)), dn = L.filter((x) => dutyDone(x, t)).length, w = workOf(areaOf(id));
+return `<section class="dc w6"><div class="dh"><div><h3 class="dt">Постійні</h3><span class="k">${L.length ? `СЬОГОДНІ · ${dn}/${L.length}` : 'СЬОГОДНІ НЕМАЄ'}${w ? ' · ' + esc(workLabel(w)).toUpperCase() : ''}</span></div><button class="btn sm" data-a="areaTab" data-t="m:duties">Усі</button></div>${L.length ? `<div class="wkl">${L.slice(0, 4).map((x) => dutyRow(x, t)).join('')}</div>` : '<p class="dnote">Регулярні робочі задачі з періодичністю.</p>'}</section>`;
+};
+
+/* tabs an area can hide (set in «Змінити» → «Вкладки») */
+{ const at0 = atabsHTML; atabsHTML = function (tab, id) { const h = at0(tab, id), hide = hidOf(areaOf(id)); if (!hide.length) return h; const T = document.createElement('template'); T.innerHTML = h; T.content.querySelectorAll('.atab').forEach((b) => { if (hide.includes(b.dataset.t)) b.remove(); }); const W = document.createElement('div'); W.appendChild(T.content); return W.innerHTML; }; }
+{ const va0 = viewArea; viewArea = function (id) { const a = areaOf(id); if (a && ui.areaId === id && hidOf(a).includes(ui.areaTab)) ui.areaTab = 'dash'; return va0(id); }; }
+{ const ao0 = areaOverview; areaOverview = function (id, c) { const h = ao0(id, c); if (!hidOf(areaOf(id)).includes('habits')) return h; const T = document.createElement('template'); T.innerHTML = h; T.content.querySelectorAll('[data-t="habits"]').forEach((e) => { const k = e.closest('.kpi') || e; if (!k.closest('section')) k.remove(); }); T.content.querySelectorAll('h3.dt').forEach((e) => { if (e.textContent.trim() === 'Звички') { const s = e.closest('section'); if (s) s.remove(); } }); const W = document.createElement('div'); W.appendChild(T.content); return W.innerHTML; }; }
+{ const mp0 = modPicker; modPicker = function () { const hide = ctx.hide || []; return mp0() + `<p class="k" style="margin:16px 0 6px">ВКЛАДКИ</p><div class="dchips">${ATABS.slice(1).map(([k, n]) => `<button class="pchip${hide.includes(k) ? '' : ' on'}" data-a="hideTog" data-t="${k}" aria-pressed="${!hide.includes(k)}">${n}</button>`).join('')}</div>`; }; }
+A.hideTog = (d, el) => { ctx.hide = ctx.hide || []; const i = ctx.hide.indexOf(d.t); if (i >= 0) ctx.hide.splice(i, 1); else ctx.hide.push(d.t); el.classList.toggle('on', i >= 0); el.setAttribute('aria-pressed', i >= 0); };
+
+/* subtask progress next to a task title wherever the task is listed */
+function subDecor() {
+document.querySelectorAll('#view [data-id]').forEach((el) => {
+const x = S[el.dataset.id]; if (!x || x.k !== 'task' || !(x.subs || []).length) return;
+const row = el.closest('.trow,.w-gr,.w-todo,li,.w-fl,.w-pi,.w-stg,.w-vt,.w-step,.gs,.sp,.urow,article') || el.parentElement;
+if (!row || row.querySelector('.subc')) return;
+const tw = document.createTreeWalker(row, NodeFilter.SHOW_TEXT); let n, hit = null;
+while ((n = tw.nextNode())) if (n.nodeValue.trim() && x.title.trim() && n.nodeValue.trim() === x.title.trim()) { hit = n; break; }
+if (!hit) return;
+const dn = x.subs.filter((s) => s.d).length, c = document.createElement('span');
+c.className = 'subc' + (dn === x.subs.length ? ' full' : ''); c.textContent = dn + '/' + x.subs.length; c.setAttribute('aria-label', `підзадачі: ${dn} з ${x.subs.length}`);
+hit.parentNode.insertBefore(c, hit.nextSibling);
+});
+}
+{ const ar0 = afterRender; afterRender = function (fresh) { ar0(fresh); try { subDecor(); } catch (e) {} }; }
+
+/* standing tasks with a time get a reminder with «Готово» */
+NACT.push({ id: 'lad-duty', actions: [{ id: 'done', title: 'Готово' }, { id: 'snooze', title: 'Відкласти на годину' }] });
+{ const nl0 = notifList; notifList = function () {
+const L = nl0();
+try {
+const now = Date.now();
+for (let i = 0; i < 3; i++) {
+const d = addD(today(), i);
+for (const x of all('duty')) {
+if (!x.time || !dutyDue(x, d) || dutyDone(x, d)) continue;
+const a = areaOf(x.area), w = workOf(a), dw = parseD(d).getDay(); if (w && !(w.days || []).includes(dw)) continue;
+const [hh, mm] = x.time.split(':').map(Number), at = parseD(d); at.setHours(hh, mm, 0, 0);
+if (at.getTime() <= now + 30000) continue;
+L.push({ id: nid('u' + x.id + d), title: x.title, body: 'Постійна задача' + (a ? ' · ' + a.name : ''), schedule: { at, allowWhileIdle: true }, extra: { key: 'u' + x.id + d, ty: 'duty', id: x.id, d }, actionTypeId: 'lad-duty' });
+}
+}
+} catch (e) {}
+return L.sort((a, b) => a.schedule.at - b.schedule.at).slice(0, 60);
+}; }
+{ const na0 = notifAction; notifAction = function (a) { const n = (a && a.notification) || {}, ex = n.extra || {}; if (ex.ty === 'duty' && a.actionId === 'done') { if (S[ex.id]) { dutyPutLog(ex.id, ex.d || today(), (c) => { c.d = 1; }); render(true); toast('Готово: ' + S[ex.id].title); } notifKick(1200); return; } return na0(a); }; }
+
+/* today screen: the work block goes first */
+{ const db1 = dayBanners; dayBanners = function () { return workBlock() + db1(); }; }
+/* refresh when the working hours start or end while the app is open */
+{ let was = ''; setInterval(() => { if (!ready || route().name !== 'today' || document.body.classList.contains('sheet')) return; const k = areas().filter((a) => workNow(a)).map((a) => a.id).join(','); if (was && k !== was) render(true); was = k; }, 60000); }
+
+/* one-time setup asked for: «Кар'єра, бізнес» gets standing tasks, no habits, work 8:00–17:00 on weekdays.
+   The mark sits on the area itself, so a restore or import that brings the area back unmarked gets it again. */
+function migWork() {
+if (!setts()) return;
+const norm = (s) => String(s || '').toLowerCase().replace(/[^\p{L}]/gu, '');
+const a = areas().find((x) => norm(x.name).startsWith('карєр') || norm(x.name).startsWith('кареєр') || norm(x.name).includes('бізнес'));
+if (!a || a.migWork) return;
+put(a.id, Object.assign({}, S[a.id], { mods: ['duties'].concat(modsOf(a).filter((m) => m !== 'duties')), hide: Array.from(new Set(hidOf(a).concat('habits'))), work: a.work || Object.assign({}, WDEF), migWork: 1 }));
+if (ready) render(true);
+}
+{ let n = 0; const go = () => { if (!ready || !setts()) { if (++n < 600) setTimeout(go, 1000); return; } migWork(); }; setTimeout(go, 600); }
+{ const ps0 = putSeq; putSeq = async function (e) { const r = await ps0(e); if (setts() && ui.ob) { ui.ob = null; render(true); } setTimeout(migWork, 300); return r; }; }
 
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
