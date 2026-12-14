@@ -1290,6 +1290,14 @@ body.locked{overflow:hidden}
 .fm-li{display:flex;justify-content:space-between;gap:10px;margin:8px 0 0;font-size:14px}
 .fm-li span:first-child{display:flex;align-items:center;gap:8px}
 .fm-link{cursor:pointer}
+.as-split{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;margin:12px 0 6px}
+.as-split i{display:block;height:100%}
+.as-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute)}
+.as-leg span{display:flex;align-items:center;gap:6px}
+.as-r .as-v{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
+.as-r .as-v small{font-size:11.5px;color:var(--mute);font-weight:400}
+.as-curx{width:78px;height:36px;padding:0 10px;font-size:14px;text-transform:uppercase}
+
 .fm-card>.k,.fm-card>b{display:block}
 .fm-card>b{margin-top:2px}
 .fm-int>b{color:var(--mute)}
@@ -4991,7 +4999,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.14.14';
+const APP_V = '2026.12.14.15';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -5182,7 +5190,7 @@ return `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class=
 }
 
 /* ===== easier everyday use: quick line, notification buttons, shortcuts, carry-over, simpler settings, gesture hint, weekly backup, update window ===== */
-const LAD_NEWS = [{"v":"2026.12.14n","d":"14 грудня","items":[["Сімейний бюджет","Фінанси → Сімʼя: спільні з чоловіком витрати й надходження через окреме приватне сховище. Для нього є окремий застосунок «Лад · Гроші»."],["Бюджет, звіти, цілі, борги","Ліміти на категорії і скільки ще можна витратити до кінця місяця, звіт місяця з порівнянням, спільні накопичення, хто кому винен."],["Перекази між вами","Не рахуються ні витратою, ні доходом. Можна й самій позначити оплату категорією «Переказ у сімʼї»."]]},{"v":"2026.12.14m","d":"14 грудня","items":[["Надходження","Гроші, які тобі надсилають на картку, записуються як надходження, навіть якщо в сповіщенні ПУМБ написано просто «Переказ»: Лад дивиться, що «Доступно» збільшилось."]]},{"v":"2026.12.14l","d":"14 грудня","items":[["Ліки на головному","Блок «Ліки й вітаміни» тепер видно на «Сьогодні» весь день: прийняте з галочкою (можна зняти, якщо натиснула випадково), а коли все прийнято, видно, що далі й о котрій."]]},{"v":"2026.12.14k","d":"14 грудня","items":[["Відколи пʼєш","У картці ліків нове поле «Почала пити»: Лад рахує, який сьогодні день і тиждень прийому, і показує це у вкладці та на головному екрані."]]},{"v":"2026.12.14j","d":"14 грудня","items":[["Ліки й вітаміни","«Здоровʼя, рух» → нова вкладка: що й коли приймати, нагадування з кнопкою «Прийняла», скільки лишилось і коли купити. Неприйняте видно на головному екрані."],["Дохід","У «Карʼєрі» вкладка «Дохід», у «Фінансах» зведення всього доходу за джерелами."],["Гроші зі зйомок","Коли позначите зйомку оплаченою, Лад спитає: на картку чи готівкою. З картки він сам знайде зарахування ПУМБ і підпише назвою зйомки, без дублів."]]},{"v":"2026.12.14i","d":"14 грудня","items":[["Сон: з якої до якої","У «Самопочутті» вкажіть, коли заснули й прокинулися, і Лад порахує години."],["Попередні дні","Стрілки ‹ › і календар: можна подивитися й заповнити будь-який минулий день."],["Баланс картки","У «Оплатах» вкажіть, скільки на картці, і Лад рахуватиме далі сам. Сповіщення ПУМБ із «Доступно» звіряють баланс із банком."],["Заплановані платежі","«Фінанси» → «Платежі»: підписки й рахунки щомісяця (можна кілька чисел), кожні N тижнів, щороку чи один раз. У день оплати вони на головному екрані, нагадування приходить заздалегідь."],["Оплачено само","Якщо ПУМБ надішле оплату на ту саму суму, платіж позначиться оплаченим."]]},{"v":"2026.12.14h","d":"14 грудня","items":[["Оплати зі сповіщень ПУМБ","У «Фінансах» нова вкладка «Оплати»: Лад сам записує покупки й надходження зі сповіщень ПУМБ і Google Гаманця, без дублів. Потрібна нова версія застосунку й один дозвіл."],["Категорії витрат","Продукти, транспорт, кафе тощо визначаються самі, можна створити свої й запамʼятати для кожного місця."],["Поділитися в Лад","Посилання з будь-якого застосунку через «Поділитися» потрапляє в «Збережене» → «Розібрати»."]]},{"v":"2026.12.14g","d":"14 грудня","items":[["Сторінка зйомки","Натисніть на зйомку, і відкриється її повна сторінка: етапи, оплата, дедлайн, галерея, публікація, нотатки."],["Один блок нагадувань","«Не забути» тепер усередині «Нагадувань»."],["Кнопка «+»","Пропонує, що саме додати: справу, подію, нагадування, думку, посилання, бажання, зйомку, постійну задачу."],["Колір сфери в справах","У фокусі дня кожна перлина й крапка біля назви сфери тепер кольору своєї сфери."],["Зйомки за статусами","Розділи розгортаються: Віддати, В обробці, Відзнято, На публікацію, Заплановано, Заявки, Віддано."],["Етап «Віддати»","Після обробки зйомка переходить у «Віддати», а потім у «Віддано»."],["Публікація","У зйомці можна позначити, чи дозволив клієнт публікувати, і чи вже опубліковано. Без відповіді Лад нагадає спитати."]]},{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
+const LAD_NEWS = [{"v":"2026.12.14o","d":"14 грудня","items":[["Капітал","Фінанси → Капітал: усі гроші разом. Картки ПУМБ самі, а готівку в будь-якій валюті, інші банки, депозити, ОВДП, акції й крипту додаєте ви. Курси НБУ й ціни оновлюються самі, підсумок у гривнях і доларах, частка кожної валюти і як росте з місяця в місяць."]]},{"v":"2026.12.14n","d":"14 грудня","items":[["Сімейний бюджет","Фінанси → Сімʼя: спільні з чоловіком витрати й надходження через окреме приватне сховище. Для нього є окремий застосунок «Лад · Гроші»."],["Бюджет, звіти, цілі, борги","Ліміти на категорії і скільки ще можна витратити до кінця місяця, звіт місяця з порівнянням, спільні накопичення, хто кому винен."],["Перекази між вами","Не рахуються ні витратою, ні доходом. Можна й самій позначити оплату категорією «Переказ у сімʼї»."]]},{"v":"2026.12.14m","d":"14 грудня","items":[["Надходження","Гроші, які тобі надсилають на картку, записуються як надходження, навіть якщо в сповіщенні ПУМБ написано просто «Переказ»: Лад дивиться, що «Доступно» збільшилось."]]},{"v":"2026.12.14l","d":"14 грудня","items":[["Ліки на головному","Блок «Ліки й вітаміни» тепер видно на «Сьогодні» весь день: прийняте з галочкою (можна зняти, якщо натиснула випадково), а коли все прийнято, видно, що далі й о котрій."]]},{"v":"2026.12.14k","d":"14 грудня","items":[["Відколи пʼєш","У картці ліків нове поле «Почала пити»: Лад рахує, який сьогодні день і тиждень прийому, і показує це у вкладці та на головному екрані."]]},{"v":"2026.12.14j","d":"14 грудня","items":[["Ліки й вітаміни","«Здоровʼя, рух» → нова вкладка: що й коли приймати, нагадування з кнопкою «Прийняла», скільки лишилось і коли купити. Неприйняте видно на головному екрані."],["Дохід","У «Карʼєрі» вкладка «Дохід», у «Фінансах» зведення всього доходу за джерелами."],["Гроші зі зйомок","Коли позначите зйомку оплаченою, Лад спитає: на картку чи готівкою. З картки він сам знайде зарахування ПУМБ і підпише назвою зйомки, без дублів."]]},{"v":"2026.12.14i","d":"14 грудня","items":[["Сон: з якої до якої","У «Самопочутті» вкажіть, коли заснули й прокинулися, і Лад порахує години."],["Попередні дні","Стрілки ‹ › і календар: можна подивитися й заповнити будь-який минулий день."],["Баланс картки","У «Оплатах» вкажіть, скільки на картці, і Лад рахуватиме далі сам. Сповіщення ПУМБ із «Доступно» звіряють баланс із банком."],["Заплановані платежі","«Фінанси» → «Платежі»: підписки й рахунки щомісяця (можна кілька чисел), кожні N тижнів, щороку чи один раз. У день оплати вони на головному екрані, нагадування приходить заздалегідь."],["Оплачено само","Якщо ПУМБ надішле оплату на ту саму суму, платіж позначиться оплаченим."]]},{"v":"2026.12.14h","d":"14 грудня","items":[["Оплати зі сповіщень ПУМБ","У «Фінансах» нова вкладка «Оплати»: Лад сам записує покупки й надходження зі сповіщень ПУМБ і Google Гаманця, без дублів. Потрібна нова версія застосунку й один дозвіл."],["Категорії витрат","Продукти, транспорт, кафе тощо визначаються самі, можна створити свої й запамʼятати для кожного місця."],["Поділитися в Лад","Посилання з будь-якого застосунку через «Поділитися» потрапляє в «Збережене» → «Розібрати»."]]},{"v":"2026.12.14g","d":"14 грудня","items":[["Сторінка зйомки","Натисніть на зйомку, і відкриється її повна сторінка: етапи, оплата, дедлайн, галерея, публікація, нотатки."],["Один блок нагадувань","«Не забути» тепер усередині «Нагадувань»."],["Кнопка «+»","Пропонує, що саме додати: справу, подію, нагадування, думку, посилання, бажання, зйомку, постійну задачу."],["Колір сфери в справах","У фокусі дня кожна перлина й крапка біля назви сфери тепер кольору своєї сфери."],["Зйомки за статусами","Розділи розгортаються: Віддати, В обробці, Відзнято, На публікацію, Заплановано, Заявки, Віддано."],["Етап «Віддати»","Після обробки зйомка переходить у «Віддати», а потім у «Віддано»."],["Публікація","У зйомці можна позначити, чи дозволив клієнт публікувати, і чи вже опубліковано. Без відповіді Лад нагадає спитати."]]},{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
 const APK_URL = 'https://github.com/sapovaldara-dotcom/Lad/releases/latest/download/Lad.apk';
 const MONEY_APK = 'https://github.com/sapovaldara-dotcom/Lad/releases/download/money-latest/LadGroshi.apk';
 const apkUrl = () => (FIN() ? MONEY_APK : APK_URL);
@@ -6959,7 +6967,7 @@ MODS.report.dash = () => { const R = repMonth(today().slice(0, 7)); return `<sec
    Tasks, health, notes and everything else stay in each person's own Лад. */
 const FAM_FILE = 'family.json';
 const FAM_OWN = new Set(['txn', 'bill']);
-const FAM_SHARED = /^(fam-budget$|fg-|debt-)/;
+const FAM_SHARED = /^(fam-budget$|fam-fx$|fam-nwh$|fg-|debt-|as-)/;
 const FAM_COL = ['#E8590C', '#3E6FB0', '#2F7D5B', '#A23E6B'];
 const famCfg = () => { try { return JSON.parse(lsGet('lad-fam') || 'null') || {}; } catch (e) { return {}; } };
 const famSetCfg = (o) => lsSet('lad-fam', JSON.stringify(Object.assign(famCfg(), o)));
@@ -7228,6 +7236,7 @@ if (withBal.length) {
 const sum = withBal.reduce((s, m) => s + m.bal, 0);
 h += `<div class="fm-card"><span class="k">НА КАРТКАХ${withBal.length > 1 ? ' РАЗОМ' : ''}</span><b class="fm-big">${bkMoney(sum)}</b>${withBal.length > 1 ? withBal.map((m) => `<p class="fm-li"><span><i class="fm-dot" style="background:${m.color}"></i>${esc(m.name)}${(m.cards || [])[0] ? ' · *' + esc(m.cards[0]) : ''}</span><span>${bkMoney(m.bal, m.cur)}</span></p>`).join('') : ''}</div>`;
 }
+if (all('asset').length && typeof asTotals === 'function') { const AT = asTotals(); h += `<button class="fm-card fm-link" data-a="areaTab" data-t="m:assets"><span class="k">УСЬОГО З ГОТІВКОЮ, ВАЛЮТОЮ Й АКЦІЯМИ</span><b>${bkMoney(AT.net)} ›</b></button>`; }
 const per = M.map((m) => { const mine = L.filter((x) => whoOf(x) === m.mid); return { m, e: mine.filter(isSpend).reduce((s, x) => s + x.amt, 0), i: mine.filter(isEarn).reduce((s, x) => s + x.amt, 0) }; });
 const E = per.reduce((s, p) => s + p.e, 0), I = per.reduce((s, p) => s + p.i, 0);
 h += `<p class="k" style="margin:18px 0 6px">${MN[new Date().getMonth()].toUpperCase()}</p><div class="txsum"><div><span class="k">ВИТРАТИ</span><b>${bkMoney(E)}</b></div><div><span class="k">ДОХІД</span><b class="txin">${bkMoney(I)}</b></div></div>`;
@@ -7250,9 +7259,9 @@ MODS.family.dash = () => { const M = famMembers(); return `<section class="dc w6
 function migFam() {
 if (!setts()) return;
 const a = finArea(); if (!a || a.migFam) return;
-const m = modsOf(a).slice(), add = ['family', 'budget', 'report', 'fgoals', 'debts'].filter((k) => !m.includes(k)), i = m.indexOf('income');
+const m = modsOf(a).slice(), add = ['family', 'assets', 'budget', 'report', 'fgoals', 'debts'].filter((k) => !m.includes(k)), i = m.indexOf('income');
 m.splice(i >= 0 ? i + 1 : m.length, 0, ...add);
-put(a.id, Object.assign({}, S[a.id], { mods: m, migFam: 1 }));
+put(a.id, Object.assign({}, S[a.id], { mods: m, migFam: 1, migAs: 1 }));
 if (ready) render(true);
 }
 { let n = 0; const go = () => { if (!ready || !setts()) { if (++n < 600) setTimeout(go, 1000); return; } migFam(); }; setTimeout(go, 1300); }
@@ -7344,6 +7353,174 @@ if (lockNeeded()) showLock();
 { const nb0 = newsBoot; newsBoot = function (was, now) { if (FIN()) return; return nb0(was, now); }; }
 { const up0 = updPop; updPop = function (r) { return up0(FIN() ? '' : r); }; }
 { const tc0 = txConnectCard; txConnectCard = function () { const s = tc0(); return FIN() ? s.replace(/Лад: оплати з банку/g, 'Лад · Гроші: оплати з банку').replace(/Lad\.apk/g, 'LadGroshi.apk').replace(/Щоб Лад читав/g, 'Щоб застосунок читав') : s; }; }
+
+/* ===== «Капітал»: everything the family has, in any currency =====
+   Cards from ПУМБ come in by themselves; cash, other banks, deposits, bonds, shares and crypto are added by hand.
+   Currency rates come from the НБУ, share prices from stooq.com, crypto from CoinGecko; any of them can be typed in. */
+KINDS.add('asset'); KINDS.add('fx'); KINDS.add('nwh');
+const AS_T = [['cash', 'Готівка', '#6E8B3D'], ['card', 'Картка чи рахунок', '#3E6FB0'], ['deposit', 'Депозит', '#2F7D5B'], ['bond', 'ОВДП, облігації', '#5C6B8A'], ['stock', 'Акції й фонди', '#6A5ACD'], ['crypto', 'Крипта', '#B5657F'], ['other', 'Інше', '#9A9086']];
+const AS_UNITS = new Set(['stock', 'crypto', 'bond']);
+const AS_CURS = ['UAH', 'USD', 'EUR', 'PLN', 'GBP'];
+const CUR_SYM = { UAH: '₴', USD: '$', EUR: '€', PLN: 'zł', GBP: '£', CHF: 'CHF', USDT: 'USDT' };
+const CG_ID = { BTC: 'bitcoin', ETH: 'ethereum', USDT: 'tether', USDC: 'usd-coin', SOL: 'solana', TON: 'the-open-network', BNB: 'binancecoin', XRP: 'ripple', ADA: 'cardano', DOGE: 'dogecoin', TRX: 'tron', LTC: 'litecoin', DOT: 'polkadot' };
+const asType = (t) => AS_T.find((x) => x[0] === t) || AS_T[AS_T.length - 1];
+function asMoney(n, cur) {
+const c = String(cur || 'UAH').toUpperCase(), v = (Math.round(n * 100) / 100).toLocaleString('uk-UA', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const s = CUR_SYM[c]; return s ? (c === 'USD' || c === 'GBP' ? s + v : v + ' ' + s) : v + ' ' + c;
+}
+const fxDoc = () => S['fam-fx'] || { k: 'fx', rates: {}, at: 0 };
+function fxRate(cur) { const c = String(cur || 'UAH').toUpperCase(); if (c === 'UAH') return 1; if (c === 'USDT' || c === 'USDC') return fxRate('USD'); const r = Number((fxDoc().rates || {})[c]); return r > 0 ? r : null; }
+function asValue(a) {
+if (AS_UNITS.has(a.type)) { const v = (Number(a.qty) || 0) * (Number(a.price) || 0), cur = a.pcur || (a.type === 'bond' ? 'UAH' : 'USD'), r = fxRate(cur); return { v, cur, uah: r == null ? null : v * r }; }
+const v = Number(a.amt) || 0, cur = a.cur || 'UAH', r = fxRate(cur); return { v, cur, uah: r == null ? null : v * r };
+}
+function asRows() {
+const R = all('asset').map((a) => Object.assign({ row: a }, asValue(a), { type: a.type, title: a.title, own: a.own || '' }));
+const FM = famMembers();
+if (!FM.length) { const b = bkBalanceNow(); if (b) { const cur = b.a.cur || 'UAH', r = fxRate(cur); R.unshift({ auto: true, type: 'card', title: 'ПУМБ' + (b.a.card ? ' *' + b.a.card : ''), own: '', v: b.bal, cur, uah: r == null ? null : b.bal * r, at: b.a.at }); } }
+for (const m of FM) if (m.bal != null) { const cur = m.cur || 'UAH', r = fxRate(cur); R.unshift({ auto: true, type: 'card', title: 'ПУМБ' + ((m.cards || [])[0] ? ' *' + m.cards[0] : ''), own: m.mid, v: m.bal, cur, uah: r == null ? null : m.bal * r, at: m.balAt }); }
+return R;
+}
+function asTotals() {
+const R = asRows(), D = all('debt').filter((x) => !x.closed), lent = D.filter((x) => x.dir === 'in').reduce((s, x) => s + debtLeft(x), 0), owe = D.filter((x) => x.dir === 'out').reduce((s, x) => s + debtLeft(x), 0);
+const sum = R.reduce((s, x) => s + (x.uah || 0), 0), miss = R.filter((x) => x.uah == null && x.v);
+const byCur = {}; for (const x of R) if (x.uah) { const c = String(x.cur).toUpperCase() === 'USDT' ? 'USD' : String(x.cur).toUpperCase(); byCur[c] = (byCur[c] || 0) + x.uah; }
+return { R, sum, net: sum + lent - owe, lent, owe, miss, byCur };
+}
+
+/* --- prices --- */
+let asAutoAt = 0;
+async function asRefresh(loud) {
+if (ui.asBusy) return; ui.asBusy = true; if (loud) render(true);
+let fx = false, ok = 0, tot = 0;
+try {
+const j = await getRes('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json', 'json');
+if (Array.isArray(j) && j.length) {
+const rates = {}; for (const r of j) if (r && r.cc && Number(r.rate) > 0) rates[String(r.cc).toUpperCase()] = Number(r.rate);
+if (rates.USD) { put('fam-fx', { k: 'fx', rates: Object.assign({}, fxDoc().rates || {}, rates), at: Date.now(), src: 'НБУ', date: String((j[0] || {}).exchangedate || '') }); fx = true; }
+}
+const C = all('asset').filter((a) => a.type === 'crypto' && CG_ID[String(a.sym || '').toUpperCase()] && a.auto !== false);
+if (C.length) {
+tot += C.length;
+const ids = [...new Set(C.map((a) => CG_ID[a.sym.toUpperCase()]))];
+const cg = await getRes('https://api.coingecko.com/api/v3/simple/price?ids=' + ids.join(',') + '&vs_currencies=usd', 'json');
+for (const a of C) { const p = cg && cg[CG_ID[a.sym.toUpperCase()]] && Number(cg[CG_ID[a.sym.toUpperCase()]].usd); if (p > 0) { put(a.id, Object.assign({}, S[a.id], { price: p, pcur: 'USD', pat: Date.now() })); ok++; } }
+}
+for (const a of all('asset').filter((x) => x.type === 'stock' && x.sym && x.auto !== false)) {
+tot++;
+const s = String(a.sym).trim().toLowerCase(), q = s.includes('.') ? s : s + '.us';
+const t = await getRes('https://stooq.com/q/l/?s=' + encodeURIComponent(q) + '&f=sd2t2ohlcv&h&e=csv', 'text');
+const row = t && String(t).trim().split(/\r?\n/)[1], cl = row ? Number(row.split(',')[6]) : NaN;
+if (cl > 0) { put(a.id, Object.assign({}, S[a.id], { price: cl, pcur: a.pcur || 'USD', pat: Date.now() })); ok++; }
+}
+} catch (e) {}
+ui.asBusy = false; asAutoAt = Date.now();
+if (loud) toast((fx ? 'Курси НБУ оновлено' : 'Курси НБУ не завантажились') + (tot ? ` · ціни: ${ok} з ${tot}` : ''));
+render(true);
+}
+A.asRefresh = () => asRefresh(true);
+function asSnap() {
+const t = asTotals(); if (!t.sum) return;
+const mk = today().slice(0, 7), H = S['fam-nwh'] || { k: 'nwh', m: {} }, old = (H.m || {})[mk];
+if (old && Math.abs(old - t.net) < Math.max(1, Math.abs(t.net) * 0.003)) return;
+put('fam-nwh', { k: 'nwh', m: Object.assign({}, H.m || {}, { [mk]: Math.round(t.net) }) });
+}
+
+/* --- the tab --- */
+MODS.assets = { n: 'Капітал', d: 'усі гроші разом: картки, готівка, валюта, депозити, акції' };
+MODS.assets.view = () => {
+const fd = fxDoc();
+if (!ui.asBusy && LOCAL && Date.now() - asAutoAt > 6 * 3600e3 && (!fd.at || Date.now() - fd.at > 12 * 3600e3)) setTimeout(() => asRefresh(false), 300);
+setTimeout(asSnap, 500);
+const T = asTotals(), usd = fxRate('USD');
+let h = `<div class="mhd" style="margin-top:14px"><span class="k">УСЕ, ЩО Є</span><button class="btn" data-a="asEdit">+ Додати</button></div>`;
+h += `<div class="fm-card"><span class="k">${T.lent || T.owe ? 'ЧИСТИЙ КАПІТАЛ' : 'УСЬОГО'}</span><b class="fm-big">${bkMoney(T.net)}</b>${usd ? `<small>≈ ${asMoney(T.net / usd, 'USD')}${fxRate('EUR') ? ' · ≈ ' + asMoney(T.net / fxRate('EUR'), 'EUR') : ''}</small>` : ''}`;
+const cs = Object.entries(T.byCur).sort((a, b) => b[1] - a[1]), tot = cs.reduce((s, x) => s + x[1], 0), CC = { UAH: '#E8590C', USD: '#2F7D5B', EUR: '#3E6FB0', PLN: '#A23E6B', GBP: '#6A5ACD' };
+if (cs.length > 1 && tot > 0) h += `<span class="as-split">${cs.map(([c, v]) => `<i style="flex:${v};background:${CC[c] || '#9A9086'}"></i>`).join('')}</span><span class="as-leg">${cs.map(([c, v]) => `<span><i class="fm-dot" style="background:${CC[c] || '#9A9086'}"></i>${c} ${Math.round((v / tot) * 100)}%</span>`).join('')}</span>`;
+h += `<small style="margin-top:8px">${fd.at ? `Курс ${esc(fd.src || 'НБУ')}${fd.date ? ' на ' + esc(fd.date) : ''}: ${['USD', 'EUR'].filter((c) => fxRate(c)).map((c) => CUR_SYM[c] + ' ' + fxRate(c).toLocaleString('uk-UA', { maximumFractionDigits: 2 })).join(' · ')}` : 'Курсів валют ще немає'}${T.miss.length ? ` · <b class="fm-neg">без курсу: ${T.miss.map((x) => esc(x.cur)).join(', ')}</b>` : ''}</small><div class="sbtns" style="margin-top:10px"><button class="btn" data-a="asRefresh"${ui.asBusy ? ' disabled' : ''}>${ui.asBusy ? 'Оновлюю…' : 'Оновити'}</button><button class="btn" data-a="asFx">Курси вручну</button></div></div>`;
+if (!T.R.length) h += '<p class="empty">Додайте, що у вас є: готівку в гривнях чи валюті, рахунки в інших банках, депозити, ОВДП, акції, крипту. Картки ПУМБ зʼявляться самі, щойно Лад знатиме баланс.</p>';
+const multi = famMembers().length > 1;
+for (const [t, n, col] of AS_T) {
+const G = T.R.filter((x) => x.type === t); if (!G.length) continue;
+const s = G.reduce((a, x) => a + (x.uah || 0), 0);
+h += `<div class="mhd" style="margin-top:18px"><span class="k"><i class="fm-dot" style="background:${col};margin-right:6px"></i>${n.toUpperCase()}</span><span class="k">${bkMoney(s)}</span></div>`;
+for (const x of G) {
+const a = x.row || {}, m = x.own ? famMember(x.own) : null;
+const sub = [multi ? (m ? m.name : 'спільне') : '', AS_UNITS.has(t) ? `${(Number(a.qty) || 0).toLocaleString('uk-UA', { maximumFractionDigits: 8 })} ${t === 'crypto' ? esc(String(a.sym || '').toUpperCase()) : 'шт.'} × ${asMoney(Number(a.price) || 0, x.cur)}` : '', t === 'deposit' && a.rate ? a.rate + '% річних' : '', a.until ? 'до ' + dShort(a.until).toLowerCase() : '', x.auto ? 'з повідомлень ПУМБ' : a.pat ? 'ціна ' + new Date(a.pat).toLocaleDateString('uk-UA', { day: 'numeric', month: 'short' }) : '', a.note || ''].filter(Boolean).join(' · ');
+const right = String(x.cur).toUpperCase() === 'UAH' ? `<b>${bkMoney(x.v)}</b>` : `<b>${asMoney(x.v, x.cur)}</b><small>${x.uah == null ? 'курс?' : '≈ ' + bkMoney(x.uah)}</small>`;
+h += `<button class="txr as-r" ${x.auto ? 'data-a="txBal"' : `data-a="asEdit" data-id="${esc(a.id)}"`}><i style="background:${m ? m.color : col}"></i><span><b>${esc(x.title || n)}</b><small>${esc(sub)}</small></span><span class="as-v">${right}</span></button>`;
+}
+}
+if (T.lent || T.owe) h += `<div class="mhd" style="margin-top:18px"><span class="k">БОРГИ</span><button class="btn sm" data-a="areaTab" data-t="m:debts">Відкрити</button></div>${T.lent ? `<p class="fm-li"><span>Нам винні</span><b class="txin">+${bkMoney(T.lent)}</b></p>` : ''}${T.owe ? `<p class="fm-li"><span>Ми винні</span><b class="fm-neg">−${bkMoney(T.owe)}</b></p>` : ''}`;
+const Hm = (S['fam-nwh'] || {}).m || {}, ks = Object.keys(Hm).sort().slice(-12);
+if (ks.length > 1) {
+const top = Math.max(1, ...ks.map((k) => Hm[k]));
+h += `<p class="k" style="margin:22px 0 6px">ЯК РОСТЕ</p><div class="fm-chart" style="grid-template-columns:repeat(${ks.length},1fr)" role="img" aria-label="Капітал по місяцях">${ks.map((k) => `<div class="fm-col${k === today().slice(0, 7) ? ' on' : ''}" title="${mTitle(k)}: ${bkMoney(Hm[k])}"><span class="fm-bars"><i class="fm-bi" style="width:60%;height:${((Math.max(0, Hm[k]) / top) * 100).toFixed(1)}%"></i></span><small>${MS[Number(k.slice(5)) - 1]}</small></div>`).join('')}</div>`;
+}
+return h;
+};
+MODS.assets.dash = () => { const T = asTotals(); return `<section class="dc w6"><div class="dh"><div><h3 class="dt">Капітал</h3><span class="k">${T.R.length ? 'УСЬОГО ' + bkMoney(T.net).toUpperCase() : 'НІЧОГО НЕ ДОДАНО'}</span></div><button class="btn sm" data-a="areaTab" data-t="m:assets">Відкрити</button></div></section>`; };
+
+/* --- add / change --- */
+function asFields() {
+const t = ctx.type, unit = AS_UNITS.has(t), a = ctx.cur0 || {};
+const curChips = (key, cur) => `<div class="dchips" id="${key}C">${AS_CURS.map((c) => `<button class="pchip${cur === c ? ' on' : ''}" data-a="asCur" data-k="${key}" data-v="${c}" aria-pressed="${cur === c}">${CUR_SYM[c] || c} ${c}</button>`).join('')}<input class="inp as-curx" id="${key}X" value="${AS_CURS.includes(cur) ? '' : esc(cur)}" placeholder="інша" maxlength="5" autocapitalize="characters"></div>`;
+if (!unit) return `<span class="k" style="display:block;margin:10px 0 6px">ВАЛЮТА</span>${curChips('asCur', ctx.cur)}<label class="field"><span>Скільки</span><input class="inp" id="asAmt" type="number" inputmode="decimal" step="0.01" value="${a.amt != null ? a.amt : ''}"></label>${t === 'deposit' ? `<div class="inrow2"><label class="field"><span>Ставка, % річних</span><input class="inp" id="asRate" type="number" inputmode="decimal" step="0.1" value="${a.rate || ''}"></label><label class="field"><span>До дати</span><input class="inp" id="asUntil" type="date" value="${esc(a.until || '')}"></label></div>` : ''}`;
+const symL = t === 'crypto' ? 'Монета' : t === 'bond' ? 'Код (необовʼязково)' : 'Тікер', symP = t === 'crypto' ? 'BTC, ETH, USDT' : t === 'bond' ? 'UA4000…' : 'VOO, AAPL, SPY';
+return `<div class="inrow2"><label class="field"><span>${symL}</span><input class="inp" id="asSym" value="${esc(a.sym || '')}" placeholder="${symP}" maxlength="20" autocapitalize="characters"></label><label class="field"><span>Кількість</span><input class="inp" id="asQty" type="number" inputmode="decimal" step="any" value="${a.qty != null ? a.qty : ''}"></label></div><label class="field"><span>Ціна за одиницю</span><input class="inp" id="asPrice" type="number" inputmode="decimal" step="any" value="${a.price || ''}" placeholder="${t === 'bond' ? 'напр. 1 000' : 'оновиться сама'}"></label><span class="k" style="display:block;margin:10px 0 6px">ВАЛЮТА ЦІНИ</span>${curChips('asPcur', ctx.pcur)}<p class="sx-note">${t === 'stock' ? 'Ціну Лад бере з stooq.com за тікером: американські як є (VOO), інші з біржею (наприклад, VWCE.DE). Можна вписати й самій.' : t === 'crypto' ? 'Ціну BTC, ETH, USDT, SOL, TON та інших популярних монет Лад оновлює сам.' : 'Ціну ОВДП впишіть із застосунку брокера чи банку.'}</p>`;
+}
+A.asEdit = (d) => {
+const a = d && d.id ? S[d.id] : null;
+ctx = { id: d && d.id || '', type: a ? a.type : 'cash', cur: a ? a.cur || 'UAH' : 'UAH', pcur: a ? a.pcur || 'USD' : 'USD', own: a ? a.own || '' : famMe(), cur0: a || {} };
+const M = famMembers();
+openSheet(`<h2>${a ? esc(a.title || asType(a.type)[1]) : 'Що додати'}</h2><div class="dchips" id="asTypeC">${AS_T.map(([k, n]) => `<button class="pchip${ctx.type === k ? ' on' : ''}" data-a="asType" data-v="${k}" aria-pressed="${ctx.type === k}">${n}</button>`).join('')}</div><label class="field"><span>Назва</span><input class="inp" id="asTitle" value="${esc(a ? a.title || '' : '')}" placeholder="Напр.: долари вдома, депозит у Приваті, Freedom" maxlength="60"></label><div id="asF">${asFields()}</div>${M.length > 1 ? `<span class="k" style="display:block;margin:10px 0 6px">ЧИЄ</span><div class="dchips" id="asOwnC">${M.map((m) => `<button class="pchip${ctx.own === m.mid ? ' on' : ''}" data-a="asOwn" data-v="${esc(m.mid)}"><i class="fm-dot" style="background:${m.color}"></i> ${esc(m.name)}</button>`).join('')}<button class="pchip${!ctx.own ? ' on' : ''}" data-a="asOwn" data-v="">Спільне</button></div>` : ''}<label class="field"><span>Нотатка</span><input class="inp" id="asNote" value="${esc(a ? a.note || '' : '')}" maxlength="120" placeholder="Де лежить, у якого брокера"></label><div class="sbtns">${a ? `<button class="btn" data-a="asDel" data-id="${esc(ctx.id)}">Видалити</button>` : '<button class="btn" data-a="closeSheet">Скасувати</button>'}<button class="btn fill" data-a="asSave">Зберегти</button></div>`);
+};
+function asKeep() {
+const g = (id) => { const e = document.getElementById(id); return e ? e.value : undefined; };
+const c = ctx.cur0 = Object.assign({}, ctx.cur0);
+for (const [id, k] of [['asAmt', 'amt'], ['asRate', 'rate'], ['asUntil', 'until'], ['asSym', 'sym'], ['asQty', 'qty'], ['asPrice', 'price']]) { const v = g(id); if (v !== undefined) c[k] = v; }
+const x1 = g('asCurX'), x2 = g('asPcurX');
+if (x1) ctx.cur = x1.trim().toUpperCase(); if (x2) ctx.pcur = x2.trim().toUpperCase();
+}
+A.asType = (d) => { asKeep(); ctx.type = d.v; if (d.v === 'bond' && ctx.pcur === 'USD' && !ctx.id) ctx.pcur = 'UAH'; document.querySelectorAll('#asTypeC .pchip').forEach((b) => { const on = b.dataset.v === d.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); document.getElementById('asF').innerHTML = asFields(); };
+A.asCur = (d) => { if (d.k === 'asCur') ctx.cur = d.v; else ctx.pcur = d.v; document.querySelectorAll('#' + d.k + 'C .pchip').forEach((b) => { const on = b.dataset.v === d.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); const x = document.getElementById(d.k + 'X'); if (x) x.value = ''; };
+A.asOwn = (d) => { ctx.own = d.v; document.querySelectorAll('#asOwnC .pchip').forEach((b) => b.classList.toggle('on', b.dataset.v === d.v)); };
+A.asSave = () => {
+asKeep();
+const t = ctx.type, c = ctx.cur0, unit = AS_UNITS.has(t), title = val('asTitle').trim();
+const z = Object.assign({}, S[ctx.id] || { created: Date.now() }, { k: 'asset', type: t, title: (title || (unit && c.sym ? String(c.sym).toUpperCase() : asType(t)[1])).slice(0, 60), own: ctx.own || '', note: val('asNote').trim().slice(0, 120), at: Date.now() });
+if (unit) {
+const qty = bkNum(c.qty); if (!(qty > 0)) return toast('Скільки одиниць?');
+Object.assign(z, { sym: String(c.sym || '').trim().toUpperCase().slice(0, 20), qty, price: bkNum(c.price), pcur: ctx.pcur || 'USD' }); delete z.amt; delete z.cur;
+if (!z.price && !(t === 'crypto' && CG_ID[z.sym]) && !(t === 'stock' && z.sym)) return toast('Вкажіть ціну за одиницю');
+} else {
+const amt = bkNum(c.amt); if (!(amt >= 0) || c.amt === '' || c.amt == null) return toast('Скільки там?');
+if (!/^[A-Z]{3,5}$/.test(ctx.cur || '')) return toast('Валюта: три літери, наприклад USD');
+Object.assign(z, { amt, cur: ctx.cur, rate: t === 'deposit' ? bkNum(c.rate) || 0 : 0, until: t === 'deposit' ? c.until || '' : '' }); delete z.qty; delete z.price; delete z.sym;
+}
+const id = ctx.id || 'as-' + uid();
+put(id, z); closeSheet(); render(true);
+const needFx = (unit ? z.pcur : z.cur) !== 'UAH' && fxRate(unit ? z.pcur : z.cur) == null, needPrice = unit && !z.price;
+if (needFx || needPrice) setTimeout(() => asRefresh(true), 200); else toast('Збережено');
+};
+A.asDel = (d) => { closeSheet(); undoBuf = [[d.id, S[d.id]]]; put(d.id, null); toast('Видалено', true); render(true); };
+A.asFx = () => {
+const used = new Set(['USD', 'EUR']); for (const x of asRows()) { const c = String(x.cur).toUpperCase(); if (c !== 'UAH' && c !== 'USDT' && c !== 'USDC') used.add(c); }
+openSheet(`<h2>Курси вручну</h2><p class="obsub" style="margin:2px 0 12px">Скільки гривень за одиницю валюти. Наприклад, якщо міняли в обмінці за іншим курсом.</p>${[...used].map((c) => `<label class="fm-lim"><span>${CUR_SYM[c] || ''} ${c}</span><input class="inp" type="number" inputmode="decimal" step="0.01" data-fx="${c}" value="${fxRate(c) || ''}"></label>`).join('')}<div class="sbtns" style="margin-top:12px"><button class="btn" data-a="closeSheet">Скасувати</button><button class="btn fill" data-a="asFxSave">Зберегти</button></div>`);
+};
+A.asFxSave = () => { const rates = Object.assign({}, fxDoc().rates || {}); document.querySelectorAll('#sheet [data-fx]').forEach((i) => { const v = bkNum(i.value); if (v > 0) rates[i.dataset.fx] = v; }); put('fam-fx', { k: 'fx', rates, at: Date.now(), src: 'вручну', date: new Date().toLocaleDateString('uk-UA') }); closeSheet(); render(true); toast('Курси збережено'); };
+
+/* her «Фінанси» get «Капітал» right after «Сімʼя» */
+function migAs() {
+if (!setts()) return;
+const a = finArea(); if (!a || a.migAs || !a.migFam) return;
+const m = modsOf(a).slice(); if (!m.includes('assets')) { const i = m.indexOf('family'); m.splice(i >= 0 ? i + 1 : m.length, 0, 'assets'); }
+put(a.id, Object.assign({}, S[a.id], { mods: m, migAs: 1 }));
+if (ready) render(true);
+}
+{ let n = 0; const go = () => { if (!ready || !setts()) { if (++n < 600) setTimeout(go, 1000); return; } migAs(); }; setTimeout(go, 1500); }
+{ const ps5 = putSeq; putSeq = async function (e) { const r = await ps5(e); setTimeout(migAs, 1000); return r; }; }
+FIN_MODS.splice(FIN_MODS.indexOf('family') + 1, 0, 'assets'); FIN_LBL.assets = 'Капітал';
 
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, bkParse, bkPull, shareSave, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
