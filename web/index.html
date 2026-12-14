@@ -1058,6 +1058,11 @@ body.locked{overflow:hidden}
 .news-apk .btn{align-self:flex-start;text-decoration:none;color:var(--ink)}
 .news-note{margin:0 0 10px;font-size:12.5px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.coach,.coach-demo i,.qchip,.sw-hl{animation:none}}
+.w-blk0{grid-template-columns:1fr auto;align-items:center;row-gap:6px;width:calc(100% - 32px);box-sizing:border-box;border:0;font-family:inherit;text-align:left;cursor:pointer}
+.w-blk0 b{grid-row:auto;font-size:26px;white-space:nowrap}
+.w-blk0>span:not(.w-blk-a){grid-column:1;opacity:.75}
+.w-blk0 .w-blk-a{grid-column:2;grid-row:1/span 2;align-self:center}
+.w-dadd{border:0;background:none;color:inherit;font-family:inherit;cursor:pointer;line-height:1}
 </style>
 </head>
 <body>
@@ -3938,7 +3943,7 @@ let h = `<section class="w-dune"><i class="w-pearl p1"></i><i class="w-pearl p2"
 ${D.comp !== 'none' ? `<span class="w-gcomp">${compSVG(D.comp, D.md.mood, 'cgu')}</span>` : `<span class="w-brand"><svg viewBox="-10 -10 20 20" width="18" height="18" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => { const a = (i * 30 * Math.PI) / 180; return `<path d="M0 0L${(9 * Math.cos(a)).toFixed(2)} ${(9 * Math.sin(a)).toFixed(2)}"/>`; }).join('')}</svg>Лад</span>`}</div>
 <div class="w-hr"><span>Фокус дня</span><span>${D.doneF} з ${D.focus.length} готово</span></div>
 <div class="w-cta"><button class="w-pill" data-a="newTask" data-date="${D.t}">Додати</button><button class="w-circ" data-a="newTask" data-date="${D.t}" aria-label="Додати справу">${IC.plus}</button></div></div>
-<a class="w-blk" href="#calendar"><b data-cnt="${pct}">${pct}%</b><span>дня позаду · ${esc(D.nm)} ${esc(D.moodW)}</span><span class="w-blk-a">Календар<i>›</i></span></a></section>${dayBanners()}
+${D.md.total ? `<a class="w-blk" href="#calendar"><b data-cnt="${pct}">${pct}%</b><span>виконано за день · ${esc(D.nm)} ${esc(D.moodW)}</span><span class="w-blk-a">Календар<i>›</i></span></a>` : `<button class="w-blk w-blk0" data-a="quick"><b>Справ немає</b><span>Можливо, щось забули записати?</span><span class="w-blk-a">Записати<i>+</i></span></button>`}</section>${dayBanners()}
 <div class="w-gcard"><div class="w-gh"><b>Фокус</b><span>${D.doneF}/${D.focus.length}</span><button class="w-circ sm" data-a="pickFocus" aria-label="Обрати фокус">${IC.plus}</button></div>`;
 h += D.focus.length ? D.focus.map((x) => `<div class="w-gr${x.done ? ' on' : ''}${fxc(x)}"><button class="w-orb" ${tglAttrs(x)}><i></i></button><button class="w-gt" data-a="editTask" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span>${esc(areaName(x))}${x.time ? ' · ' + esc(x.time) : ''}</span></button></div>`).join('') : '<p class="w-none">Оберіть 1–3 головні справи дня.</p>';
 h += '</div>';
@@ -4054,7 +4059,7 @@ function dawnToday(D) {
 const pct = Math.round(D.ratio * 100), n = D.focus.length;
 const sent = `${n ? `Сьогодні ${n} ${pl(n, ['головна справа', 'головні справи', 'головних справ'])}` : 'Головних справ ще не обрано'}${D.rems.length ? ` і ${D.rems.length} ${pl(D.rems.length, ['подія', 'події', 'подій'])} з часом` : ''}. ${esc(D.nm)} ${esc(D.moodW)}${D.streak ? `, серія ${D.streak} ${pl(D.streak, ['день', 'дні', 'днів'])}` : ''}.`;
 let h = `<section class="w-dawn w-m-${D.md.mood}"><div class="w-dhero"><i class="w-dblob b1"></i><i class="w-dblob b2"></i>${topbar()}${D.comp !== 'none' ? `<span class="w-dcomp">${compSVG(D.comp, D.md.mood, 'cgd')}</span>` : ''}</div><div class="w-dbody"><span class="w-dtag">Тиждень ${D.wk} · ${WD[D.d.getDay()]}</span><h1 class="w-dh">${D.d.getDate()} ${MG[D.d.getMonth()]}</h1><p class="w-dp">${sent}</p>
-<div class="w-dprog"><div><b>Прогрес дня</b><span>${D.md.done} з ${D.md.total} ${pl(D.md.total, ['справи', 'справ', 'справ'])} виконано</span></div><b class="w-dpct"><span data-cnt="${pct}">${pct}</span>%</b><i class="w-dbar"><i style="width:${pct}%"></i></i></div></div></section>${dayBanners()}
+<div class="w-dprog"><div><b>Прогрес дня</b><span>${D.md.total ? `${D.md.done} з ${D.md.total} ${pl(D.md.total, ['справи', 'справ', 'справ'])} виконано` : 'Справ немає. Можливо, щось забули записати?'}</span></div>${D.md.total ? `<b class="w-dpct"><span data-cnt="${pct}">${pct}</span>%</b>` : '<button class="w-dpct w-dadd" data-a="quick" aria-label="Записати справу">+</button>'}<i class="w-dbar"><i style="width:${pct}%"></i></i></div></div></section>${dayBanners()}
 <div class="sh"><span class="k">ЕТАПИ ДНЯ // ${pad(D.doneF)} З ${pad(n)}</span><button class="btn" data-a="pickFocus">+ Етап</button></div><div class="w-stages">`;
 h += n ? D.focus.map((x, i) => `<div class="w-stg${x.done ? ' on' : ''}${fxc(x)}"><span class="w-stgtag">Етап ${i + 1}</span><button class="w-stgt" data-a="editTask" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span>${esc(areaName(x))}${x.time ? ' · ' + esc(x.time) : ''}</span></button><button class="w-stgc" ${tglAttrs(x)}>${IC.check}</button></div>`).join('') : '<p class="w-none">Оберіть 1–3 етапи, з яких складеться день.</p>';
 h += '</div>';
@@ -4751,7 +4756,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.14.2';
+const APP_V = '2026.12.14.3';
 let BUILD = null;
 const PL = {};
 function plug(n) {
@@ -4941,7 +4946,7 @@ return `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class=
 }
 
 /* ===== easier everyday use: quick line, notification buttons, shortcuts, carry-over, simpler settings, gesture hint, weekly backup, update window ===== */
-const LAD_NEWS = [{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
+const LAD_NEWS = [{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
 const APK_URL = 'https://github.com/sapovaldara-dotcom/Lad/releases/latest/download/Lad.apk';
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
@@ -5344,6 +5349,7 @@ window.addEventListener('hashchange', () => { document.querySelectorAll('.coach'
 { const db0 = dayBanners; dayBanners = function () { return carryBanner() + bkBanner() + db0(); }; }
 coachTry();
 
+if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
 boot();
 }
