@@ -1224,6 +1224,23 @@ body.locked{overflow:hidden}
 .slp label{display:flex;flex-direction:column;gap:2px;min-width:0}
 .slp small{font-size:11.5px;color:var(--mute)}
 .slp .inp{height:40px;padding:0 10px;font-size:15px;min-width:0;width:100%;box-sizing:border-box}
+.inc-ch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:120px}
+.inc-ch span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.inc-ch b{font-size:11px;font-weight:600;color:var(--mute)}
+.inc-ch i{width:70%;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--green,#3D7A4A) 45%,transparent)}
+.inc-ch i.mx{background:var(--green,#3D7A4A)}
+.inc-ch em{font-style:normal;font-size:11px;color:var(--mute);text-transform:uppercase}
+.med-low{color:var(--rust,#B4532A);font-weight:600}
+.med-times{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.med-tm{display:flex;align-items:center;gap:2px}
+.med-tm .inp{width:132px;height:42px}
+.med-r>span{gap:4px}
+.md-dots{display:flex;gap:3px;margin-top:4px}
+.md-dots i{width:10px;height:10px;border-radius:3px;background:var(--soft);display:inline-block}
+.md-dots i.md-ok{background:#5C8A6E}
+.md-dots i.md-half{background:color-mix(in srgb,#5C8A6E 45%,transparent)}
+.md-dots i.md-miss{background:color-mix(in srgb,var(--rust,#B4532A) 35%,transparent)}
+.md-dots i.md-x{background:transparent;border:1px dashed var(--line);box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -4917,7 +4934,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.14.9';
+const APP_V = '2026.12.14.10';
 let BUILD = null;
 const PL = {};
 function plug(n) {
@@ -5107,7 +5124,7 @@ return `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class=
 }
 
 /* ===== easier everyday use: quick line, notification buttons, shortcuts, carry-over, simpler settings, gesture hint, weekly backup, update window ===== */
-const LAD_NEWS = [{"v":"2026.12.14i","d":"14 грудня","items":[["Сон: з якої до якої","У «Самопочутті» вкажіть, коли заснули й прокинулися, і Лад порахує години."],["Попередні дні","Стрілки ‹ › і календар: можна подивитися й заповнити будь-який минулий день."],["Баланс картки","У «Оплатах» вкажіть, скільки на картці, і Лад рахуватиме далі сам. Сповіщення ПУМБ із «Доступно» звіряють баланс із банком."],["Заплановані платежі","«Фінанси» → «Платежі»: підписки й рахунки щомісяця (можна кілька чисел), кожні N тижнів, щороку чи один раз. У день оплати вони на головному екрані, нагадування приходить заздалегідь."],["Оплачено само","Якщо ПУМБ надішле оплату на ту саму суму, платіж позначиться оплаченим."]]},{"v":"2026.12.14h","d":"14 грудня","items":[["Оплати зі сповіщень ПУМБ","У «Фінансах» нова вкладка «Оплати»: Лад сам записує покупки й надходження зі сповіщень ПУМБ і Google Гаманця, без дублів. Потрібна нова версія застосунку й один дозвіл."],["Категорії витрат","Продукти, транспорт, кафе тощо визначаються самі, можна створити свої й запамʼятати для кожного місця."],["Поділитися в Лад","Посилання з будь-якого застосунку через «Поділитися» потрапляє в «Збережене» → «Розібрати»."]]},{"v":"2026.12.14g","d":"14 грудня","items":[["Сторінка зйомки","Натисніть на зйомку, і відкриється її повна сторінка: етапи, оплата, дедлайн, галерея, публікація, нотатки."],["Один блок нагадувань","«Не забути» тепер усередині «Нагадувань»."],["Кнопка «+»","Пропонує, що саме додати: справу, подію, нагадування, думку, посилання, бажання, зйомку, постійну задачу."],["Колір сфери в справах","У фокусі дня кожна перлина й крапка біля назви сфери тепер кольору своєї сфери."],["Зйомки за статусами","Розділи розгортаються: Віддати, В обробці, Відзнято, На публікацію, Заплановано, Заявки, Віддано."],["Етап «Віддати»","Після обробки зйомка переходить у «Віддати», а потім у «Віддано»."],["Публікація","У зйомці можна позначити, чи дозволив клієнт публікувати, і чи вже опубліковано. Без відповіді Лад нагадає спитати."]]},{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
+const LAD_NEWS = [{"v":"2026.12.14j","d":"14 грудня","items":[["Ліки й вітаміни","«Здоровʼя, рух» → нова вкладка: що й коли приймати, нагадування з кнопкою «Прийняла», скільки лишилось і коли купити. Неприйняте видно на головному екрані."],["Дохід","У «Карʼєрі» вкладка «Дохід», у «Фінансах» зведення всього доходу за джерелами."],["Гроші зі зйомок","Коли позначите зйомку оплаченою, Лад спитає: на картку чи готівкою. З картки він сам знайде зарахування ПУМБ і підпише назвою зйомки, без дублів."]]},{"v":"2026.12.14i","d":"14 грудня","items":[["Сон: з якої до якої","У «Самопочутті» вкажіть, коли заснули й прокинулися, і Лад порахує години."],["Попередні дні","Стрілки ‹ › і календар: можна подивитися й заповнити будь-який минулий день."],["Баланс картки","У «Оплатах» вкажіть, скільки на картці, і Лад рахуватиме далі сам. Сповіщення ПУМБ із «Доступно» звіряють баланс із банком."],["Заплановані платежі","«Фінанси» → «Платежі»: підписки й рахунки щомісяця (можна кілька чисел), кожні N тижнів, щороку чи один раз. У день оплати вони на головному екрані, нагадування приходить заздалегідь."],["Оплачено само","Якщо ПУМБ надішле оплату на ту саму суму, платіж позначиться оплаченим."]]},{"v":"2026.12.14h","d":"14 грудня","items":[["Оплати зі сповіщень ПУМБ","У «Фінансах» нова вкладка «Оплати»: Лад сам записує покупки й надходження зі сповіщень ПУМБ і Google Гаманця, без дублів. Потрібна нова версія застосунку й один дозвіл."],["Категорії витрат","Продукти, транспорт, кафе тощо визначаються самі, можна створити свої й запамʼятати для кожного місця."],["Поділитися в Лад","Посилання з будь-якого застосунку через «Поділитися» потрапляє в «Збережене» → «Розібрати»."]]},{"v":"2026.12.14g","d":"14 грудня","items":[["Сторінка зйомки","Натисніть на зйомку, і відкриється її повна сторінка: етапи, оплата, дедлайн, галерея, публікація, нотатки."],["Один блок нагадувань","«Не забути» тепер усередині «Нагадувань»."],["Кнопка «+»","Пропонує, що саме додати: справу, подію, нагадування, думку, посилання, бажання, зйомку, постійну задачу."],["Колір сфери в справах","У фокусі дня кожна перлина й крапка біля назви сфери тепер кольору своєї сфери."],["Зйомки за статусами","Розділи розгортаються: Віддати, В обробці, Відзнято, На публікацію, Заплановано, Заявки, Віддано."],["Етап «Віддати»","Після обробки зйомка переходить у «Віддати», а потім у «Віддано»."],["Публікація","У зйомці можна позначити, чи дозволив клієнт публікувати, і чи вже опубліковано. Без відповіді Лад нагадає спитати."]]},{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
 const APK_URL = 'https://github.com/sapovaldara-dotcom/Lad/releases/latest/download/Lad.apk';
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
@@ -6455,6 +6472,202 @@ const el = e.target; if (!el || !el.dataset) return;
 if (el.dataset.hs) { const day = hDay(), x = dayDoc(day); x[el.dataset.hs === 'from' ? 'sFrom' : 'sTo'] = el.value; if (x.sFrom && x.sTo) x.sleep = hSleepCalc(x.sFrom, x.sTo); put('d-' + day, x); render(true); }
 else if (el.dataset.hpick) { const v = el.value, t = today(); if (v && v <= t) { ui.hd = v === t ? 't' : v; render(true); } }
 });
+
+/* ===== income: by area (career, shoots), everything summed up in Finance; shoot payments from now on ===== */
+TXCAT.splice(TXCAT.length - 1, 0, ['salary', 'Зарплата', '#2F6B4F', null], ['shootinc', 'Зйомки', '#8A3E5C', null], ['side', 'Підробіток', '#3E6B7A', null]);
+const INCATS = new Set(['in', 'salary', 'shootinc', 'side']);
+const careerArea = () => areas().find((x) => modsOf(x).includes('income') && !modsOf(x).includes('txns')) || areas().find((x) => /карʼ?'?´?єр|кар.?єр|бізнес/i.test(x.name));
+const shootArea = () => modArea('shoots');
+function incArea(x) { if (x.area && areaOf(x.area)) return x.area; const c = txCatOf(x); if (c === 'salary' || c === 'side') return (careerArea() || {}).id || ''; if (c === 'shootinc') return (shootArea() || {}).id || ''; return ''; }
+{ const tc0 = txCatOf; txCatOf = function (x) { if (x.dir === 'in') { if (x.cat) return x.cat; const r = (S['txrules'] && S['txrules'].r) || {}, k = bkKey(x.title); return r[k] && INCATS.has(r[k]) ? r[k] : 'in'; } return tc0(x); }; }
+{ const cc0 = txCatChips; txCatChips = function (sel) { const h = cc0(sel), T = document.createElement('template'); T.innerHTML = h; T.content.querySelectorAll('.txchip').forEach((b) => { const inc = INCATS.has(b.dataset.c); if (ctx.dir === 'in' ? !inc && !String(b.dataset.c).startsWith('c-') : inc) b.remove(); }); const W = document.createElement('div'); W.appendChild(T.content); return W.innerHTML; }; }
+const incList = (from, to) => all('txn').filter((x) => !x.hide && x.dir === 'in' && dk(new Date(x.at)) >= from && dk(new Date(x.at)) <= to);
+function incChart(rows) {
+const t = today(), ms = [];
+for (let i = 5; i >= 0; i--) { const d = new Date(parseD(t).getFullYear(), parseD(t).getMonth() - i, 1), k = d.getFullYear() + '-' + pad(d.getMonth() + 1); ms.push({ l: MS[d.getMonth()], v: rows.filter((x) => dk(new Date(x.at)).startsWith(k)).reduce((s, x) => s + x.amt, 0) }); }
+const mx = Math.max(1, ...ms.map((x) => x.v));
+return `<p class="k" style="margin:20px 0 8px">ДОХІД ЗА 6 МІСЯЦІВ</p><div class="inc-ch" role="img" aria-label="Дохід за місяцями: ${ms.map((x) => x.l + ' ' + Math.round(x.v)).join(', ')}">${ms.map((x, i) => `<span><b>${x.v ? (x.v >= 1000 ? Math.round(x.v / 100) / 10 + 'к' : Math.round(x.v)) : ''}</b><i class="${i === 5 ? 'mx' : ''}" style="height:${Math.max(2, (x.v / mx) * 80)}px"></i><em>${x.l}</em></span>`).join('')}</div>`;
+}
+function incRow(x) { const C = txCatById(txCatOf(x)), d = new Date(x.at); return `<button class="txr" data-a="txEdit" data-id="${esc(x.id)}"><i style="background:${C.c}"></i><span><b>${esc(x.title)}</b><small>${esc([C.n, d.getDate() + ' ' + MG[d.getMonth()], x.acct === 'cash' ? 'готівкою' : String(x.src || '').split('+').map((s) => BK_SRC[s] || s).join(' + ')].filter(Boolean).join(' · '))}</small></span><b class="txin">+${bkMoney(x.amt, x.cur)}</b></button>`; }
+MODS.income = { n: 'Дохід', d: 'зарплата, гонорари, оплати зйомок' };
+MODS.income.view = (id) => {
+const fin = (finArea() || {}).id === id, t = today(), mk0 = t.slice(0, 7);
+const all6 = incList(addD(t, -200), t), mine = fin ? all6 : all6.filter((x) => incArea(x) === id);
+const mon = mine.filter((x) => dk(new Date(x.at)).startsWith(mk0)), sum = mon.reduce((s, x) => s + x.amt, 0);
+let h = `<div class="txsum" style="margin-top:14px"><div><span class="k">ДОХІД У ${MS[parseD(t).getMonth()]}</span><b class="txin">${bkMoney(sum)}</b><small class="bill-of">${mon.length} ${pl(mon.length, ['надходження', 'надходження', 'надходжень'])}</small></div></div>`;
+if (fin && mon.length) {
+const by = {}; mon.forEach((x) => { const a = incArea(x), key = a || '_'; by[key] = (by[key] || 0) + x.amt; });
+const rows = Object.entries(by).sort((a, b) => b[1] - a[1]), mx = rows[0][1];
+h += `<p class="k" style="margin:18px 0 6px">ЗВІДКИ</p><div class="txcats">${rows.map(([a, v]) => { const A0 = areaOf(a), c = A0 ? pc(A0.color) : '#9A9086'; return `<div class="txcat"><span><i style="background:${c}"></i>${esc(A0 ? A0.name : 'Інше')}</span><b>${bkMoney(v)}</b><em style="width:${Math.max(4, (v / mx) * 100)}%;background:${c}"></em></div>`; }).join('')}</div>`;
+}
+h += `<div class="mhd" style="margin-top:18px"><span class="k">НАДХОДЖЕННЯ</span><button class="btn" data-a="incNew" data-area="${esc(id)}">+ Дохід</button></div>`;
+h += mon.length ? mon.sort((a, b) => b.at - a.at).map(incRow).join('') : `<p class="empty">${fin ? 'Тут зберуться всі доходи: зарплата, зйомки, підробітки.' : 'Зарплата з ПУМБ сама потрапляє в «Фінанси» → «Оплати». Натисніть на неї й оберіть «Зарплата», і вона рахуватиметься тут. «Завжди так» запамʼятає відправника.'}</p>`;
+h += incChart(mine);
+return h;
+};
+MODS.income.dash = (id) => { const fin = (finArea() || {}).id === id, t = today(), mon = incList(t.slice(0, 7) + '-01', t).filter((x) => fin || incArea(x) === id), s = mon.reduce((a, x) => a + x.amt, 0); return `<section class="dc w6"><div class="dh"><div><h3 class="dt">Дохід</h3><span class="k">${MN[parseD(t).getMonth()].toUpperCase()}</span></div><button class="btn sm" data-a="areaTab" data-t="m:income">Усі</button></div><p class="txdash"><b class="txin">+${bkMoney(s)}</b></p></section>`; };
+A.incNew = (d) => {
+const car = careerArea(), sa = shootArea(), area = d.area || '', cat = area && car && area === car.id ? 'salary' : area && sa && area === sa.id ? 'shootinc' : 'in';
+A.txNew(); ctx.area = area && (finArea() || {}).id !== area ? area : ''; A.txDir({ v: 'in' }); ctx.cat = cat;
+const box = document.getElementById('txCatC'); if (box) box.outerHTML = txCatChips(cat);
+const h2 = document.querySelector('#sheet h2'); if (h2) h2.textContent = 'Дохід';
+};
+{ const ta1 = A.txAdd; A.txAdd = () => { const area = ctx.area, before = new Set(all('txn').map((x) => x.id)); ta1(); const nw = all('txn').find((x) => !before.has(x.id)); if (nw && area) put(nw.id, Object.assign({}, S[nw.id], { area })); }; }
+
+/* shoots: when a payment is marked from now on, ask where the money went */
+function shootPayAsk(id, amt) {
+const s = S[id]; if (!s || !(amt > 0)) return;
+ctx = { payShoot: id, payAmt: amt };
+setTimeout(() => openSheet(`<h2>Отримано ${bkMoney(amt)}</h2><p class="obsub" style="margin:2px 0 14px">Зйомка «${esc(s.title || s.client || 'Зйомка')}». Куди прийшли гроші? Так вони потраплять у «Фінанси» без дублів.</p><div class="sy-ch"><button class="btn fill" data-a="shPayTo" data-v="card">На картку ПУМБ</button><small>Лад знайде це зарахування в сповіщеннях банку й підпише його назвою зйомки.</small><button class="btn" data-a="shPayTo" data-v="cash">Готівкою</button><small>Окреме надходження, баланс картки не змінюється.</small><button class="btn" data-a="shPayTo" data-v="none">Не записувати</button></div>`), 350);
+}
+function shootLinkTxn(sid, amt, since) {
+const s = S[sid]; if (!s) return false;
+const x = all('txn').filter((t) => t.dir === 'in' && !t.shoot && Math.abs(t.amt - amt) <= 1 && t.at >= since).sort((a, b) => b.at - a.at)[0];
+if (!x) return false;
+const sa = shootArea();
+put(x.id, Object.assign({}, S[x.id], { cat: 'shootinc', area: s.area || (sa && sa.id) || '', shoot: sid, title: 'Зйомка: ' + (s.title || s.client || ''), tEdited: true }));
+return true;
+}
+A.shPayTo = (d) => {
+const id = ctx.payShoot, amt = ctx.payAmt, s = S[id]; closeSheet(); if (!s) return;
+const title = 'Зйомка: ' + (s.title || s.client || '');
+if (d.v === 'cash') { put('tx-' + uid(), { k: 'txn', at: Date.now(), amt, cur: 'UAH', dir: 'in', title, card: '', cb: 0, bal: null, src: 'hand', acct: 'cash', kind: '', raw: '', cat: 'shootinc', area: s.area || '', shoot: id, note: '', created: Date.now() }); toast('Записано в дохід: +' + bkMoney(amt)); }
+else if (d.v === 'card') {
+if (shootLinkTxn(id, amt, Date.now() - 3 * 864e5)) toast('Знайшла зарахування й підписала: ' + title);
+else { put(id, Object.assign({}, s, { payPend: { amt, at: Date.now() } })); toast('Підпишу зарахування, щойно ПУМБ надішле його'); }
+}
+render(true);
+};
+/* an incoming ПУМБ transfer that matches a waiting shoot payment gets linked to it */
+{ const bi1 = bkIngest; bkIngest = function (p) { const r = bi1(p); if (r === 'new' && p.dir === 'in') try { const w = all('shoot').find((s) => s.payPend && Math.abs(s.payPend.amt - p.amt) <= 1 && p.at >= s.payPend.at - 864e5 && p.at <= s.payPend.at + 4 * 864e5); if (w && shootLinkTxn(w.id, w.payPend.amt, w.payPend.at - 864e5)) { const z = Object.assign({}, S[w.id]); delete z.payPend; put(w.id, z); setTimeout(() => toast('Оплата за зйомку «' + (w.title || w.client) + '» надійшла'), 2600); } } catch (e) {} return r; }; }
+const shReceived = (s) => (s ? (s.paid ? Number(s.price) || 0 : Math.min(Number(s.price) || 0, Number(s.prepaid) || 0)) : 0);
+{ const sp0 = A.shPaid; A.shPaid = (d) => { const before = shReceived(S[d.id]); sp0(d); const got = shReceived(S[d.id]) - before; if (got > 0) shootPayAsk(d.id, got); }; }
+{ const ss1 = A.saveShoot; A.saveShoot = function () { const id0 = ctx.id, before = id0 ? shReceived(S[id0]) : 0, ids = new Set(all('shoot').map((s) => s.id)); ss1.call(this); const id = id0 || all('shoot').map((s) => s.id).find((k) => !ids.has(k)); if (!id || !S[id]) return; const got = shReceived(S[id]) - before; if (got > 0) shootPayAsk(id, got); }; }
+
+/* career gets «Дохід» after «Постійні»; finance gets it after «Платежі» */
+function migInc() {
+if (!setts()) return;
+const add = (a, after) => { if (!a || modsOf(a).includes('income') || a.migInc) return; const m = modsOf(a).slice(), i = m.indexOf(after); m.splice(i >= 0 ? i + 1 : 0, 0, 'income'); put(a.id, Object.assign({}, S[a.id], { mods: m, migInc: 1 })); };
+add(areas().find((x) => /карʼ?'?´?єр|кар.?єр|бізнес/i.test(x.name)), 'duties');
+add(finArea(), 'bills');
+if (ready) render(true);
+}
+{ let n = 0; const go = () => { if (!ready || !setts()) { if (++n < 600) setTimeout(go, 1000); return; } migInc(); }; setTimeout(go, 1100); }
+{ const ps3 = putSeq; putSeq = async function (e) { const r = await ps3(e); setTimeout(migInc, 800); return r; }; }
+
+/* ===== medicines and supplements: schedule, «прийняла», reminders, how much is left ===== */
+KINDS.add('med');
+const MPER = [['d', 'Щодня'], ['w', 'Дні тижня'], ['n', 'Кожні N днів']];
+const MSUG = ['Антидепресант', 'Магній', 'Вітамін D', 'Омега-3', 'Залізо', 'Вітамін B12'];
+const medsArea = () => areas().find((x) => modsOf(x).includes('meds')) || modArea('health') || areas().find((x) => /здоров/i.test(x.name));
+function medDue(m, d) {
+if (m.start && d < m.start) return false;
+if (m.until && d > m.until) return false;
+const dw = parseD(d).getDay();
+if (m.per === 'w') return (m.days || []).includes(dw);
+if (m.per === 'n') { const diff = Math.round((parseD(d) - parseD(m.start || d)) / 864e5); return diff >= 0 && diff % Math.max(1, m.n || 1) === 0; }
+return true;
+}
+const medTimes = (m) => ((m.times || []).length ? m.times.slice().sort() : ['09:00']);
+const medTaken = (m, d, tm) => ((m.log || {})[d] || []).includes(tm);
+function medPer(m) { if (m.per === 'w') return WKD.filter(([n]) => (m.days || []).includes(n)).map(([, l]) => l).join(', ') || 'дні не обрано'; if (m.per === 'n') return 'кожні ' + (m.n || 1) + ' ' + pl(m.n || 1, ['день', 'дні', 'днів']); return 'щодня'; }
+function medLeft(m) {
+if (m.stock == null || m.stock === '') return null;
+const per = Math.max(0.25, Number(m.perDose) || 1), daily = medTimes(m).length * per * (m.per === 'w' ? Math.max(1, (m.days || []).length) / 7 : m.per === 'n' ? 1 / Math.max(1, m.n || 1) : 1);
+return { units: Number(m.stock), days: daily ? Math.floor(Number(m.stock) / daily) : null };
+}
+function medSlotRow(m, d, tm) {
+const on = medTaken(m, d, tm), lf = medLeft(m);
+return `<div class="dty${on ? ' done' : ''}"><div class="dty-r"><button class="dty-c" data-a="medTake" data-id="${esc(m.id)}" data-d="${d}" data-t="${tm}" aria-label="${on ? 'Скасувати' : 'Прийняла'}: ${esc(m.title)} о ${tm}"><span class="cbx${on ? ' on' : ''}">${IC.check}</span></button><button class="dty-t" data-a="medEdit" data-id="${esc(m.id)}"><span>${esc(m.title)}${m.dose ? ' · ' + esc(m.dose) : ''}</span><small>${tm}${lf && lf.days != null && lf.days <= 7 ? ` · <b class="med-low">лишилось на ${lf.days} ${pl(lf.days, ['день', 'дні', 'днів'])}</b>` : ''}</small></button></div></div>`;
+}
+/* on «Сьогодні»: what is still to take today, up to two hours ahead */
+function medBlock() {
+const t = today(), now = nowHM(), soon = (() => { const d = new Date(Date.now() + 2 * 3600e3); return pad(d.getHours()) + ':' + pad(d.getMinutes()); })(), L = [];
+for (const m of all('med')) { if (!medDue(m, t)) continue; for (const tm of medTimes(m)) if (!medTaken(m, t, tm) && (tm <= soon || soon < now)) L.push({ m, tm }); }
+if (!L.length) return '';
+L.sort((a, b) => a.tm.localeCompare(b.tm));
+return `<section class="wkb med-b" style="--wc:#5C8A6E"><div class="wkh"><span><span class="k">ЛІКИ Й ВІТАМІНИ</span><b>${L.length === 1 ? 'Не забудьте прийняти' : 'Прийняти ' + L.length + ' ' + pl(L.length, ['раз', 'рази', 'разів'])}</b></span></div><div class="wkl">${L.map((o) => medSlotRow(o.m, t, o.tm)).join('')}</div></section>`;
+}
+A.medTake = (d) => {
+const x = S[d.id]; if (!x) return;
+const log = Object.assign({}, x.log || {}), day = (log[d.d] || []).slice(), i = day.indexOf(d.t);
+const z = Object.assign({}, x);
+if (i >= 0) { day.splice(i, 1); if (z.stock != null && z.stock !== '') z.stock = Number(z.stock) + (Number(z.perDose) || 1); }
+else { day.push(d.t); if (z.stock != null && z.stock !== '') z.stock = Math.max(0, Number(z.stock) - (Number(z.perDose) || 1)); buzz('success'); }
+log[d.d] = day; const cut = addD(today(), -120); for (const k in log) if (k < cut) delete log[k];
+z.log = log; put(d.id, z); render(true); notifKick(1200);
+const lf = medLeft(z); if (i < 0 && lf && lf.days != null && lf.days <= 5) setTimeout(() => toast(`${z.title}: лишилось на ${lf.days} ${pl(lf.days, ['день', 'дні', 'днів'])}, час купити`), 300);
+};
+function medExtra() {
+if (ctx.per === 'w') return `<div class="dchips">${WKD.map(([n, l]) => `<button class="pchip${ctx.days.includes(n) ? ' on' : ''}" data-a="mDay" data-n="${n}" aria-pressed="${ctx.days.includes(n)}">${l}</button>`).join('')}</div>`;
+if (ctx.per === 'n') return `<div class="inrow2"><label class="field"><span>Кожні, днів</span><input class="inp" id="mN" type="number" min="1" max="60" inputmode="numeric" value="${ctx.n || 2}"></label><label class="field"><span>Починаючи з</span><input class="inp" id="mStart" type="date" value="${ctx.start || today()}"></label></div>`;
+return '';
+}
+const medTimesHTML = () => `<div class="med-times">${ctx.times.map((tm, i) => `<span class="med-tm"><input class="inp" type="time" data-mt="${i}" value="${tm}"><button class="subx" data-a="mTimeDel" data-i="${i}" aria-label="Прибрати час">×</button></span>`).join('')}<button class="pchip" data-a="mTimeAdd">+ Ще раз на день</button></div>`;
+function medKeepTimes() { document.querySelectorAll('#sheet [data-mt]').forEach((el) => { const i = Number(el.dataset.mt); if (el.value) ctx.times[i] = el.value; }); }
+A.medEdit = (d) => {
+const x = d.id && S[d.id] ? S[d.id] : null;
+ctx = { id: d.id || '', per: x ? x.per || 'd' : 'd', days: x ? (x.days || []).slice() : [1, 2, 3, 4, 5], n: x ? x.n : 2, start: x ? x.start : '', times: x ? medTimes(x) : ['09:00'], area: x ? x.area : (medsArea() || {}).id || '' };
+openSheet(`<h2>${x ? esc(x.title) : 'Ліки чи вітаміни'}</h2>${x ? '' : `<div class="dchips" style="margin:4px 0 8px">${MSUG.map((s) => `<button class="pchip" data-a="mSug" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}<label class="field"><span>Назва</span><input class="inp" id="mTitle" value="${esc(x ? x.title : '')}" placeholder="Напр.: Магній B6" maxlength="80"></label><label class="field"><span>Доза</span><input class="inp" id="mDose" value="${esc(x ? x.dose || '' : '')}" placeholder="Напр.: 1 таблетка, 400 мг" maxlength="60"></label><span class="k" style="display:block;margin:12px 0 6px">ЯК ЧАСТО</span><div class="dchips" id="mPerC">${MPER.map(([k, l]) => `<button class="pchip${ctx.per === k ? ' on' : ''}" data-a="mPer" data-p="${k}" aria-pressed="${ctx.per === k}">${l}</button>`).join('')}</div><div id="mPerX">${medExtra()}</div><span class="k" style="display:block;margin:12px 0 6px">О КОТРІЙ</span><div id="mTimes">${medTimesHTML()}</div><div class="inrow2"><label class="field"><span>Скільки є, шт.</span><input class="inp" id="mStock" type="number" min="0" inputmode="numeric" value="${esc(x && x.stock != null ? x.stock : '')}" placeholder="необовʼязково"></label><label class="field"><span>Курс до</span><input class="inp" id="mUntil" type="date" value="${esc(x ? x.until || '' : '')}"></label></div><p class="sx-note">Якщо вказати, скільки є, Лад рахуватиме, на скільки днів вистачить, і нагадає купити.</p><label class="field"><span>Нотатка</span><input class="inp" id="mNote" value="${esc(x ? x.note || '' : '')}" placeholder="Після їжі, запити воду" maxlength="200"></label><div class="sbtns">${x ? `<button class="btn" data-a="medDel" data-id="${esc(d.id)}">Видалити</button>` : '<button class="btn" data-a="closeSheet">Скасувати</button>'}<button class="btn fill" data-a="medSave">Зберегти</button></div>`);
+};
+A.mSug = (d) => { const i = document.getElementById('mTitle'); if (i) i.value = d.v; };
+A.mPer = (d) => { const n = document.getElementById('mN'), s = document.getElementById('mStart'); if (n) ctx.n = Number(n.value) || ctx.n; if (s) ctx.start = s.value || ctx.start; ctx.per = d.p; document.querySelectorAll('#mPerC .pchip').forEach((b) => { const on = b.dataset.p === d.p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); const x = document.getElementById('mPerX'); if (x) x.innerHTML = medExtra(); };
+A.mDay = (d, el) => { const n = Number(d.n), i = ctx.days.indexOf(n); if (i >= 0) ctx.days.splice(i, 1); else ctx.days.push(n); el.classList.toggle('on', i < 0); el.setAttribute('aria-pressed', i < 0); };
+A.mTimeAdd = () => { medKeepTimes(); const last = ctx.times[ctx.times.length - 1] || '09:00', h = Math.min(23, Number(last.slice(0, 2)) + 12); ctx.times.push(pad(h > 23 ? 21 : h) + ':00'); document.getElementById('mTimes').innerHTML = medTimesHTML(); };
+A.mTimeDel = (d) => { medKeepTimes(); if (ctx.times.length > 1) ctx.times.splice(Number(d.i), 1); document.getElementById('mTimes').innerHTML = medTimesHTML(); };
+A.medSave = () => {
+medKeepTimes();
+const title = val('mTitle').trim(); if (!title) return toast('Як називається?');
+if (ctx.per === 'w' && !ctx.days.length) return toast('Оберіть дні');
+const n = document.getElementById('mN'), s = document.getElementById('mStart');
+const id = ctx.id || 'md-' + uid(), x = S[id] || { log: {}, created: Date.now() }, st = val('mStock');
+put(id, Object.assign({}, x, { k: 'med', area: ctx.area, title: title.slice(0, 80), dose: val('mDose').trim().slice(0, 60), per: ctx.per, days: ctx.per === 'w' ? ctx.days.slice().sort() : [], n: ctx.per === 'n' ? clampN(Number(n && n.value) || ctx.n || 2, 1, 60) : 0, start: ctx.per === 'n' ? (s && s.value) || today() : x.start || today(), until: val('mUntil'), times: [...new Set(ctx.times.filter(Boolean))].sort(), stock: st === '' ? null : Math.max(0, Number(st) || 0), perDose: x.perDose || 1, note: val('mNote').trim().slice(0, 200) }));
+closeSheet(); render(true); notifKick(1200); toast('Нагадуватиму о ' + [...new Set(ctx.times)].sort().join(' і '));
+};
+A.medDel = (d) => { closeSheet(); undoBuf = [[d.id, S[d.id]]]; put(d.id, null); toast('Видалено', true); render(true); notifKick(1200); };
+
+/* «Ліки й вітаміни» in the health area */
+MODS.meds = { n: 'Ліки й вітаміни', d: 'що й коли приймати, скільки лишилось' };
+MODS.meds.view = (id) => {
+const t = today(), M = all('med').filter((m) => m.area === id || !areaOf(m.area)).sort((a, b) => a.title.localeCompare(b.title));
+const slots = []; for (const m of M) if (medDue(m, t)) for (const tm of medTimes(m)) slots.push({ m, tm });
+slots.sort((a, b) => a.tm.localeCompare(b.tm));
+const dn = slots.filter((o) => medTaken(o.m, t, o.tm)).length;
+let h = `<div class="mhd" style="margin-top:14px"><span class="k">СЬОГОДНІ // ${dn}/${slots.length}</span><button class="btn" data-a="medEdit">+ Додати</button></div>`;
+h += slots.length ? `<div class="wkl">${slots.map((o) => medSlotRow(o.m, t, o.tm)).join('')}</div>` : `<p class="empty">${M.length ? 'Сьогодні нічого приймати не треба.' : 'Додайте ліки чи вітаміни: Лад нагадуватиме в потрібний час, а на головному екрані буде видно, що ще не прийнято.'}</p>`;
+if (!M.length) h += `<div class="dchips" style="margin-top:4px">${MSUG.slice(0, 4).map((s) => `<button class="pchip" data-a="medQuick" data-v="${esc(s)}">+ ${esc(s)}</button>`).join('')}</div>`;
+if (M.length) {
+const days = []; for (let i = 13; i >= 0; i--) days.push(addD(t, -i));
+h += `<p class="k" style="margin:22px 0 6px">УСІ // ${pad(M.length)}</p><div class="dall">${M.map((m) => { const lf = medLeft(m), dots = days.map((d) => { if (!medDue(m, d)) return '<i class="md-x"></i>'; const n = ((m.log || {})[d] || []).length, need = medTimes(m).length; return `<i class="${n >= need ? 'md-ok' : n ? 'md-half' : d < t ? 'md-miss' : ''}"></i>`; }).join(''); return `<button class="dall-r med-r" data-a="medEdit" data-id="${esc(m.id)}"><span><b>${esc(m.title)}${m.dose ? ' · ' + esc(m.dose) : ''}</b><small>${esc([medPer(m), medTimes(m).join(', '), lf ? 'є ' + lf.units + ' шт.' + (lf.days != null ? ', на ' + lf.days + ' ' + pl(lf.days, ['день', 'дні', 'днів']) : '') : '', m.until ? 'курс до ' + parseD(m.until).getDate() + ' ' + MG[parseD(m.until).getMonth()] : ''].filter(Boolean).join(' · '))}</small><span class="md-dots" aria-label="Останні 14 днів">${dots}</span></span><i aria-hidden="true">›</i></button>`; }).join('')}</div>`;
+}
+return h;
+};
+MODS.meds.dash = (id) => { const t = today(), M = all('med').filter((m) => m.area === id || !areaOf(m.area)); let n = 0, dn = 0; for (const m of M) if (medDue(m, t)) for (const tm of medTimes(m)) { n++; if (medTaken(m, t, tm)) dn++; } return `<section class="dc w6"><div class="dh"><div><h3 class="dt">Ліки й вітаміни</h3><span class="k">${n ? 'СЬОГОДНІ · ' + dn + '/' + n : 'СЬОГОДНІ НІЧОГО'}</span></div><button class="btn sm" data-a="areaTab" data-t="m:meds">Усі</button></div></section>`; };
+A.medQuick = (d) => { A.medEdit({}); const i = document.getElementById('mTitle'); if (i) i.value = d.v; };
+/* reminders with «Прийняла» right in the notification */
+NACT.push({ id: 'lad-med', actions: [{ id: 'took', title: 'Прийняла' }, { id: 'snooze', title: 'Відкласти на годину' }] });
+{ const nl2 = notifList; notifList = function () {
+const L = nl2();
+try {
+const now = Date.now();
+for (let i = 0; i < 3; i++) { const d = addD(today(), i); for (const m of all('med')) { if (!medDue(m, d)) continue; for (const tm of medTimes(m)) { if (medTaken(m, d, tm)) continue; const [hh, mm] = tm.split(':').map(Number), at = parseD(d); at.setHours(hh, mm, 0, 0); if (at.getTime() <= now + 30000) continue; L.push({ id: nid('m' + m.id + d + tm), title: m.title + (m.dose ? ' · ' + m.dose : ''), body: 'Час прийняти', schedule: { at, allowWhileIdle: true }, extra: { key: 'm' + m.id + d + tm, ty: 'med', id: m.id, d, tm }, actionTypeId: 'lad-med' }); } } }
+} catch (e) {}
+return L.sort((a, b) => a.schedule.at - b.schedule.at).slice(0, 60);
+}; }
+{ const na2 = notifAction; notifAction = function (a) { const n = (a && a.notification) || {}, ex = n.extra || {}; if (ex.ty === 'med' && a.actionId === 'took') { const x = S[ex.id]; if (x && !medTaken(x, ex.d, ex.tm)) { A.medTake({ id: ex.id, d: ex.d, t: ex.tm }); toast('Прийнято: ' + x.title); } notifKick(1200); return; } return na2(a); }; }
+/* running low shows in the reminders block */
+SOONF.push(() => all('med').map((m) => ({ m, lf: medLeft(m) })).filter((o) => o.lf && o.lf.days != null && o.lf.days <= 5 && (!o.m.until || o.m.until > today())).map((o) => ({ d: today(), t: 'Купити: ' + o.m.title, sub: 'лишилось на ' + o.lf.days + ' ' + pl(o.lf.days, ['день', 'дні', 'днів']), area: o.m.area, act: `data-a="medEdit" data-id="${esc(o.m.id)}"` })));
+{ const db3 = dayBanners; dayBanners = function () { return medBlock() + db3(); }; }
+{ const tq1 = qTiles; qTiles = function () { return tq1().map((x) => (x[0] === 'qMed' ? ['medEdit', '', x[2], x[3]] : x)); }; }
+function migMeds() {
+if (!setts()) return;
+const a = modArea('health') || areas().find((x) => /здоров/i.test(x.name));
+if (!a || a.migMeds || modsOf(a).includes('meds')) return;
+put(a.id, Object.assign({}, S[a.id], { mods: ['meds'].concat(modsOf(a).filter((m) => m !== 'meds')), migMeds: 1 }));
+if (ready) render(true);
+}
+{ let n = 0; const go = () => { if (!ready || !setts()) { if (++n < 600) setTimeout(go, 1000); return; } migMeds(); }; setTimeout(go, 1200); }
+{ const ps4 = putSeq; putSeq = async function (e) { const r = await ps4(e); setTimeout(migMeds, 900); return r; }; }
 
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, bkParse, bkPull, shareSave, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
