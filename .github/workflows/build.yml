@@ -15,6 +15,24 @@ concurrency:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - flavor: lad
+            appid: ua.lad.app
+            label: Лад
+            apk: Lad.apk
+            tag: latest
+            sc: 1
+            mode: ''
+          - flavor: money
+            appid: ua.lad.money
+            label: Лад · Гроші
+            apk: LadGroshi.apk
+            tag: money-latest
+            sc: 0
+            mode: fin
     steps:
       - name: Взяти файли
         uses: actions/checkout@v5
@@ -40,7 +58,7 @@ jobs:
         run: |
           F=$(node -p "const p=require('@capacitor/core/package.json'); require('path').join(require('path').dirname(require.resolve('@capacitor/core/package.json')), p.unpkg || 'dist/capacitor.js')")
           cp "$F" web/capacitor.js
-          echo "{\"n\":$RUN,\"src\":\"$SRC\",\"sc\":1,\"nb\":1}" > web/build.json
+          echo "{\"n\":$RUN,\"src\":\"$SRC\",\"sc\":${{ matrix.sc }},\"nb\":1,\"mode\":\"${{ matrix.mode }}\"}" > web/build.json
           cat web/build.json
 
       - name: Створити Android-проєкт
@@ -49,34 +67,48 @@ jobs:
       - name: Іконки, сповіщення, підпис
         env:
           RUN: ${{ github.run_number }}
+          FLAVOR: ${{ matrix.flavor }}
+          APPID: ${{ matrix.appid }}
+          LABEL: ${{ matrix.label }}
         run: |
           cp -r android-res/* android/app/src/main/res/
+          if [ "$FLAVOR" = "money" ]; then cp -r android-res-money/* android/app/src/main/res/; fi
           mkdir -p android/app/src/main/java/ua/lad/app && cp android-src/*.java android/app/src/main/java/ua/lad/app/
           find android/app/src/main/res -name splash.png -path '*land*' -exec cp splash/splash-land.png {} \;
           find android/app/src/main/res -name splash.png ! -path '*land*' -exec cp splash/splash-port.png {} \;
           python3 - <<'PY'
           import os, re
           run = os.environ['RUN']
+          money = os.environ['FLAVOR'] == 'money'
+          label = os.environ['LABEL']
           m = 'android/app/src/main/AndroidManifest.xml'
           s = open(m).read()
           perms = ['POST_NOTIFICATIONS', 'SCHEDULE_EXACT_ALARM', 'USE_EXACT_ALARM', 'RECEIVE_BOOT_COMPLETED', 'WAKE_LOCK']
           add = ''.join('    <uses-permission android:name="android.permission.%s" />\n' % p for p in perms if 'permission.%s"' % p not in s)
           s = s.replace('</manifest>', add + '</manifest>', 1)
           if 'LadNotifService' not in s:
-              svc = '\n        <service android:name=".LadNotifService" android:label="Лад: оплати з банку" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">\n            <intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter>\n        </service>\n'
+              svc = '\n        <service android:name=".LadNotifService" android:label="' + label + ': оплати з банку" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">\n            <intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter>\n        </service>\n'
               s = s.replace('</application>', svc + '    </application>', 1)
-          if 'android.intent.action.SEND' not in s:
+          if 'android.intent.action.SEND' not in s and not money:
               share = '\n            <intent-filter>\n                <action android:name="android.intent.action.SEND" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <data android:mimeType="text/plain" />\n            </intent-filter>\n        '
               s = s.replace('</activity>', share + '</activity>', 1)
-          assert 'LadNotifService' in s and 'android.intent.action.SEND' in s, 'manifest patch failed'
-          if 'android.app.shortcuts' not in s:
+          assert 'LadNotifService' in s and (money or 'android.intent.action.SEND' in s), 'manifest patch failed'
+          if 'android.app.shortcuts' not in s and not money:
               s = s.replace('</activity>', '    <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />\n        </activity>', 1)
-          assert 'android.app.shortcuts' in s, 'shortcuts meta-data not added'
+          assert money or 'android.app.shortcuts' in s, 'shortcuts meta-data not added'
           open(m, 'w').write(s)
           g = 'android/app/build.gradle'
           s = open(g).read()
           s = re.sub(r'versionCode \d+', 'versionCode ' + run, s)
           s = re.sub(r'versionName "[^"]*"', 'versionName "1.%s"' % run, s)
+          if money:
+              s, k = re.subn(r'applicationId "[^"]*"', 'applicationId "%s"' % os.environ['APPID'], s)
+              assert k == 1, 'applicationId not found'
+              sx = 'android/app/src/main/res/values/strings.xml'
+              t = open(sx).read()
+              t = re.sub(r'(<string name="app_name">)[^<]*(</string>)', r'\g<1>' + label + r'\g<2>', t)
+              t = re.sub(r'(<string name="title_activity_main">)[^<]*(</string>)', r'\g<1>' + label + r'\g<2>', t)
+              open(sx, 'w').write(t)
           s += '''
           android {
               signingConfigs {
@@ -109,18 +141,23 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
-          cp app/build/outputs/apk/debug/app-debug.apk ../Lad.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../${{ matrix.apk }}
 
       - name: Зберегти APK у збірці
         uses: actions/upload-artifact@v4
         with:
-          name: Lad-apk
-          path: Lad.apk
+          name: ${{ matrix.flavor }}-apk
+          path: ${{ matrix.apk }}
 
       - name: Опублікувати в Releases
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.run_number }}
         run: |
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest Lad.apk --title "Лад · збірка $RUN" --notes "Відкрийте цю сторінку на телефоні, завантажте Lad.apk і встановіть. Нові версії інтерфейсу застосунок завантажує сам." --latest
+          if [ "${{ matrix.flavor }}" = "money" ]; then
+            gh release delete money-latest --yes --cleanup-tag || true
+            gh release create money-latest LadGroshi.apk --title "Лад · Гроші · збірка $RUN" --notes "Фінансовий застосунок для другого телефона в сімʼї. Відкрийте цю сторінку на телефоні, завантажте LadGroshi.apk і встановіть. Нові версії інтерфейсу застосунок завантажує сам." --latest=false
+          else
+            gh release delete latest --yes --cleanup-tag || true
+            gh release create latest Lad.apk --title "Лад · збірка $RUN" --notes "Відкрийте цю сторінку на телефоні, завантажте Lad.apk і встановіть. Нові версії інтерфейсу застосунок завантажує сам." --latest
+          fi

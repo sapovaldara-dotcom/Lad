@@ -1245,6 +1245,60 @@ body.locked{overflow:hidden}
 .md-dots i.md-miss{background:color-mix(in srgb,var(--rust,#B4532A) 35%,transparent)}
 .md-dots i.md-x{background:transparent;border:1px dashed var(--line);box-sizing:border-box}
 </style>
+<style id="fm-css">
+.fm-bar{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin:8px 0 4px}
+.fm-bar i{display:block;height:100%;border-radius:3px}
+.fm-card{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-align:left;font:inherit}
+.fm-card small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4}
+.fm-card .k{display:block;margin-bottom:6px}
+.fm-big{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.fm-big small{display:inline;font-size:15px;font-weight:500;color:var(--mute)}
+.fm-h{display:block;font-size:19px;font-weight:600;margin-top:2px}
+.fm-neg{color:var(--rust,#B4532A)!important}
+.fm-list{display:flex;flex-direction:column}
+.fm-row{padding:10px 0;border-top:1px solid var(--line)}
+.fm-row:first-child{border-top:0}
+.fm-row>small{display:block;font-size:12px;color:var(--mute)}
+.fm-row1{padding:12px 0}
+.fm-rt{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14.5px}
+.fm-rt>span{display:flex;align-items:center;gap:8px;min-width:0}
+.fm-rt b{white-space:nowrap;font-weight:600}
+.fm-rt b small{font-weight:500;color:var(--mute);font-size:12px}
+.fm-rt small{color:var(--mute);font-size:12px}
+.fm-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%}
+.fm-lims{display:flex;flex-direction:column;gap:6px}
+.fm-lim{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:10px;font-size:14px}
+.fm-lim span{display:flex;align-items:center;gap:8px}
+.fm-lim .inp{height:42px;text-align:right}
+.txr.done,.fm-goal.done{opacity:.6}
+.txr .fm-bar{margin:6px 0 0;max-width:220px}
+.fm-whos{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.fm-who{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}
+.fm-legend{display:flex;gap:16px;font-size:12px;color:var(--mute);margin-bottom:6px}
+.fm-legend span{display:flex;align-items:center;gap:6px}
+.fm-chart{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end;height:150px;padding-bottom:2px}
+.fm-col{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;padding:0;border:0;background:none;color:var(--mute);font:inherit;font-size:11px;cursor:pointer}
+.fm-col.on{color:var(--ink);font-weight:600}
+.fm-bars{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%}
+.fm-bars i{display:block;width:40%;max-width:16px;min-height:2px;border-radius:4px 4px 0 0}
+.fm-bi{background:var(--green,#3D7A4A)}
+.fm-be{background:var(--ink)}
+.fm-col:not(.on) .fm-bars i{opacity:.55}
+.fm-mems{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fm-mem{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.fm-mem small{color:var(--mute);font-size:11.5px}
+.fm-li{display:flex;justify-content:space-between;gap:10px;margin:8px 0 0;font-size:14px}
+.fm-li span:first-child{display:flex;align-items:center;gap:8px}
+.fm-link{cursor:pointer}
+.fm-card>.k,.fm-card>b{display:block}
+.fm-card>b{margin-top:2px}
+.fm-int>b{color:var(--mute)}
+.fm-code{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all;height:auto}
+html.fin .fin-hd{padding-top:6px}
+html.fin .fin-hd .h1{margin-top:4px}
+html.fin #nav{display:none}
+html.fin #view{padding-bottom:40px}
+</style>
 </head>
 <body>
 <div id="app"><main id="view"><p class="k" style="padding:40px 20px">Завантаження Ладу…</p></main></div>
@@ -4937,8 +4991,9 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.14.13';
+const APP_V = '2026.12.14.14';
 let BUILD = null;
+const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
 function plug(n) {
 const C = window.Capacitor; if (!C) return null;
@@ -5127,8 +5182,10 @@ return `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class=
 }
 
 /* ===== easier everyday use: quick line, notification buttons, shortcuts, carry-over, simpler settings, gesture hint, weekly backup, update window ===== */
-const LAD_NEWS = [{"v":"2026.12.14m","d":"14 грудня","items":[["Надходження","Гроші, які тобі надсилають на картку, записуються як надходження, навіть якщо в сповіщенні ПУМБ написано просто «Переказ»: Лад дивиться, що «Доступно» збільшилось."]]},{"v":"2026.12.14l","d":"14 грудня","items":[["Ліки на головному","Блок «Ліки й вітаміни» тепер видно на «Сьогодні» весь день: прийняте з галочкою (можна зняти, якщо натиснула випадково), а коли все прийнято, видно, що далі й о котрій."]]},{"v":"2026.12.14k","d":"14 грудня","items":[["Відколи пʼєш","У картці ліків нове поле «Почала пити»: Лад рахує, який сьогодні день і тиждень прийому, і показує це у вкладці та на головному екрані."]]},{"v":"2026.12.14j","d":"14 грудня","items":[["Ліки й вітаміни","«Здоровʼя, рух» → нова вкладка: що й коли приймати, нагадування з кнопкою «Прийняла», скільки лишилось і коли купити. Неприйняте видно на головному екрані."],["Дохід","У «Карʼєрі» вкладка «Дохід», у «Фінансах» зведення всього доходу за джерелами."],["Гроші зі зйомок","Коли позначите зйомку оплаченою, Лад спитає: на картку чи готівкою. З картки він сам знайде зарахування ПУМБ і підпише назвою зйомки, без дублів."]]},{"v":"2026.12.14i","d":"14 грудня","items":[["Сон: з якої до якої","У «Самопочутті» вкажіть, коли заснули й прокинулися, і Лад порахує години."],["Попередні дні","Стрілки ‹ › і календар: можна подивитися й заповнити будь-який минулий день."],["Баланс картки","У «Оплатах» вкажіть, скільки на картці, і Лад рахуватиме далі сам. Сповіщення ПУМБ із «Доступно» звіряють баланс із банком."],["Заплановані платежі","«Фінанси» → «Платежі»: підписки й рахунки щомісяця (можна кілька чисел), кожні N тижнів, щороку чи один раз. У день оплати вони на головному екрані, нагадування приходить заздалегідь."],["Оплачено само","Якщо ПУМБ надішле оплату на ту саму суму, платіж позначиться оплаченим."]]},{"v":"2026.12.14h","d":"14 грудня","items":[["Оплати зі сповіщень ПУМБ","У «Фінансах» нова вкладка «Оплати»: Лад сам записує покупки й надходження зі сповіщень ПУМБ і Google Гаманця, без дублів. Потрібна нова версія застосунку й один дозвіл."],["Категорії витрат","Продукти, транспорт, кафе тощо визначаються самі, можна створити свої й запамʼятати для кожного місця."],["Поділитися в Лад","Посилання з будь-якого застосунку через «Поділитися» потрапляє в «Збережене» → «Розібрати»."]]},{"v":"2026.12.14g","d":"14 грудня","items":[["Сторінка зйомки","Натисніть на зйомку, і відкриється її повна сторінка: етапи, оплата, дедлайн, галерея, публікація, нотатки."],["Один блок нагадувань","«Не забути» тепер усередині «Нагадувань»."],["Кнопка «+»","Пропонує, що саме додати: справу, подію, нагадування, думку, посилання, бажання, зйомку, постійну задачу."],["Колір сфери в справах","У фокусі дня кожна перлина й крапка біля назви сфери тепер кольору своєї сфери."],["Зйомки за статусами","Розділи розгортаються: Віддати, В обробці, Відзнято, На публікацію, Заплановано, Заявки, Віддано."],["Етап «Віддати»","Після обробки зйомка переходить у «Віддати», а потім у «Віддано»."],["Публікація","У зйомці можна позначити, чи дозволив клієнт публікувати, і чи вже опубліковано. Без відповіді Лад нагадає спитати."]]},{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
+const LAD_NEWS = [{"v":"2026.12.14n","d":"14 грудня","items":[["Сімейний бюджет","Фінанси → Сімʼя: спільні з чоловіком витрати й надходження через окреме приватне сховище. Для нього є окремий застосунок «Лад · Гроші»."],["Бюджет, звіти, цілі, борги","Ліміти на категорії і скільки ще можна витратити до кінця місяця, звіт місяця з порівнянням, спільні накопичення, хто кому винен."],["Перекази між вами","Не рахуються ні витратою, ні доходом. Можна й самій позначити оплату категорією «Переказ у сімʼї»."]]},{"v":"2026.12.14m","d":"14 грудня","items":[["Надходження","Гроші, які тобі надсилають на картку, записуються як надходження, навіть якщо в сповіщенні ПУМБ написано просто «Переказ»: Лад дивиться, що «Доступно» збільшилось."]]},{"v":"2026.12.14l","d":"14 грудня","items":[["Ліки на головному","Блок «Ліки й вітаміни» тепер видно на «Сьогодні» весь день: прийняте з галочкою (можна зняти, якщо натиснула випадково), а коли все прийнято, видно, що далі й о котрій."]]},{"v":"2026.12.14k","d":"14 грудня","items":[["Відколи пʼєш","У картці ліків нове поле «Почала пити»: Лад рахує, який сьогодні день і тиждень прийому, і показує це у вкладці та на головному екрані."]]},{"v":"2026.12.14j","d":"14 грудня","items":[["Ліки й вітаміни","«Здоровʼя, рух» → нова вкладка: що й коли приймати, нагадування з кнопкою «Прийняла», скільки лишилось і коли купити. Неприйняте видно на головному екрані."],["Дохід","У «Карʼєрі» вкладка «Дохід», у «Фінансах» зведення всього доходу за джерелами."],["Гроші зі зйомок","Коли позначите зйомку оплаченою, Лад спитає: на картку чи готівкою. З картки він сам знайде зарахування ПУМБ і підпише назвою зйомки, без дублів."]]},{"v":"2026.12.14i","d":"14 грудня","items":[["Сон: з якої до якої","У «Самопочутті» вкажіть, коли заснули й прокинулися, і Лад порахує години."],["Попередні дні","Стрілки ‹ › і календар: можна подивитися й заповнити будь-який минулий день."],["Баланс картки","У «Оплатах» вкажіть, скільки на картці, і Лад рахуватиме далі сам. Сповіщення ПУМБ із «Доступно» звіряють баланс із банком."],["Заплановані платежі","«Фінанси» → «Платежі»: підписки й рахунки щомісяця (можна кілька чисел), кожні N тижнів, щороку чи один раз. У день оплати вони на головному екрані, нагадування приходить заздалегідь."],["Оплачено само","Якщо ПУМБ надішле оплату на ту саму суму, платіж позначиться оплаченим."]]},{"v":"2026.12.14h","d":"14 грудня","items":[["Оплати зі сповіщень ПУМБ","У «Фінансах» нова вкладка «Оплати»: Лад сам записує покупки й надходження зі сповіщень ПУМБ і Google Гаманця, без дублів. Потрібна нова версія застосунку й один дозвіл."],["Категорії витрат","Продукти, транспорт, кафе тощо визначаються самі, можна створити свої й запамʼятати для кожного місця."],["Поділитися в Лад","Посилання з будь-якого застосунку через «Поділитися» потрапляє в «Збережене» → «Розібрати»."]]},{"v":"2026.12.14g","d":"14 грудня","items":[["Сторінка зйомки","Натисніть на зйомку, і відкриється її повна сторінка: етапи, оплата, дедлайн, галерея, публікація, нотатки."],["Один блок нагадувань","«Не забути» тепер усередині «Нагадувань»."],["Кнопка «+»","Пропонує, що саме додати: справу, подію, нагадування, думку, посилання, бажання, зйомку, постійну задачу."],["Колір сфери в справах","У фокусі дня кожна перлина й крапка біля назви сфери тепер кольору своєї сфери."],["Зйомки за статусами","Розділи розгортаються: Віддати, В обробці, Відзнято, На публікацію, Заплановано, Заявки, Віддано."],["Етап «Віддати»","Після обробки зйомка переходить у «Віддати», а потім у «Віддано»."],["Публікація","У зйомці можна позначити, чи дозволив клієнт публікувати, і чи вже опубліковано. Без відповіді Лад нагадає спитати."]]},{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
 const APK_URL = 'https://github.com/sapovaldara-dotcom/Lad/releases/latest/download/Lad.apk';
+const MONEY_APK = 'https://github.com/sapovaldara-dotcom/Lad/releases/download/money-latest/LadGroshi.apk';
+const apkUrl = () => (FIN() ? MONEY_APK : APK_URL);
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
 
@@ -5411,7 +5468,7 @@ return `<div class="news"><span class="k">${pre ? 'ЩО В НІЙ' : 'ОНОВЛ
 function newsSheet(list) {
 lsSet('lad-news', LAD_NEWS[0].v);
 const apk = LOCAL && !!window.Capacitor && !!BUILD && !BUILD.sc;
-openSheet(`<h2>Що нового в Ладі</h2>${newsHTML(list)}${apk ? `<div class="news-apk"><b>Щоб зʼявилися ярлики на іконці</b><span>Один раз встановіть нову версію застосунку поверх цієї. Усі дані залишаться.</span><a class="btn" href="${APK_URL}">Завантажити Lad.apk</a></div>` : ''}<div class="sbtns"><button class="btn fill" data-a="closeSheet">Чудово</button></div>`);
+openSheet(`<h2>Що нового в Ладі</h2>${newsHTML(list)}${apk ? `<div class="news-apk"><b>Щоб зʼявилися ярлики на іконці</b><span>Один раз встановіть нову версію застосунку поверх цієї. Усі дані залишаться.</span><a class="btn" href="${apkUrl()}">Завантажити Lad.apk</a></div>` : ''}<div class="sbtns"><button class="btn fill" data-a="closeSheet">Чудово</button></div>`);
 }
 function newsBoot(was, now) {
 const seen = lsGet('lad-news') || '', top = LAD_NEWS[0].v;
@@ -5503,7 +5560,7 @@ if (nat) h += `<p class="k" style="margin-top:20px">СПОВІЩЕННЯ</p><div
 h += `<p class="k" style="margin-top:20px">РЕЗЕРВНА КОПІЯ</p>`;
 if (fs) h += `<span class="k" style="display:block;margin:6px 0 4px">АВТОКОПІЯ ЩОТИЖНЯ</span><div class="seg"><button class="${st.autobk !== false ? 'on' : ''}" data-a="setAutoBk" data-v="on">Увімкнено</button><button class="${st.autobk === false ? 'on' : ''}" data-a="setAutoBk" data-v="off">Вимкнено</button></div><div class="kv" style="margin-top:8px"><span>Остання копія</span><span>${b.at ? bkWhen(b.at) : 'ще не було'}</span></div><div class="kv"><span>Де лежить</span><span>${!b.at ? '—' : b.dir === 'DATA' ? 'у памʼяті застосунку' : 'Файли → Документи → Lad'}</span></div>`;
 h += `<div class="sbtns" style="margin-top:10px">${fs ? '<button class="btn" data-a="bkNow">Зробити зараз</button>' : ''}<button class="btn fill" data-a="bkShare">Надіслати в хмару</button></div><div class="sbtns" style="margin-top:8px"><button class="btn" data-a="imp">Відновити з файлу</button><button class="btn" data-a="csvSheet">Таблиці CSV</button></div><p class="sx-note">Копія на телефоні рятує, якщо застосунок випадково видалити. Якщо загубиться сам телефон, допоможе лише копія в Google Диску чи Telegram.</p>`;
-h += `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class="kv"><span>Версія</span><span>${APP_V}${BUILD ? ' · збірка ' + BUILD.n : ''}</span></div><div class="kv"><span>Дані</span><span>на цьому телефоні</span></div>${plug('WebView') ? `<div class="sbtns" style="margin-top:10px"><button class="btn" data-a="${u ? 'updApply' : 'updCheck'}">${u ? 'Оновити зараз' : 'Перевірити оновлення'}</button><button class="btn" data-a="newsOpen">Що нового</button></div>` : ''}${window.Capacitor && BUILD && !BUILD.sc ? `<p class="sx-note">Для ярликів на іконці встановіть нову версію застосунку: <a href="${APK_URL}">Lad.apk</a>. Дані залишаться.</p>` : ''}`;
+h += `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class="kv"><span>Версія</span><span>${APP_V}${BUILD ? ' · збірка ' + BUILD.n : ''}</span></div><div class="kv"><span>Дані</span><span>на цьому телефоні</span></div>${plug('WebView') ? `<div class="sbtns" style="margin-top:10px"><button class="btn" data-a="${u ? 'updApply' : 'updCheck'}">${u ? 'Оновити зараз' : 'Перевірити оновлення'}</button><button class="btn" data-a="newsOpen">Що нового</button></div>` : ''}${window.Capacitor && BUILD && !BUILD.sc ? `<p class="sx-note">Для ярликів на іконці встановіть нову версію застосунку: <a href="${apkUrl()}">Lad.apk</a>. Дані залишаться.</p>` : ''}`;
 return h;
 };
 A.newsOpen = () => newsSheet(LAD_NEWS.slice(0, 1));
@@ -6163,14 +6220,14 @@ MODS.txns = { n: 'Оплати', d: 'витрати й надходження з
 function txMonth() { return ui.txm || today().slice(0, 7); }
 function txConnectCard() {
 if (!LOCAL || !window.Capacitor) return '<div class="txcon"><b>Оплати зі сповіщень банку</b><small>Працюють у застосунку на телефоні.</small></div>';
-if (!bkNative()) return `<div class="txcon"><b>Потрібна нова версія застосунку</b><small>Щоб Лад читав сповіщення ПУМБ, один раз встановіть нову версію поверх цієї. Усі дані залишаться.</small><a class="btn fill" href="${APK_URL}">Завантажити Lad.apk</a></div>`;
+if (!bkNative()) return `<div class="txcon"><b>Потрібна нова версія застосунку</b><small>Щоб Лад читав сповіщення ПУМБ, один раз встановіть нову версію поверх цієї. Усі дані залишаться.</small><a class="btn fill" href="${apkUrl()}">Завантажити Lad.apk</a></div>`;
 if (ui.bkOn === true) return '';
 if (ui.bkOn == null) { const P = plug('LadNative'); Promise.resolve(P.bankStatus()).then((r) => { ui.bkOn = !!(r && r.enabled); if (ui.bkOn) bkPull('connect'); render(true); }).catch(() => {}); return ''; }
 return `<div class="txcon"><b>Підключіть сповіщення ПУМБ</b><small>Лад читатиме лише сповіщення ПУМБ і Google Гаманця, щоб самому записувати оплати. Нічого не надсилається з телефону.</small><ol class="sy-steps"><li><b>Дозволити обмежені налаштування</b><span>Відкриється сторінка Ладу в налаштуваннях: натисніть <b>⋮</b> угорі справа → <b>Дозволити обмежені налаштування</b>. Якщо такого пункту немає, переходьте до кроку 2.</span></li><li><b>Доступ до сповіщень</b><span>Увімкніть <b>Лад: оплати з банку</b>.</span></li></ol><div class="sbtns"><button class="btn" data-a="bkApp">1. Налаштування Ладу</button><button class="btn fill" data-a="bkNotif">2. Доступ до сповіщень</button></div><button class="btn" data-a="bkCheck" style="width:100%;margin-top:8px">Я увімкнула, перевірити</button></div>`;
 }
 MODS.txns.view = (id) => {
 const mk = txMonth(), [y, m] = mk.split('-').map(Number), L = all('txn').filter((x) => !x.hide && dk(new Date(x.at)).startsWith(mk)).sort((a, b) => b.at - a.at);
-const out = L.filter((x) => x.dir === 'out'), inn = L.filter((x) => x.dir === 'in');
+const out = L.filter((x) => isSpend(x)), inn = L.filter((x) => isEarn(x));
 const sOut = out.reduce((s, x) => s + x.amt, 0), sIn = inn.reduce((s, x) => s + x.amt, 0), sCb = L.reduce((s, x) => s + (x.cb || 0), 0);
 const acct = S['bank-acct'], f = ui.txc || '';
 let h = txConnectCard();
@@ -6188,14 +6245,14 @@ if (!LL.length) h += `<p class="empty">${L.length ? 'У цій категорі�
 let day = '';
 for (const x of LL) {
 const d = dk(new Date(x.at));
-if (d !== day) { day = d; const dd = parseD(d), tot = LL.filter((z) => dk(new Date(z.at)) === d && z.dir === 'out').reduce((s, z) => s + z.amt, 0); h += `<p class="txday"><span>${d === today() ? 'Сьогодні' : d === addD(today(), -1) ? 'Вчора' : dd.getDate() + ' ' + MG[dd.getMonth()]}</span>${tot ? `<span>−${bkMoney(tot)}</span>` : ''}</p>`; }
+if (d !== day) { day = d; const dd = parseD(d), tot = LL.filter((z) => dk(new Date(z.at)) === d && isSpend(z)).reduce((s, z) => s + z.amt, 0); h += `<p class="txday"><span>${d === today() ? 'Сьогодні' : d === addD(today(), -1) ? 'Вчора' : dd.getDate() + ' ' + MG[dd.getMonth()]}</span>${tot ? `<span>−${bkMoney(tot)}</span>` : ''}</p>`; }
 const C = txCatById(txCatOf(x)), tm = new Date(x.at);
 h += `<button class="txr" data-a="txEdit" data-id="${esc(x.id)}"><i style="background:${C.c}"></i><span><b>${esc(x.title)}</b><small>${esc([C.n, pad(tm.getHours()) + ':' + pad(tm.getMinutes()), String(x.src || '').split('+').map((s) => BK_SRC[s] || s).join(' + '), x.cb ? 'кешбек ' + bkMoney(x.cb) : ''].filter(Boolean).join(' · '))}</small></span><b class="${x.dir === 'in' ? 'txin' : ''}">${x.dir === 'in' ? '+' : '−'}${bkMoney(x.amt, x.cur)}</b></button>`;
 }
 return h;
 };
 MODS.txns.dash = (id) => {
-const mk = today().slice(0, 7), out = all('txn').filter((x) => !x.hide && x.dir === 'out' && dk(new Date(x.at)).startsWith(mk)), s = out.reduce((a, x) => a + x.amt, 0);
+const mk = today().slice(0, 7), out = all('txn').filter((x) => !x.hide && isSpend(x) && dk(new Date(x.at)).startsWith(mk)), s = out.reduce((a, x) => a + x.amt, 0);
 const by = {}; out.forEach((x) => { const c = txCatOf(x); by[c] = (by[c] || 0) + x.amt; });
 const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3);
 return `<section class="dc w6"><div class="dh"><div><h3 class="dt">Оплати</h3><span class="k">${MN[parseD(today()).getMonth()].toUpperCase()} · ${out.length} ${pl(out.length, ['ОПЛАТА', 'ОПЛАТИ', 'ОПЛАТ'])}</span></div><button class="btn sm" data-a="areaTab" data-t="m:txns">Усі</button></div><p class="txdash"><b>−${bkMoney(s)}</b></p>${top.map(([c, v]) => { const C = txCatById(c); return `<p class="txdash-r"><span><i style="background:${C.c}"></i>${esc(C.n)}</span><span>${bkMoney(v)}</span></p>`; }).join('')}</section>`;
@@ -6484,7 +6541,7 @@ const shootArea = () => modArea('shoots');
 function incArea(x) { if (x.area && areaOf(x.area)) return x.area; const c = txCatOf(x); if (c === 'salary' || c === 'side') return (careerArea() || {}).id || ''; if (c === 'shootinc') return (shootArea() || {}).id || ''; return ''; }
 { const tc0 = txCatOf; txCatOf = function (x) { if (x.dir === 'in') { if (x.cat) return x.cat; const r = (S['txrules'] && S['txrules'].r) || {}, k = bkKey(x.title); return r[k] && INCATS.has(r[k]) ? r[k] : 'in'; } return tc0(x); }; }
 { const cc0 = txCatChips; txCatChips = function (sel) { const h = cc0(sel), T = document.createElement('template'); T.innerHTML = h; T.content.querySelectorAll('.txchip').forEach((b) => { const inc = INCATS.has(b.dataset.c); if (ctx.dir === 'in' ? !inc && !String(b.dataset.c).startsWith('c-') : inc) b.remove(); }); const W = document.createElement('div'); W.appendChild(T.content); return W.innerHTML; }; }
-const incList = (from, to) => all('txn').filter((x) => !x.hide && x.dir === 'in' && dk(new Date(x.at)) >= from && dk(new Date(x.at)) <= to);
+const incList = (from, to) => all('txn').filter((x) => !x.hide && isEarn(x) && dk(new Date(x.at)) >= from && dk(new Date(x.at)) <= to);
 function incChart(rows) {
 const t = today(), ms = [];
 for (let i = 5; i >= 0; i--) { const d = new Date(parseD(t).getFullYear(), parseD(t).getMonth() - i, 1), k = d.getFullYear() + '-' + pad(d.getMonth() + 1); ms.push({ l: MS[d.getMonth()], v: rows.filter((x) => dk(new Date(x.at)).startsWith(k)).reduce((s, x) => s + x.amt, 0) }); }
@@ -6704,6 +6761,590 @@ if (dir !== p.dir) p = Object.assign({}, p, { dir });
 } catch (e) {}
 return bi2(p);
 }; }
+/* ===== money, the household view: budget with limits, debts, shared goals, monthly reports =====
+   Everything here counts «the household»: this person's payments plus, when the family budget is on,
+   the other person's (kind ftxn). Transfers between the two never count as spending or income. */
+KINDS.add('ftxn'); KINDS.add('fbill'); KINDS.add('fmem'); KINDS.add('fbud'); KINDS.add('fgoal'); KINDS.add('debt');
+TXCAT.splice(TXCAT.findIndex((c) => c[0] === 'other'), 0, ['famx', 'Переказ у сімʼї', '#8F8A84', null]);
+
+/* --- whose payment, its category, whether it is an internal transfer --- */
+function famScope() { return all('txn').filter((x) => !x.hide).concat(all('ftxn').filter((x) => !x.hide)); }
+const monthKey = (x) => dk(new Date(x.at)).slice(0, 7);
+function catOf(x) {
+const id = txCatOf(x), known = txCats().find((c) => c.id === id);
+if (known) return known;
+if (x.fcn) return { id, n: x.fcn, c: x.fcc || '#9A9086' };
+return txCatById('other');
+}
+const isSpend = (x) => x.dir === 'out' && !famInt(x);
+const isEarn = (x) => x.dir === 'in' && !famInt(x);
+const expCats = () => txCats().filter((c) => !INCATS.has(c.id) && c.id !== 'famx');
+function mShift(mk, n) { const [y, m] = mk.split('-').map(Number), z = new Date(y, m - 1 + n, 1); return z.getFullYear() + '-' + pad(z.getMonth() + 1); }
+function mTitle(mk) { const [y, m] = mk.split('-').map(Number); return MN[m - 1] + ' ' + y; }
+function mNav(key, mk) {
+return `<div class="txnav"><button class="ib" data-a="mkMove" data-k="${key}" data-d="-1" aria-label="Попередній місяць">‹</button><b>${mTitle(mk)}</b><button class="ib" data-a="mkMove" data-k="${key}" data-d="1" aria-label="Наступний місяць"${mk >= today().slice(0, 7) ? ' disabled' : ''}>›</button></div>`;
+}
+A.mkMove = (d) => { const cur = ui[d.k] || today().slice(0, 7), nx = mShift(cur, Number(d.d)); if (nx > today().slice(0, 7)) return; ui[d.k] = nx; render(true); };
+const fmBar = (p, col, over) => `<span class="fm-bar"><i style="width:${Math.max(0, Math.min(100, p * 100)).toFixed(1)}%;background:${over ? 'var(--rust,#B4532A)' : col}"></i></span>`;
+function spendBy(L) { const by = {}; for (const x of L) if (isSpend(x)) { const c = catOf(x); (by[c.id] = by[c.id] || { v: 0, c }).v += x.amt; } return by; }
+
+/* ===== Бюджет: limits per category, how much is still free this month ===== */
+const budDoc = () => S['fam-budget'] || { k: 'fbud', lim: {}, total: 0 };
+MODS.budget = { n: 'Бюджет', d: 'ліміти на місяць і скільки ще можна витратити' };
+MODS.budget.view = () => {
+const mk = ui.bm || today().slice(0, 7), B = budDoc(), lim = B.lim || {}, L = famScope().filter((x) => monthKey(x) === mk);
+const by = spendBy(L), spent = Object.values(by).reduce((s, o) => s + o.v, 0);
+const sumLim = Object.values(lim).reduce((s, v) => s + (Number(v) || 0), 0), total = Number(B.total) || sumLim;
+let h = mNav('bm', mk);
+if (!total) {
+h += `<div class="fm-card"><span class="k">МІСЯЧНИЙ БЮДЖЕТ</span><b class="fm-big">${bkMoney(spent)}</b><small>витрачено за місяць</small><p class="sx-note" style="margin:10px 0 0">Поставте ліміти на категорії, наприклад продукти чи кафе, і Лад рахуватиме, скільки ще можна витратити до кінця місяця і скільки це на день.</p><div class="sbtns" style="margin-top:10px"><button class="btn fill" data-a="budEdit">Поставити ліміти</button></div></div>`;
+} else {
+const left = total - spent, cur = mk === today().slice(0, 7), dl = cur ? lastDay(...mk.split('-').map((v, i) => i ? Number(v) - 1 : Number(v))) - new Date().getDate() + 1 : 0;
+h += `<div class="fm-card"><span class="k">${left >= 0 ? (cur ? 'МОЖНА ЩЕ ВИТРАТИТИ' : 'ЛИШИЛОСЬ') : 'ПОНАД БЮДЖЕТ'}</span><b class="fm-big${left < 0 ? ' fm-neg' : ''}">${bkMoney(Math.abs(left))}</b>${fmBar(spent / total, 'var(--ink)', left < 0)}<small>витрачено ${bkMoney(spent)} з ${bkMoney(total)}${cur && left > 0 && dl > 0 ? ` · це ≈ ${bkMoney(Math.floor(left / dl))} на день, ${dl} ${pl(dl, ['день', 'дні', 'днів'])} до кінця місяця` : ''}</small></div>`;
+}
+const withLim = expCats().filter((c) => Number(lim[c.id]) > 0), seen = new Set(withLim.map((c) => c.id));
+if (withLim.length) {
+h += `<div class="mhd" style="margin-top:18px"><span class="k">ЛІМІТИ</span><button class="btn" data-a="budEdit">Змінити</button></div><div class="fm-list">`;
+for (const c of withLim) {
+const s = (by[c.id] || {}).v || 0, l = Number(lim[c.id]), over = s > l;
+h += `<div class="fm-row"><span class="fm-rt"><span><i class="fm-dot" style="background:${c.c}"></i>${esc(c.n)}</span><b>${bkMoney(s)} <small>/ ${bkMoney(l)}</small></b></span>${fmBar(s / l, c.c, over)}<small class="${over ? 'fm-neg' : ''}">${over ? 'понад ліміт на ' + bkMoney(s - l) : 'лишилось ' + bkMoney(l - s)}</small></div>`;
+}
+h += '</div>';
+} else if (total) h += `<div class="mhd" style="margin-top:18px"><span class="k">ЛІМІТИ</span><button class="btn" data-a="budEdit">Змінити</button></div>`;
+const rest = Object.entries(by).filter(([id]) => !seen.has(id)).sort((a, b) => b[1].v - a[1].v);
+if (rest.length) {
+h += `<p class="k" style="margin:18px 0 6px">${withLim.length ? 'БЕЗ ЛІМІТУ' : 'ВИТРАТИ ЗА КАТЕГОРІЯМИ'}</p><div class="fm-list">${rest.map(([, o]) => { const c = o.c, v = o.v; return `<div class="fm-row fm-row1"><span class="fm-rt"><span><i class="fm-dot" style="background:${c.c}"></i>${esc(c.n)}</span><b>${bkMoney(v)}</b></span></div>`; }).join('')}</div>`;
+}
+if (!L.length) h += '<p class="empty">У цьому місяці оплат ще немає.</p>';
+return h;
+};
+MODS.budget.dash = () => {
+const mk = today().slice(0, 7), B = budDoc(), lim = B.lim || {}, total = Number(B.total) || Object.values(lim).reduce((s, v) => s + (Number(v) || 0), 0);
+const spent = famScope().filter((x) => monthKey(x) === mk && isSpend(x)).reduce((s, x) => s + x.amt, 0);
+return `<section class="dc w6"><div class="dh"><div><h3 class="dt">Бюджет</h3><span class="k">${total ? (total - spent >= 0 ? 'МОЖНА ЩЕ ' + bkMoney(total - spent).toUpperCase() : 'ПОНАД НА ' + bkMoney(spent - total).toUpperCase()) : 'ЛІМІТИ НЕ ЗАДАНО'}</span></div><button class="btn sm" data-a="areaTab" data-t="m:budget">Відкрити</button></div>${total ? fmBar(spent / total, 'var(--ink)', spent > total) : ''}</section>`;
+};
+A.budEdit = () => {
+const B = budDoc(), lim = B.lim || {};
+openSheet(`<h2>Ліміти на місяць</h2><p class="obsub" style="margin:2px 0 12px">Скільки максимум витрачати на кожну категорію. Порожнє поле означає без ліміту.</p><div class="fm-lims">${expCats().map((c) => `<label class="fm-lim"><span><i class="fm-dot" style="background:${c.c}"></i>${esc(c.n)}</span><input class="inp" type="number" inputmode="numeric" min="0" step="100" data-cat="${esc(c.id)}" value="${lim[c.id] ? Number(lim[c.id]) : ''}" placeholder="—"></label>`).join('')}</div><label class="field" style="margin-top:12px"><span>Загальний бюджет на місяць, ₴</span><input class="inp" id="budTotal" type="number" inputmode="numeric" min="0" step="500" value="${B.total ? Number(B.total) : ''}" placeholder="сума лімітів"></label><p class="sx-note">Якщо загальний не вказати, він дорівнює сумі лімітів.</p><div class="sbtns"><button class="btn" data-a="closeSheet">Скасувати</button><button class="btn fill" data-a="budSave">Зберегти</button></div>`);
+};
+A.budSave = () => {
+const lim = {};
+document.querySelectorAll('#sheet [data-cat]').forEach((i) => { const v = Math.round(Number(i.value) || 0); if (v > 0) lim[i.dataset.cat] = v; });
+put('fam-budget', { k: 'fbud', lim, total: Math.max(0, Math.round(Number(val('budTotal')) || 0)) });
+closeSheet(); render(true); toast('Ліміти збережено');
+};
+
+/* ===== Борги: who owes whom ===== */
+MODS.debts = { n: 'Борги', d: 'хто кому винен і скільки повернули' };
+const debtLeft = (x) => Math.max(0, (Number(x.amt) || 0) - (x.back || []).reduce((s, b) => s + (Number(b.amt) || 0), 0));
+const famWe = () => all('fmem').length > 0;
+MODS.debts.view = () => {
+const D = all('debt').sort((a, b) => (a.closed - b.closed) || String(a.due || '9').localeCompare(String(b.due || '9')) || b.created - a.created);
+const open = D.filter((x) => !x.closed), owedMe = open.filter((x) => x.dir === 'in').reduce((s, x) => s + debtLeft(x), 0), iOwe = open.filter((x) => x.dir === 'out').reduce((s, x) => s + debtLeft(x), 0);
+const we = famWe();
+let h = `<div class="txsum" style="margin-top:14px"><div><span class="k">${we ? 'НАМ ВИННІ' : 'МЕНІ ВИННІ'}</span><b class="txin">${bkMoney(owedMe)}</b></div><div><span class="k">${we ? 'МИ ВИННІ' : 'МОЇ БОРГИ'}</span><b>${bkMoney(iOwe)}</b></div></div>`;
+h += `<div class="mhd" style="margin-top:18px"><span class="k">ВІДКРИТІ // ${pad(open.length)}</span><button class="btn" data-a="debtEdit">+ Борг</button></div>`;
+if (!open.length) h += '<p class="empty">Боргів немає. Якщо комусь позичили чи взяли в борг, запишіть, щоб не забути.</p>';
+h += open.map(debtRow).join('');
+const closed = D.filter((x) => x.closed);
+if (closed.length) h += `<p class="k" style="margin:22px 0 6px">ПОВЕРНУТО // ${pad(closed.length)}</p>` + closed.slice(0, 20).map(debtRow).join('');
+return h;
+};
+function debtRow(x) {
+const left = debtLeft(x), part = x.amt ? 1 - left / x.amt : 0, by = x.by && famWe() ? famMember(x.by) : null;
+const due = x.due ? (x.due < today() && !x.closed ? 'термін минув ' : 'до ') + dShort(x.due) : '';
+return `<button class="txr fm-debt${x.closed ? ' done' : ''}" data-a="debtEdit" data-id="${esc(x.id)}"><i style="background:${x.dir === 'in' ? 'var(--green,#3D7A4A)' : 'var(--rust,#B4532A)'}"></i><span><b>${esc(x.who)}</b><small>${esc([x.dir === 'in' ? 'винен(-на) нам' : 'ми винні', due, part > 0 && !x.closed ? 'повернуто ' + bkMoney(x.amt - left) : '', by ? by.name : '', x.note].filter(Boolean).join(' · '))}</small>${part > 0 && !x.closed ? fmBar(part, 'var(--green,#3D7A4A)') : ''}</span><b class="${x.dir === 'in' ? 'txin' : ''}">${bkMoney(x.closed ? x.amt : left)}</b></button>`;
+}
+A.debtEdit = (d) => {
+const x = d && d.id ? S[d.id] : null;
+ctx = { id: d && d.id || '', dir: x ? x.dir : 'in' };
+const left = x ? debtLeft(x) : 0;
+openSheet(`<h2>${x ? esc(x.who) : 'Новий борг'}</h2><div class="seg" id="dbDir" style="margin:6px 0 10px"><button class="${ctx.dir === 'in' ? 'on' : ''}" data-a="dbDir" data-v="in">Винні нам</button><button class="${ctx.dir === 'out' ? 'on' : ''}" data-a="dbDir" data-v="out">Ми винні</button></div><label class="field"><span>Хто</span><input class="inp" id="dbWho" value="${esc(x ? x.who : '')}" placeholder="Імʼя" maxlength="60"></label><div class="inrow2"><label class="field"><span>Сума, ₴</span><input class="inp" id="dbAmt" type="number" inputmode="decimal" min="0" value="${x ? Number(x.amt) : ''}"></label><label class="field"><span>Повернути до</span><input class="inp" id="dbDue" type="date" value="${esc(x ? x.due || '' : '')}"></label></div>${x && !x.closed ? `<label class="field"><span>Повернули зараз, ₴ <small>(лишилось ${bkMoney(left)})</small></span><input class="inp" id="dbBack" type="number" inputmode="decimal" min="0" placeholder="0"></label>` : ''}<label class="field"><span>Нотатка</span><input class="inp" id="dbNote" value="${esc(x ? x.note || '' : '')}" placeholder="За що, як домовились" maxlength="200"></label><div class="sbtns">${x ? `<button class="btn" data-a="debtDel" data-id="${esc(ctx.id)}">Видалити</button>${x.closed ? '' : `<button class="btn" data-a="debtClose" data-id="${esc(ctx.id)}">Повернуто все</button>`}` : '<button class="btn" data-a="closeSheet">Скасувати</button>'}<button class="btn fill" data-a="debtSave">Зберегти</button></div>`);
+};
+A.dbDir = (d) => { ctx.dir = d.v; document.querySelectorAll('#dbDir button').forEach((b) => b.classList.toggle('on', b.dataset.v === d.v)); };
+A.debtSave = () => {
+const who = val('dbWho').trim(), amt = bkNum(val('dbAmt'));
+if (!who) return toast('Хто винен?'); if (!(amt > 0)) return toast('Вкажіть суму');
+const id = ctx.id || 'debt-' + uid(), x = S[id] || { created: Date.now(), back: [], by: famMe() };
+const back = (x.back || []).slice(), b = bkNum(val('dbBack'));
+if (b > 0) back.push({ amt: b, at: Date.now() });
+const z = Object.assign({}, x, { k: 'debt', who: who.slice(0, 60), amt, dir: ctx.dir, due: val('dbDue'), note: val('dbNote').trim().slice(0, 200), back });
+z.closed = debtLeft(z) <= 0;
+put(id, z); closeSheet(); render(true); toast(z.closed ? 'Борг закрито ✓' : 'Збережено');
+};
+A.debtClose = (d) => { const x = S[d.id]; if (!x) return; const back = (x.back || []).concat(debtLeft(x) > 0 ? [{ amt: debtLeft(x), at: Date.now() }] : []); put(d.id, Object.assign({}, x, { back, closed: true })); closeSheet(); buzz('success'); render(true); toast('Борг закрито ✓'); };
+A.debtDel = (d) => { closeSheet(); undoBuf = [[d.id, S[d.id]]]; put(d.id, null); toast('Видалено', true); render(true); };
+MODS.debts.dash = () => { const o = all('debt').filter((x) => !x.closed), a = o.filter((x) => x.dir === 'in').reduce((s, x) => s + debtLeft(x), 0), b = o.filter((x) => x.dir === 'out').reduce((s, x) => s + debtLeft(x), 0); return `<section class="dc w6"><div class="dh"><div><h3 class="dt">Борги</h3><span class="k">${o.length ? 'ВИННІ НАМ ' + bkMoney(a).toUpperCase() + ' · МИ ' + bkMoney(b).toUpperCase() : 'БОРГІВ НЕМАЄ'}</span></div><button class="btn sm" data-a="areaTab" data-t="m:debts">Усі</button></div></section>`; };
+
+/* ===== Цілі: saving up together ===== */
+MODS.fgoals = { n: 'Цілі', d: 'спільні накопичення: на що й скільки вже відклали' };
+const fgSaved = (g) => (g.adds || []).reduce((s, a) => s + (Number(a.amt) || 0), 0);
+MODS.fgoals.view = () => {
+const G = all('fgoal').sort((a, b) => (a.done - b.done) || (a.created || 0) - (b.created || 0));
+let h = `<div class="mhd" style="margin-top:14px"><span class="k">ЦІЛІ // ${pad(G.filter((g) => !g.done).length)}</span><button class="btn" data-a="fgEdit">+ Ціль</button></div>`;
+if (!G.length) h += '<p class="empty">На що відкладаєте? Відпустка, ремонт, подушка безпеки. Лад покаже, скільки вже є, скільки ще треба і скільки на місяць.</p>';
+for (const g of G) {
+const s = fgSaved(g), t = Number(g.target) || 0, p = t ? s / t : 0;
+let per = '';
+if (g.due && !g.done && t > s) { const [y, m] = g.due.split('-').map(Number), n = Math.max(1, (y - new Date().getFullYear()) * 12 + (m - 1 - new Date().getMonth())); per = `≈ ${bkMoney(Math.ceil((t - s) / n))} на місяць до ${MG[m - 1]} ${y}`; }
+const who = {}; for (const a of g.adds || []) if (a.by) who[a.by] = (who[a.by] || 0) + (Number(a.amt) || 0);
+const W = famWe() ? Object.entries(who).filter(([, v]) => v).map(([mid, v]) => { const m = famMember(mid); return `<span class="fm-who"><i class="fm-dot" style="background:${m.color}"></i>${esc(m.name)} ${bkMoney(v)}</span>`; }).join('') : '';
+h += `<div class="fm-card fm-goal${g.done ? ' done' : ''}"><div class="fm-rt"><b>${esc(g.title)}</b><button class="btn sm" data-a="fgEdit" data-id="${esc(g.id)}">Змінити</button></div><b class="fm-big">${bkMoney(s)}<small> / ${bkMoney(t)}</small></b>${fmBar(p, 'var(--green,#3D7A4A)')}<small>${g.done ? 'Досягнуто ✓' : Math.round(p * 100) + '%' + (t > s ? ' · ще ' + bkMoney(t - s) : '')}${per ? ' · ' + per : ''}</small>${W ? `<div class="fm-whos">${W}</div>` : ''}${g.done ? '' : `<div class="sbtns" style="margin-top:10px"><button class="btn fill" data-a="fgAdd" data-id="${esc(g.id)}">Відкласти</button></div>`}</div>`;
+}
+return h;
+};
+A.fgEdit = (d) => {
+const g = d && d.id ? S[d.id] : null; ctx = { id: d && d.id || '' };
+openSheet(`<h2>${g ? esc(g.title) : 'Нова ціль'}</h2><label class="field"><span>На що</span><input class="inp" id="fgTitle" value="${esc(g ? g.title : '')}" placeholder="Напр.: відпустка в Карпатах" maxlength="80"></label><div class="inrow2"><label class="field"><span>Скільки треба, ₴</span><input class="inp" id="fgTarget" type="number" inputmode="numeric" min="0" value="${g ? Number(g.target) || '' : ''}"></label><label class="field"><span>До якого місяця</span><input class="inp" id="fgDue" type="month" value="${esc(g ? g.due || '' : '')}"></label></div>${g ? '' : '<label class="field"><span>Уже відкладено, ₴</span><input class="inp" id="fgStart" type="number" inputmode="numeric" min="0" placeholder="0"></label>'}<div class="sbtns">${g ? `<button class="btn" data-a="fgDel" data-id="${esc(ctx.id)}">Видалити</button>` : '<button class="btn" data-a="closeSheet">Скасувати</button>'}<button class="btn fill" data-a="fgSave">Зберегти</button></div>`);
+};
+A.fgSave = () => {
+const title = val('fgTitle').trim(); if (!title) return toast('На що відкладаєте?');
+const id = ctx.id || 'fg-' + uid(), g = S[id] || { created: Date.now(), adds: [] }, st = bkNum(val('fgStart'));
+const adds = (g.adds || []).slice(); if (!ctx.id && st > 0) adds.push({ amt: st, at: Date.now(), by: famMe() });
+const z = Object.assign({}, g, { k: 'fgoal', title: title.slice(0, 80), target: Math.max(0, bkNum(val('fgTarget'))), due: val('fgDue'), adds });
+z.done = z.target > 0 && fgSaved(z) >= z.target;
+put(id, z); closeSheet(); render(true);
+};
+A.fgAdd = (d) => {
+const g = S[d.id]; if (!g) return; ctx = { id: d.id };
+openSheet(`<h2>${esc(g.title)}</h2><p class="obsub" style="margin:2px 0 12px">Уже є ${bkMoney(fgSaved(g))} з ${bkMoney(Number(g.target) || 0)}.</p><div class="seg" id="fgDir" style="margin-bottom:10px"><button class="on" data-a="fgDir" data-v="1">Відкласти</button><button data-a="fgDir" data-v="-1">Взяти звідти</button></div><label class="field"><span>Сума, ₴</span><input class="inp" id="fgAmt" type="number" inputmode="decimal" min="0" data-enter="fgAddSave"></label><div class="sbtns"><button class="btn" data-a="closeSheet">Скасувати</button><button class="btn fill" data-a="fgAddSave">Готово</button></div>`);
+ctx.sign = 1; setTimeout(() => { const i = document.getElementById('fgAmt'); if (i) i.focus(); }, 250);
+};
+A.fgDir = (d) => { ctx.sign = Number(d.v); document.querySelectorAll('#fgDir button').forEach((b) => b.classList.toggle('on', b.dataset.v === d.v)); };
+A.fgAddSave = () => {
+const g = S[ctx.id], a = bkNum(val('fgAmt')); if (!g) return closeSheet(); if (!(a > 0)) return toast('Вкажіть суму');
+const z = Object.assign({}, g, { adds: (g.adds || []).concat({ amt: a * (ctx.sign || 1), at: Date.now(), by: famMe() }) });
+z.done = Number(z.target) > 0 && fgSaved(z) >= Number(z.target);
+put(ctx.id, z); closeSheet(); buzz('success'); render(true); toast(z.done ? 'Ціль досягнуто! 🎉' : 'Відкладено ' + bkMoney(a));
+};
+A.fgDel = (d) => { closeSheet(); undoBuf = [[d.id, S[d.id]]]; put(d.id, null); toast('Видалено', true); render(true); };
+MODS.fgoals.dash = () => { const G = all('fgoal').filter((g) => !g.done); return `<section class="dc w6"><div class="dh"><div><h3 class="dt">Цілі</h3><span class="k">${G.length ? G.slice(0, 2).map((g) => esc(g.title).toUpperCase() + ' ' + Math.round((Number(g.target) ? fgSaved(g) / g.target : 0) * 100) + '%').join(' · ') : 'ЦІЛЕЙ НЕМАЄ'}</span></div><button class="btn sm" data-a="areaTab" data-t="m:fgoals">Усі</button></div></section>`; };
+
+/* ===== Звіти: income minus spending, where the money goes, month to month ===== */
+MODS.report = { n: 'Звіти', d: 'доходи, витрати й різниця по місяцях' };
+function repMonth(mk) {
+const L = famScope().filter((x) => monthKey(x) === mk);
+const inc = L.filter(isEarn).reduce((s, x) => s + x.amt, 0), exp = L.filter(isSpend).reduce((s, x) => s + x.amt, 0);
+return { L, inc, exp, net: inc - exp, by: spendBy(L) };
+}
+const pctCh = (a, b) => (b > 0 ? Math.round(((a - b) / b) * 100) : null);
+MODS.report.view = () => {
+const mk = ui.rm || today().slice(0, 7), R = repMonth(mk), P = repMonth(mShift(mk, -1));
+let h = mNav('rm', mk);
+const ch = (a, b, good) => { const p = pctCh(a, b); if (p == null || !p) return ''; const up = p > 0; return `<small class="${(up === good) ? 'txin' : 'fm-neg'}">${up ? '↑' : '↓'} ${Math.abs(p)}% до ${MN[Number(mShift(mk, -1).slice(5)) - 1].toLowerCase()}</small>`; };
+h += `<div class="txsum"><div><span class="k">ДОХІД</span><b class="txin">${bkMoney(R.inc)}</b>${ch(R.inc, P.inc, true)}</div><div><span class="k">ВИТРАТИ</span><b>${bkMoney(R.exp)}</b>${ch(R.exp, P.exp, false)}</div><div><span class="k">РІЗНИЦЯ</span><b class="${R.net >= 0 ? 'txin' : 'fm-neg'}">${R.net >= 0 ? '+' : '−'}${bkMoney(Math.abs(R.net))}</b>${R.inc > 0 && R.net > 0 ? `<small>відкладено ${Math.round((R.net / R.inc) * 100)}% доходу</small>` : ''}</div></div>`;
+const M = famMembers();
+if (M.length > 1) {
+const per = M.map((m) => { const mine = R.L.filter((x) => (x.k === 'ftxn' ? x.own : famMe()) === m.mid); return { m, e: mine.filter(isSpend).reduce((s, x) => s + x.amt, 0), i: mine.filter(isEarn).reduce((s, x) => s + x.amt, 0) }; });
+const mx = Math.max(1, ...per.map((p) => Math.max(p.e, p.i)));
+h += `<p class="k" style="margin:18px 0 6px">ХТО СКІЛЬКИ</p><div class="fm-list">${per.map((p) => `<div class="fm-row"><span class="fm-rt"><span><i class="fm-dot" style="background:${p.m.color}"></i>${esc(p.m.name)}</span><b><span class="txin">+${bkMoney(p.i)}</span> · −${bkMoney(p.e)}</b></span>${fmBar(p.e / mx, p.m.color)}</div>`).join('')}</div>`;
+}
+const rows = Object.entries(R.by).sort((a, b) => b[1].v - a[1].v);
+if (rows.length) {
+const mx = rows[0][1].v;
+h += `<p class="k" style="margin:18px 0 6px">КУДИ ЙДУТЬ ГРОШІ</p><div class="fm-list">${rows.map(([id, o]) => { const c = o.c, v = o.v, pv = (P.by[id] || {}).v || 0, p = pctCh(v, pv); return `<div class="fm-row"><span class="fm-rt"><span><i class="fm-dot" style="background:${c.c}"></i>${esc(c.n)}</span><b>${bkMoney(v)} <small>${Math.round((v / R.exp) * 100)}%</small></b></span>${fmBar(v / mx, c.c)}${p != null && Math.abs(p) >= 10 ? `<small class="${p > 0 ? 'fm-neg' : 'txin'}">${p > 0 ? '↑' : '↓'} ${Math.abs(p)}% до минулого місяця</small>` : ''}</div>`; }).join('')}</div>`;
+} else h += '<p class="empty">У цьому місяці витрат немає.</p>';
+// six months: income and spending side by side
+const ms = []; for (let i = 5; i >= 0; i--) ms.push(mShift(mk, -i));
+const S6 = ms.map((m) => ({ m, ...repMonth(m) })), top = Math.max(1, ...S6.map((r) => Math.max(r.inc, r.exp)));
+h += `<p class="k" style="margin:22px 0 6px">ПІВ РОКУ</p><div class="fm-legend"><span><i class="fm-dot" style="background:var(--green,#3D7A4A)"></i>дохід</span><span><i class="fm-dot" style="background:var(--ink)"></i>витрати</span></div><div class="fm-chart" role="img" aria-label="Доходи й витрати за пів року">${S6.map((r) => `<button class="fm-col${r.m === mk ? ' on' : ''}" data-a="rmPick" data-m="${r.m}" title="${mTitle(r.m)}: дохід ${bkMoney(r.inc)}, витрати ${bkMoney(r.exp)}"><span class="fm-bars"><i class="fm-bi" style="height:${((r.inc / top) * 100).toFixed(1)}%"></i><i class="fm-be" style="height:${((r.exp / top) * 100).toFixed(1)}%"></i></span><small>${MS[Number(r.m.slice(5)) - 1]}</small></button>`).join('')}</div>`;
+return h;
+};
+A.rmPick = (d) => { ui.rm = d.m; render(true); };
+MODS.report.dash = () => { const R = repMonth(today().slice(0, 7)); return `<section class="dc w6"><div class="dh"><div><h3 class="dt">Звіт місяця</h3><span class="k">ДОХІД ${bkMoney(R.inc).toUpperCase()} · ВИТРАТИ ${bkMoney(R.exp).toUpperCase()}</span></div><button class="btn sm" data-a="areaTab" data-t="m:report">Звіт</button></div></section>`; };
+
+/* ===== family budget: a second private repository that two phones share =====
+   Only money goes there: each person's payments and planned payments (marked whose they are),
+   the shared budget limits, goals and debts, and a short profile (name, colour, card digits, balance).
+   Tasks, health, notes and everything else stay in each person's own Лад. */
+const FAM_FILE = 'family.json';
+const FAM_OWN = new Set(['txn', 'bill']);
+const FAM_SHARED = /^(fam-budget$|fg-|debt-)/;
+const FAM_COL = ['#E8590C', '#3E6FB0', '#2F7D5B', '#A23E6B'];
+const famCfg = () => { try { return JSON.parse(lsGet('lad-fam') || 'null') || {}; } catch (e) { return {}; } };
+const famSetCfg = (o) => lsSet('lad-fam', JSON.stringify(Object.assign(famCfg(), o)));
+const famMe = () => (S['fam-me'] || {}).mid || '';
+const famOn = () => { const c = famCfg(); return !!(LOCAL && c.on && c.token && c.repo && famMe()); };
+function famProfile() {
+const m = S['fam-me'] || {}, acct = S['bank-acct'] || {};
+const cards = [...new Set((acct.card ? [acct.card] : []).concat(all('txn').map((x) => x.card)).filter((c) => /^\d{4}$/.test(c || '')))].slice(0, 6);
+const b = typeof bkBalanceNow === 'function' ? bkBalanceNow() : null;
+return { k: 'fmem', mid: m.mid, name: m.name || (setts() || {}).uname || 'Я', color: m.color || FAM_COL[0], cards, bal: b ? b.bal : null, balAt: b ? b.a.at : 0, cur: b ? b.a.cur || 'UAH' : 'UAH' };
+}
+function famMembers() {
+const me = famMe(), L = [];
+if (me) L.push(Object.assign({ me: true }, famProfile()));
+for (const x of all('fmem')) if (x.mid && x.mid !== me) L.push(Object.assign({ me: false }, x));
+return L;
+}
+const famMember = (mid) => famMembers().find((m) => m.mid === mid) || { mid, name: '—', color: '#9A9086' };
+const whoOf = (x) => (x.k === 'ftxn' || x.k === 'fbill' ? x.own : famMe());
+
+/* --- transfers between the two: never spending, never income --- */
+let famPutN = 0, famIntC = null;
+const reEsc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function famIntSet() {
+const key = famPutN + ':' + Object.keys(S).length;
+if (famIntC && famIntC.key === key) return famIntC.set;
+const set = new Set(), me = famMe(), M = famMembers();
+const pool = all('txn').map((x) => ({ x, who: me })).concat(all('ftxn').map((x) => ({ x, who: x.own })));
+const xferish = (x) => /переказ|p2p|зарахув|поповн|на картку|з картки/i.test((x.kind || '') + ' ' + (x.title || '') + ' ' + (x.raw || ''));
+const byAmt = {};
+for (const o of pool) { const k = Math.round((o.x.amt || 0) * 100); (byAmt[k] = byAmt[k] || []).push(o); }
+for (const k in byAmt) { const g = byAmt[k]; for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) { const a = g[i], b = g[j]; if (a.who !== b.who && a.x.dir !== b.x.dir && Math.abs((a.x.at || 0) - (b.x.at || 0)) <= 30 * 60e3 && (xferish(a.x) || xferish(b.x))) { set.add(a.x.id); set.add(b.x.id); } } }
+for (const o of pool) {
+if (set.has(o.x.id)) continue;
+const raw = (o.x.raw || '') + '\n' + (o.x.title || '');
+for (const m of M) {
+if (m.mid === o.who) continue;
+if ((m.cards || []).some((c) => c !== o.x.card && new RegExp('\\*\\s?' + c + '(?!\\d)').test(raw))) { set.add(o.x.id); break; }
+const first = String(m.name || '').trim().split(/\s+/)[0];
+if (first.length >= 3 && o.x.dir === 'in' && new RegExp('від\\s+' + reEsc(first), 'iu').test(raw)) { set.add(o.x.id); break; }
+}
+}
+famIntC = { key, set };
+return set;
+}
+function famInt(x) {
+if (!x) return false;
+if (x.cat === 'famx' || x.xfer === true) return true;
+if (x.xfer === false || x.cat) return false;
+const r = (S['txrules'] && S['txrules'].r) || {};
+if (r[bkKey(x.title)] === 'famx') return true;
+if (!x.id || !all('fmem').length) return false;
+return famIntSet().has(x.id);
+}
+{ const tc1 = txCatOf; txCatOf = function (x) { if (x && famInt(x)) return 'famx'; return tc1(x); }; }
+
+/* --- what this phone shares, and applying what the other phone shared --- */
+function famShareTxn(v) { const c = catOf(v), z = Object.assign({}, v, { fc: c.id, fcn: c.n, fcc: c.c }); return z; }
+function famLocal() {
+const m = syMeta(), me = famMe(), it = {};
+for (const k in S) {
+const v = S[k]; if (!v) continue;
+if (FAM_OWN.has(v.k)) it['m.' + me + '.' + k] = { t: m.mt[k] || 1, v: v.priv ? null : v.k === 'txn' ? famShareTxn(Object.assign({ id: k }, v)) : v };
+else if (v.k === 'ftxn' || v.k === 'fbill') { const p = /^f\.([^.]+)\.(.+)$/.exec(k); if (p) { const z = Object.assign({}, v, { k: v.k.slice(1) }); delete z.own; it['m.' + p[1] + '.' + p[2]] = { t: m.mt[k] || 1, v: z }; } }
+else if (v.k === 'fmem' && v.mid && v.mid !== me) it['mem.' + v.mid] = { t: m.mt[k] || 1, v };
+else if (FAM_SHARED.test(k)) it[k] = { t: m.mt[k] || 1, v };
+}
+for (const k in m.del) {
+if (k in S) continue;
+if (/^(tx-|bl-)/.test(k)) it['m.' + me + '.' + k] = { t: m.del[k], v: null };
+else if (FAM_SHARED.test(k)) it[k] = { t: m.del[k], v: null };
+else { const p = /^f\.([^.]+)\.(.+)$/.exec(k); if (p) it['m.' + p[1] + '.' + p[2]] = { t: m.del[k], v: null }; }
+}
+for (const k in it) if (it[k].v && it[k].v.id) { it[k].v = Object.assign({}, it[k].v); delete it[k].v.id; }
+const pr = famProfile(), c = famCfg(), sig = JSON.stringify(pr);
+if (c.psig !== sig) famSetCfg({ psig: sig, pt: Date.now() });
+it['mem.' + me] = { t: famCfg().pt, v: pr };
+return it;
+}
+function famApply(L, X) {
+const m = syMeta(), me = famMe(); let n = 0;
+syApplying = true;
+try {
+for (const key in X) {
+const x = X[key], a = L[key]; if (!x || (a && a.t === x.t)) continue;
+let lk = null, v = x.v, p;
+if ((p = /^m\.([^.]+)\.(.+)$/.exec(key))) {
+if (p[1] === me) continue;
+lk = 'f.' + p[1] + '.' + p[2];
+if (v) { if (!FAM_OWN.has(v.k)) continue; v = Object.assign({}, v, { k: 'f' + v.k, own: p[1] }); }
+} else if ((p = /^mem\.(.+)$/.exec(key))) { if (p[1] === me) continue; lk = 'fmem.' + p[1]; }
+else if (FAM_SHARED.test(key)) lk = key;
+else continue;
+if (v == null) { if (lk in S) { put(lk, null); n++; } m.del[lk] = x.t; delete m.mt[lk]; }
+else { put(lk, v); m.mt[lk] = x.t; delete m.del[lk]; n++; }
+}
+} finally { syApplying = false; }
+famPutN++;
+if (n) flushAll();
+syMetaSaveNow();
+return n;
+}
+async function famGet(cfg) {
+const p = `/repos/${cfg.repo}/contents/${FAM_FILE}`, r = await syApi(p, null, cfg);
+if (r.status === 404) return { sha: '', data: null };
+if (!r.ok) throw syErr(r.status);
+const j = await r.json();
+let txt = j.content ? b64d(j.content) : '';
+if (!txt && j.size) { const r2 = await syApi(p, { headers: { Accept: 'application/vnd.github.raw+json' } }, cfg); if (!r2.ok) throw syErr(r2.status); txt = await r2.text(); }
+let data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) { throw new Error('Файл family.json у сховищі пошкоджений'); }
+return { sha: j.sha || '', data: data && data.items ? data : null };
+}
+async function famPut(cfg, data, sha) {
+const body = { message: `Лад · сімʼя · ${(famProfile().name || '').slice(0, 20)} · ${new Date().toLocaleString('uk-UA')}`, content: b64e(JSON.stringify(data)) };
+if (sha) body.sha = sha;
+const r = await syApi(`/repos/${cfg.repo}/contents/${FAM_FILE}`, { method: 'PUT', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } }, cfg);
+if (r.status === 409 || r.status === 422) return { conflict: true };
+if (!r.ok) throw syErr(r.status);
+return { ok: true };
+}
+let famBusy = false, famAgain = false, famDirtyT = 0;
+async function famSync(why) {
+if (!famOn()) return 0;
+if (famBusy) { famAgain = true; return 0; }
+famBusy = true; clearTimeout(famDirtyT); famDirtyT = 0;
+famSetCfg({ st: 'busy' });
+let changed = 0;
+try {
+for (let i = 0; i < 4; i++) {
+const cfg = famCfg(), rem = await famGet(cfg);
+const R = (rem.data && rem.data.items) || {}, L = famLocal(), X = syMerge(L, R);
+changed += famApply(L, X);
+const need = !rem.data || Object.keys(X).some((k) => !R[k] || X[k].t !== R[k].t);
+if (!need) break;
+const res = await famPut(cfg, { app: 'lad-family', v: 1, at: Date.now(), items: X }, rem.sha);
+if (!res.conflict) break;
+if (i === 3) throw new Error('Другий телефон саме записує, спробуйте ще раз');
+}
+famSetCfg({ st: 'ok', last: Date.now(), err: '' });
+} catch (e) {
+famSetCfg({ st: 'err', err: String((e && e.message) || e).slice(0, 160) });
+if (why === 'manual' || why === 'connect') toast('Сімейний бюджет: ' + ((e && e.message) || 'немає звʼязку'));
+} finally {
+famBusy = false;
+if (changed) syRender();
+if (famAgain) { famAgain = false; setTimeout(() => famSync('again'), 1500); }
+}
+return changed;
+}
+const famKick = (why, delay) => { if (famOn()) setTimeout(() => famSync(why), delay || 0); };
+function famDirty() { if (!famOn()) return; clearTimeout(famDirtyT); famDirtyT = setTimeout(() => { famDirtyT = 0; famSync('auto'); }, 15000); }
+{ const pf = put; put = function (k, v, delay) { pf(k, v, delay); famPutN++; if (syApplying || !LOCAL) return; const kind = (v || {}).k; if (FAM_OWN.has(kind) || FAM_SHARED.test(k) || k === 'bank-acct' || k === 'fam-me' || (!v && /^(tx-|bl-)/.test(k))) famDirty(); }; }
+document.addEventListener('visibilitychange', () => {
+if (!famOn()) return;
+if (document.visibilityState === 'visible') { const c = famCfg(); if (!c.last || Date.now() - c.last > 15000) famKick('show', 900); }
+else if (famDirtyT) { clearTimeout(famDirtyT); famDirtyT = 0; famSync('hide'); }
+});
+window.addEventListener('online', () => famKick('online', 1200));
+setInterval(() => { if (document.visibilityState === 'visible') famKick('tick'); }, 180000);
+{ const ur1 = updResume; updResume = function () { ur1(); famKick('resume', 1200); }; }
+{ let n = 0; const boot = () => { if (!ready) { if (++n < 120) setTimeout(boot, 1000); return; } famKick('boot', 2500); }; setTimeout(boot, 900); }
+
+/* --- connecting: one person creates, the other enters a code --- */
+const famCodeOf = (c) => 'LAD1.' + b64e(JSON.stringify({ r: c.repo, t: c.token })).replace(/=+$/, '');
+function famDecode(s) { const m = /LAD1\.([A-Za-z0-9+/_-]+)/.exec(String(s || '').replace(/\s/g, '')); if (!m) return null; try { const j = JSON.parse(b64d(m[1].replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((m[1].length + 3) % 4))); return j && j.r && j.t ? { repo: j.r, token: j.t } : null; } catch (e) { return null; } }
+A.famOpen = () => {
+openSheet(`<h2>Сімейний бюджет</h2><p class="obsub" style="margin:2px 0 14px">Ви з чоловіком чи дружиною бачите витрати й надходження одне одного, спільні ліміти, цілі й борги. Перекази між вами не рахуються як витрати. Справи, здоровʼя та все інше лишаються тільки вашими.</p><div class="sy-ch"><button class="btn fill" data-a="famCreate">Створити сімейний бюджет</button><small>Якщо ви підключаєте першою. Знадобиться окреме приватне сховище на GitHub.</small><button class="btn" data-a="famJoin">У мене є код</button><small>Якщо друга людина вже створила бюджет і надіслала вам код.</small></div>`);
+};
+A.famCreate = () => {
+const c = famCfg(), nm = (S['fam-me'] || {}).name || (setts() || {}).uname || '';
+openSheet(`<h2>Створити сімейний бюджет</h2><ol class="sy-steps"><li><b>Окреме приватне сховище</b><span>Назва <code>lad-family</code>, тип <b>Private</b>. Не використовуйте <code>lad-data</code>: там ваші особисті справи. <a href="https://github.com/new" target="_blank" rel="noopener">Створити на GitHub</a></span></li><li><b>Окремий ключ тільки до нього</b><span>Fine-grained token: Repository access <b>Only select repositories → lad-family</b>, Permissions <b>Contents: Read and write</b>. Цей ключ потрапить у код для другого телефона, тому він має відкривати лише lad-family. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Створити ключ</a></span></li></ol><label class="field"><span>Сховище</span><input class="inp" id="fmRepo" value="${esc(c.repo || SY_OWNER + '/lad-family')}" autocapitalize="off" autocomplete="off" spellcheck="false"></label><label class="field"><span>Ключ тільки до lad-family</span><input class="inp" id="fmTok" type="password" placeholder="github_pat_…" autocapitalize="off" autocomplete="off" spellcheck="false"></label><label class="field"><span>Як вас підписувати</span><input class="inp" id="fmName" value="${esc(nm)}" placeholder="Імʼя" maxlength="30"></label><div class="sbtns"><button class="btn" data-a="closeSheet">Скасувати</button><button class="btn fill" data-a="famConnect" data-m="create">Підключити</button></div>`);
+};
+A.famJoin = () => {
+const nm = (S['fam-me'] || {}).name || (setts() || {}).uname || '';
+openSheet(`<h2>Підключитися за кодом</h2><p class="obsub" style="margin:2px 0 12px">Код є в Ладі другої людини: Фінанси → Сімʼя → Код для другого телефона.</p><label class="field"><span>Код</span><textarea class="inp" id="fmCode" rows="3" placeholder="LAD1.…" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea></label><label class="field"><span>Як вас підписувати</span><input class="inp" id="fmName" value="${esc(nm)}" placeholder="Імʼя" maxlength="30"></label><div class="sbtns"><button class="btn" data-a="closeSheet">Скасувати</button><button class="btn fill" data-a="famConnect" data-m="join">Підключити</button></div>`);
+};
+async function famConnectCfg(cfg, name, join) {
+const r = await syApi('/repos/' + cfg.repo, null, cfg);
+if (!r.ok) throw syErr(r.status);
+const info = await r.json();
+if (!info.private) throw new Error('Це сховище публічне. Для сімейних грошей потрібне приватне (Private).');
+if (/\/lad-data$/i.test(cfg.repo)) throw new Error('Для сімʼї потрібне окреме сховище, не lad-data');
+const rem = await famGet(cfg), R = (rem.data && rem.data.items) || {};
+const used = new Set(Object.keys(R).filter((k) => /^mem\./.test(k) && R[k].v).map((k) => R[k].v.color));
+const me = S['fam-me'] || {}, mid = me.mid || 'u' + uid().slice(-10);
+const color = me.color && !used.has(me.color) ? me.color : FAM_COL.find((c) => !used.has(c)) || FAM_COL[join ? 1 : 0];
+put('fam-me', { k: 'set', mid, name: (name || '').trim().slice(0, 30) || (setts() || {}).uname || 'Я', color });
+famSetCfg({ token: cfg.token, repo: cfg.repo, on: true, err: '', st: '', pt: Date.now() });
+}
+A.famConnect = async (d) => {
+const join = d.m === 'join', btn = document.querySelector('#sheet [data-a=famConnect]'), idle = () => { if (btn) { btn.disabled = false; btn.textContent = 'Підключити'; } };
+let cfg;
+if (join) { cfg = famDecode(val('fmCode')); if (!cfg) return toast('Код не схожий на код Ладу. Скопіюйте його повністю'); }
+else {
+const repo = val('fmRepo').trim().replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, ''), token = val('fmTok').trim();
+if (!token) return toast('Вставте ключ доступу');
+cfg = { repo: repo.includes('/') ? repo : SY_OWNER + '/' + (repo || 'lad-family'), token };
+}
+const name = val('fmName');
+if (btn) { btn.disabled = true; btn.textContent = 'Перевіряю…'; }
+try {
+await famConnectCfg(cfg, name, join);
+closeSheet(); toast('Сімейний бюджет підключено ✓');
+await famSync('connect');
+render(true);
+if (!join) setTimeout(A.famCode, 600);
+} catch (e) { idle(); toast((e && e.message) || 'Не вдалося підключитися'); }
+};
+A.famCode = () => {
+const c = famCfg(); if (!famOn()) return A.famOpen();
+const code = famCodeOf(c);
+openSheet(`<h2>Код для другого телефона</h2><p class="obsub" style="margin:2px 0 12px">Надішліть його лише чоловікові чи дружині. На тому телефоні: Лад · Гроші → «У мене є код» (або у Ладі: Фінанси → Сімʼя → «У мене є код»).</p><textarea class="inp fm-code" id="fmCodeOut" rows="4" readonly>${esc(code)}</textarea><p class="sx-note">Код відкриває тільки сімейне сховище ${esc(c.repo)}: ваші справи й здоровʼя через нього не видно.</p><div class="sbtns"><button class="btn" data-a="famCopy">Скопіювати</button>${navigator.share ? '<button class="btn fill" data-a="famShare">Надіслати</button>' : ''}</div>`);
+};
+A.famCopy = async () => { const t = val('fmCodeOut'); try { await navigator.clipboard.writeText(t); toast('Скопійовано'); } catch (e) { const i = document.getElementById('fmCodeOut'); if (i) { i.select(); try { document.execCommand('copy'); toast('Скопійовано'); } catch (e2) {} } } };
+A.famShare = async () => { try { await navigator.share({ text: val('fmCodeOut') }); } catch (e) {} };
+A.famNow = async () => { if (!famOn()) return A.famOpen(); await famSync('manual'); if (famCfg().st === 'ok') toast('Синхронізовано ✓'); render(true); };
+A.famOff = () => { famSetCfg({ on: false, token: '', st: '', err: '' }); toast('Сімейний бюджет відключено. Дані другої людини лишились тут, нові не надходитимуть'); render(true); };
+function famStatus() { const c = famCfg(); return c.st === 'busy' ? 'синхронізую…' : c.st === 'err' ? 'не вдалося' : syStatus(c); }
+function famSection() {
+if (!LOCAL) return '';
+if (!famOn()) return `<p class="k" style="margin-top:20px">СІМЕЙНИЙ БЮДЖЕТ</p><p class="sx-note" style="margin:0 0 10px">Спільні з чоловіком чи дружиною витрати, ліміти, цілі й борги через окреме приватне сховище. Особисте сюди не потрапляє.</p><div class="sbtns"><button class="btn fill" data-a="famOpen">Підключити</button></div>`;
+const c = famCfg(), M = famMembers();
+return `<p class="k" style="margin-top:20px">СІМЕЙНИЙ БЮДЖЕТ</p><div class="kv"><span>Сховище</span><span>${esc(c.repo)}</span></div><div class="kv"><span>Учасники</span><span>${M.map((m) => esc(m.name)).join(', ')}</span></div><div class="kv"><span>Остання</span><b>${esc(famStatus())}</b></div>${c.st === 'err' ? `<p class="sx-note" style="color:var(--rust,#B4532A)">${esc(c.err || '')}</p>` : ''}<div class="sbtns" style="margin-top:8px"><button class="btn fill" data-a="famNow">Синхронізувати</button></div><div class="sbtns"><button class="btn" data-a="famCode">Код для другого телефона</button></div><div class="sbtns"><button class="btn" data-a="famOff">Відключити</button></div>`;
+}
+{ const ls2 = localSettings; localSettings = function () { return famSection() + ls2(); }; }
+SET_TOP.splice(SET_TOP.indexOf('СИНХРОНІЗАЦІЯ'), 0, 'СІМЕЙНИЙ БЮДЖЕТ');
+
+/* --- private payments and transfers marked by hand, in the payment sheet --- */
+{ const te0 = A.txEdit; A.txEdit = (d) => {
+te0(d); const x = S[d.id]; if (!x) return;
+ctx.priv = !!x.priv;
+const row = document.getElementById('txRuleRow'); if (!row) return;
+row.insertAdjacentHTML('afterend', `<p class="sx-note" style="margin:6px 0 0">Категорія «Переказ у сімʼї»: гроші між вами, не витрата й не дохід.</p>${famOn() ? `<button class="prow" data-a="txPriv" id="txPrivRow"><span class="cbx${ctx.priv ? ' on' : ''}" id="txPrivBox">${IC.check}</span><span class="t14">Не показувати в сімейному бюджеті</span></button>` : ''}`);
+}; }
+A.txPriv = () => { ctx.priv = !ctx.priv; const b = document.getElementById('txPrivBox'); if (b) b.classList.toggle('on', ctx.priv); };
+{ const ts0 = A.txSave; A.txSave = () => {
+const id = ctx.id, priv = ctx.priv, cat = ctx.cat, x0 = S[id], wasInt = x0 && famInt(Object.assign({ id }, x0, { cat: '' }));
+ts0();
+const x = S[id]; if (!x) return;
+const z = Object.assign({}, x); let ch = false;
+if (famOn() && !!x.priv !== !!priv) { z.priv = !!priv; ch = true; }
+if (cat === 'famx') { if (x.xfer !== true) { z.xfer = true; ch = true; } }
+else if (wasInt && x.xfer !== false) { z.xfer = false; ch = true; }
+if (ch) { put(id, z); render(true); }
+}; }
+
+/* --- «Сімʼя»: both people at a glance --- */
+MODS.family = { n: 'Сімʼя', d: 'спільний бюджет: хто що витратив, баланси, найближчі платежі' };
+function famRow(x) {
+const C = catOf(x), m = famMember(whoOf(x)), tm = new Date(x.at), d = dk(tm), int = famInt(x);
+const when = (d === today() ? 'сьогодні' : d === addD(today(), -1) ? 'вчора' : tm.getDate() + ' ' + MG[tm.getMonth()]) + ' ' + pad(tm.getHours()) + ':' + pad(tm.getMinutes());
+const act = x.k === 'ftxn' ? `data-a="famTx" data-id="${esc(x.id)}"` : `data-a="txEdit" data-id="${esc(x.id)}"`;
+return `<button class="txr fm-tx${int ? ' fm-int' : ''}" ${act}><i style="background:${m.color}"></i><span><b>${esc(x.title)}</b><small>${esc([m.name, int ? 'переказ у сімʼї' : C.n, when].join(' · '))}</small></span><b class="${x.dir === 'in' ? 'txin' : ''}">${int ? '' : x.dir === 'in' ? '+' : '−'}${bkMoney(x.amt, x.cur)}</b></button>`;
+}
+A.famTx = (d) => {
+const x = all('ftxn').find((z) => z.id === d.id); if (!x) return;
+const m = famMember(x.own), C = catOf(x), tm = new Date(x.at);
+openSheet(`<h2>${x.dir === 'in' ? '+' : '−'}${bkMoney(x.amt, x.cur)}</h2><p class="obsub" style="margin:2px 0 12px">${esc(m.name)} · ${tm.toLocaleString('uk-UA', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}${x.card ? ' · картка *' + esc(x.card) : ''}</p><div class="kv"><span>Що</span><span>${esc(x.title)}</span></div><div class="kv"><span>Категорія</span><span>${esc(famInt(x) ? 'Переказ у сімʼї' : C.n)}</span></div>${x.note ? `<div class="kv"><span>Нотатка</span><span>${esc(x.note)}</span></div>` : ''}<p class="sx-note">Це оплата ${esc(m.name)}: змінити її можна на тому телефоні.</p><div class="sbtns"><button class="btn fill" data-a="closeSheet">Добре</button></div>`);
+};
+MODS.family.view = () => {
+if (!famOn() && !all('fmem').length) return `<div class="fm-card" style="margin-top:14px"><span class="k">СІМЕЙНИЙ БЮДЖЕТ</span><b class="fm-h">Разом із чоловіком чи дружиною</b><p class="sx-note" style="margin:6px 0 0">Кожен бачить витрати й надходження іншого, спільні ліміти, цілі й борги. Перекази між вами не рахуються як витрати. Ваші справи, здоровʼя та все інше лишаються тільки вашими.</p><div class="sbtns" style="margin-top:12px"><button class="btn fill" data-a="famCreate">Створити</button><button class="btn" data-a="famJoin">У мене є код</button></div></div>`;
+const M = famMembers(), mk = today().slice(0, 7), L = famScope().filter((x) => monthKey(x) === mk);
+let h = `<div class="fm-mems">${M.map((m) => `<span class="fm-mem"><i class="fm-dot" style="background:${m.color}"></i>${esc(m.name)}${m.me ? ' <small>це ви</small>' : ''}</span>`).join('')}</div>`;
+const withBal = M.filter((m) => m.bal != null);
+if (withBal.length) {
+const sum = withBal.reduce((s, m) => s + m.bal, 0);
+h += `<div class="fm-card"><span class="k">НА КАРТКАХ${withBal.length > 1 ? ' РАЗОМ' : ''}</span><b class="fm-big">${bkMoney(sum)}</b>${withBal.length > 1 ? withBal.map((m) => `<p class="fm-li"><span><i class="fm-dot" style="background:${m.color}"></i>${esc(m.name)}${(m.cards || [])[0] ? ' · *' + esc(m.cards[0]) : ''}</span><span>${bkMoney(m.bal, m.cur)}</span></p>`).join('') : ''}</div>`;
+}
+const per = M.map((m) => { const mine = L.filter((x) => whoOf(x) === m.mid); return { m, e: mine.filter(isSpend).reduce((s, x) => s + x.amt, 0), i: mine.filter(isEarn).reduce((s, x) => s + x.amt, 0) }; });
+const E = per.reduce((s, p) => s + p.e, 0), I = per.reduce((s, p) => s + p.i, 0);
+h += `<p class="k" style="margin:18px 0 6px">${MN[new Date().getMonth()].toUpperCase()}</p><div class="txsum"><div><span class="k">ВИТРАТИ</span><b>${bkMoney(E)}</b></div><div><span class="k">ДОХІД</span><b class="txin">${bkMoney(I)}</b></div></div>`;
+if (M.length > 1) h += `<div class="fm-list" style="margin-top:6px">${per.map((p) => `<div class="fm-row"><span class="fm-rt"><span><i class="fm-dot" style="background:${p.m.color}"></i>${esc(p.m.name)}</span><b>−${bkMoney(p.e)} <small class="txin">+${bkMoney(p.i)}</small></b></span>${fmBar(E ? p.e / E : 0, p.m.color)}</div>`).join('')}</div>`;
+const B = budDoc(), tot = Number(B.total) || Object.values(B.lim || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+if (tot) h += `<button class="fm-card fm-link" data-a="areaTab" data-t="m:budget"><span class="k">БЮДЖЕТ</span><b>${E <= tot ? 'Можна ще витратити ' + bkMoney(tot - E) : 'Понад бюджет на ' + bkMoney(E - tot)}</b>${fmBar(E / tot, 'var(--ink)', E > tot)}</button>`;
+const t = today(), to = addD(t, 13), due = [];
+for (const b of all('bill').concat(all('fbill'))) for (const d of billDates(b, t, to)) if (!billPaid(b, d)) due.push({ b, d });
+due.sort((a, b) => a.d.localeCompare(b.d));
+if (due.length) h += `<p class="k" style="margin:18px 0 6px">ОПЛАТИТИ ЗА 2 ТИЖНІ</p><div class="fm-list">${due.slice(0, 8).map((o) => { const m = famMember(whoOf(o.b)); return `<div class="fm-row fm-row1"><span class="fm-rt"><span><i class="fm-dot" style="background:${m.color}"></i>${esc(o.b.title)} <small>${o.d === t ? 'сьогодні' : dShort(o.d).toLowerCase()} · ${esc(m.name)}</small></span><b>${bkMoney(Number(o.b.amount) || 0)}</b></span></div>`; }).join('')}</div>`;
+const R = famScope().sort((a, b) => b.at - a.at).slice(0, 12);
+h += `<p class="k" style="margin:18px 0 6px">ОСТАННІ ОПЕРАЦІЇ</p>${R.length ? R.map(famRow).join('') : '<p class="empty">Тут будуть оплати обох.</p>'}`;
+if (famOn()) { const c = famCfg(); h += `<p class="sx-note" style="margin-top:16px">Синхронізовано: ${esc(famStatus())}${c.st === 'err' ? ' · ' + esc(c.err || '') : ''}</p><div class="sbtns"><button class="btn" data-a="famNow">Синхронізувати</button></div><div class="sbtns"><button class="btn" data-a="famCode">Код для другого телефона</button></div>`; }
+else h += `<div class="sbtns" style="margin-top:16px"><button class="btn fill" data-a="famOpen">Підключити знову</button></div>`;
+return h;
+};
+MODS.family.dash = () => { const M = famMembers(); return `<section class="dc w6"><div class="dh"><div><h3 class="dt">Сімʼя</h3><span class="k">${M.length > 1 ? M.map((m) => esc(m.name).toUpperCase()).join(' · ') : 'НЕ ПІДКЛЮЧЕНО'}</span></div><button class="btn sm" data-a="areaTab" data-t="m:family">Відкрити</button></div></section>`; };
+
+/* --- her «Фінанси» get the new tabs once --- */
+function migFam() {
+if (!setts()) return;
+const a = finArea(); if (!a || a.migFam) return;
+const m = modsOf(a).slice(), add = ['family', 'budget', 'report', 'fgoals', 'debts'].filter((k) => !m.includes(k)), i = m.indexOf('income');
+m.splice(i >= 0 ? i + 1 : m.length, 0, ...add);
+put(a.id, Object.assign({}, S[a.id], { mods: m, migFam: 1 }));
+if (ready) render(true);
+}
+{ let n = 0; const go = () => { if (!ready || !setts()) { if (++n < 600) setTimeout(go, 1000); return; } migFam(); }; setTimeout(go, 1300); }
+{ const ps4 = putSeq; putSeq = async function (e) { const r = await ps4(e); setTimeout(migFam, 900); return r; }; }
+
+/* ===== «Лад · Гроші»: the same app, built for money only (build.json mode: 'fin') =====
+   One area «Гроші» with the money tabs, its own short start, its own settings page. */
+const FIN_MODS = ['family', 'txns', 'budget', 'bills', 'income', 'report', 'fgoals', 'debts'];
+const FIN_LBL = { family: 'Огляд', txns: 'Операції', budget: 'Бюджет', bills: 'Платежі', income: 'Дохід', report: 'Звіти', fgoals: 'Цілі', debts: 'Борги' };
+function finHello() { const n = (setts() || {}).uname || (S['fam-me'] || {}).name || '', h = new Date().getHours(); return (h < 5 ? 'Доброї ночі' : h < 12 ? 'Доброго ранку' : h < 18 ? 'Доброго дня' : 'Доброго вечора') + (n ? ', ' + n : ''); }
+function finTabs(tab) {
+setTimeout(() => { const r = document.querySelector('.atabs'), b = r && r.querySelector('[aria-selected="true"]'); if (r && b) r.scrollLeft = Math.max(0, b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2); }, 0);
+return '<div class="atabs fin-tabs" role="tablist" aria-label="Розділи">' + FIN_MODS.filter((m) => MODS[m]).map((m) => { const n = FIN_LBL[m] || MODS[m].n, w = Math.round(n.length * 7 + 44); return `<button class="ptab atab" role="tab" aria-selected="${tab === m}" data-a="finTab" data-t="${m}" style="flex-basis:${w}px">${TAB(w, 30, tab === m ? 'var(--panel)' : 'color-mix(in srgb,var(--ink) 13%,var(--paper))')}<span style="color:var(--ink)">${n.toUpperCase()}</span></button>`; }).join('') + '</div>';
+}
+function finHome() {
+const a = finArea(), id = a ? a.id : '', tab = FIN_MODS.includes(ui.ft) && MODS[ui.ft] ? ui.ft : 'family';
+let h = `<div class="top"><span class="logo">Лад · Гроші</span><div class="ibs"><button class="ib" data-a="txNew" aria-label="Додати вручну">${IC.plus}</button><a class="ib" href="#settings" aria-label="Налаштування">${IC.gear}</a></div></div>`;
+h += `<div class="sec fin-hd"><span class="k">${esc(finHello()).toUpperCase()}</span><h1 class="h1">${esc(FIN_LBL[tab] === 'Огляд' ? 'Гроші' : FIN_LBL[tab])}</h1></div>${finTabs(tab)}<div class="apanel"><div class="sec anarrow">`;
+if (tab === 'family') {
+const con = txConnectCard();
+if (!famOn() && !all('fmem').length) h += con + balCard() + MODS.family.view(id) + (MODS.budget.dash ? MODS.budget.dash(id) : '');
+else h += con + MODS.family.view(id);
+} else h += MODS[tab].view(id, '');
+return h + '</div></div>';
+}
+A.finTab = (d) => { ui.ft = d.t; render(true); window.scrollTo(0, 0); };
+{ const at0 = A.areaTab; A.areaTab = (d) => { if (FIN()) { ui.ft = String(d.t || '').replace(/^m:/, ''); render(true); window.scrollTo(0, 0); return; } at0(d); }; }
+
+function finSettings() {
+const st = setts() || {}, sk = skin(), md = st.mode || 'system';
+let h = `<div class="top"><a class="ib" href="#today" aria-label="Назад">‹</a><span class="k">НАЛАШТУВАННЯ</span></div><div class="sec"><h1 class="h1">Налаштування</h1></div><div class="sec fin-body">`;
+h += `<label class="field"><span>Як вас звати</span><input class="inp" id="finName" data-in="uname" value="${esc(st.uname || '')}" maxlength="30"></label>`;
+h += `<p class="k" style="margin-top:20px">ВИГЛЯД</p><div class="dchips">${Object.entries(SKINS).map(([k, s]) => `<button class="pchip${sk === k ? ' on' : ''}" data-a="setSkin" data-s="${k}" aria-pressed="${sk === k}">${esc(s.n)}</button>`).join('')}</div><div class="dchips" style="margin-top:8px">${MODES.map(([k, l]) => `<button class="pchip${md === k ? ' on' : ''}" data-a="setMode" data-m="${k}" aria-pressed="${md === k}">${esc(l)}</button>`).join('')}</div>`;
+h += `<p class="k" style="margin-top:20px">ОПЛАТИ З БАНКУ</p>${bkNative() && ui.bkOn ? '<div class="kv"><span>Сповіщення ПУМБ</span><b>читаю ✓</b></div>' : txConnectCard() || '<p class="sx-note">Перевіряю доступ до сповіщень…</p>'}<div class="sbtns" style="margin-top:8px"><button class="btn" data-a="txBal">Баланс картки</button></div>`;
+h += famSection();
+h += `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class="kv"><span>Версія</span><span>${APP_V}${BUILD ? ' · збірка ' + BUILD.n : ''}</span></div><div class="sbtns" style="margin-top:8px"><button class="btn" data-a="updCheck">Перевірити оновлення</button></div><p class="sx-note">Усе зберігається на цьому телефоні. Якщо підключено сімейний бюджет, ваші оплати ще й у спільному приватному сховищі.</p>`;
+return h + '</div>';
+}
+
+/* --- first start: name, then the family code (or skip) --- */
+function finOnboard() {
+const o = ui.fob || (ui.fob = { step: 1, name: (S['fam-me'] || {}).name || (setts() || {}).uname || '' });
+let h = `<div class="ob"><div class="top"><span class="logo">Лад · Гроші</span><span class="k">КРОК ${o.step} / 2</span></div><div class="obp" style="grid-template-columns:repeat(2,minmax(0,1fr))"><i class="on"></i><i class="${o.step > 1 ? 'on' : ''}"></i></div>`;
+if (o.step === 1) h += `<div class="sec" style="padding-top:22px"><span class="k">ЗНАЙОМСТВО</span><h1 class="h1 obh">Привіт! Як вас звати?</h1><p class="obsub">Лад · Гроші сам записує оплати й надходження зі сповіщень ПУМБ, нагадує про платежі й веде спільний сімейний бюджет.</p></div><div class="sec fin-body"><label class="field"><span>Імʼя</span><input class="inp" id="fobName" value="${esc(o.name)}" maxlength="30" data-enter="fobNext" autocomplete="given-name"></label><div class="sbtns"><button class="btn fill" data-a="fobNext">Далі</button></div></div>`;
+else h += `<div class="sec" style="padding-top:22px"><span class="k">СІМЕЙНИЙ БЮДЖЕТ</span><h1 class="h1 obh">Є код від дружини чи чоловіка?</h1><p class="obsub">У Ладі другої людини: Фінанси → Сімʼя → Код для другого телефона. З ним ви бачитимете спільні витрати, ліміти, цілі й борги.</p></div><div class="sec fin-body"><label class="field"><span>Код</span><textarea class="inp" id="fobCode" rows="3" placeholder="LAD1.…" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea></label><div class="sbtns"><button class="btn" data-a="fobDone">Пропустити</button><button class="btn fill" data-a="fobJoin">Підключити</button></div><p class="sx-note">Код можна ввести й пізніше: Огляд → «У мене є код».</p></div>`;
+return h + '</div>';
+}
+A.fobNext = () => { const n = val('fobName').trim(); if (!n) return toast('Як вас звати?'); ui.fob.name = n.slice(0, 30); ui.fob.step = 2; render(true); window.scrollTo(0, 0); };
+async function finCreate() {
+const n = (ui.fob && ui.fob.name) || (S['fam-me'] || {}).name || '';
+if (!S['fam-me']) put('fam-me', { k: 'set', mid: 'u' + uid().slice(-10), name: n, color: FAM_COL[1] });
+const E = [];
+if (!finArea()) E.push(['a-' + uid(), { k: 'area', name: 'Гроші', color: '#3E6FB0', o: 0, mods: FIN_MODS.slice(), migFam: 1, migInc: 1 }]);
+E.push(['settings', Object.assign({}, setts() || {}, { k: 'set', uname: n, skin: (setts() || {}).skin || 'studio', comp: 'none', name: '', view: 'list', period: 'week', since: (setts() || {}).since || today(), fin: 1 })]);
+await putSeq(E);
+ui.fob = null; ui.ft = 'family';
+if (location.hash !== '#today') location.hash = '#today';
+}
+A.fobDone = async () => { await finCreate(); render(true); };
+A.fobJoin = async () => {
+const cfg = famDecode(val('fobCode')); if (!cfg) return toast('Код не схожий на код Ладу. Скопіюйте його повністю');
+const b = document.querySelector('[data-a=fobJoin]'); if (b) { b.disabled = true; b.textContent = 'Перевіряю…'; }
+try { await famConnectCfg(cfg, ui.fob.name, true); await finCreate(); toast('Сімейний бюджет підключено ✓'); await famSync('connect'); render(true); }
+catch (e) { if (b) { b.disabled = false; b.textContent = 'Підключити'; } toast((e && e.message) || 'Не вдалося підключитися'); }
+};
+
+/* --- the shell: same render loop, money views only --- */
+{ const r0 = render; render = function (force) {
+if (!FIN()) return r0(force);
+if (!force && typing()) { needRender = true; return; }
+needRender = false;
+const v = $('#view');
+if (!ready && !demo && !setts()) { v.innerHTML = '<p class="k" style="padding:40px 20px">Завантаження…</p>'; $('#nav').innerHTML = ''; return; }
+const a = document.activeElement, aid = a && a.id && a.closest && a.closest('#view') ? a.id : '';
+let ss = null, se = null; try { if (aid && a.selectionStart != null) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
+document.documentElement.dataset.pal = (setts() || {}).pal || 'arch';
+applyTheme();
+if (!setts() || !(setts() || {}).skin) document.documentElement.dataset.skin = 'studio';
+document.documentElement.classList.remove('desk'); $('#app').classList.remove('wide'); $('#nav').classList.remove('wide');
+document.documentElement.classList.add('fin');
+const r = route(); $('#app').dataset.r = 'fin';
+v.innerHTML = !setts() || !finArea() || ui.fob ? finOnboard() : r.name === 'settings' ? finSettings() : finHome();
+$('#nav').innerHTML = '';
+lastRoute = r.name;
+if (aid) { const n = document.getElementById(aid); if (n) { n.focus({ preventScroll: true }); try { if (ss != null) n.setSelectionRange(ss, se); } catch (e) {} } }
+if (lockNeeded()) showLock();
+}; }
+{ const sc0 = shouldCover; shouldCover = function () { return FIN() ? false : sc0(); }; }
+{ const nb0 = newsBoot; newsBoot = function (was, now) { if (FIN()) return; return nb0(was, now); }; }
+{ const up0 = updPop; updPop = function (r) { return up0(FIN() ? '' : r); }; }
+{ const tc0 = txConnectCard; txConnectCard = function () { const s = tc0(); return FIN() ? s.replace(/Лад: оплати з банку/g, 'Лад · Гроші: оплати з банку').replace(/Lad\.apk/g, 'LadGroshi.apk').replace(/Щоб Лад читав/g, 'Щоб застосунок читав') : s; }; }
+
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, bkParse, bkPull, shareSave, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
 boot();
