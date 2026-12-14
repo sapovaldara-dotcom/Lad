@@ -1063,6 +1063,19 @@ body.locked{overflow:hidden}
 .w-blk0>span:not(.w-blk-a){grid-column:1;opacity:.75}
 .w-blk0 .w-blk-a{grid-column:2;grid-row:1/span 2;align-self:center}
 .w-dadd{border:0;background:none;color:inherit;font-family:inherit;cursor:pointer;line-height:1}
+.sy-steps{margin:0 0 14px;padding:0;list-style:none;counter-reset:sy;display:flex;flex-direction:column;gap:10px}
+.sy-steps li{counter-increment:sy;position:relative;padding-left:32px;display:flex;flex-direction:column;gap:2px}
+.sy-steps li::before{content:counter(sy);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;display:grid;place-items:center}
+.sy-steps b{font-size:14.5px}
+.sy-steps span{font-size:13px;line-height:1.45;color:var(--mute)}
+.sy-steps span b{font-size:inherit;color:var(--ink)}
+.sy-steps a{color:var(--ink);font-weight:600;white-space:nowrap}
+.sy-steps code{font-size:12px;padding:1px 5px;border-radius:5px;background:var(--soft);color:var(--ink)}
+.sy-ch{display:flex;flex-direction:column;gap:4px}
+.sy-ch .btn{width:100%;justify-content:center;margin-top:8px}
+.sy-ch small{font-size:12.5px;line-height:1.4;color:var(--mute);padding:0 4px}
+.sy-st b{font-weight:600}
+.sy-err:empty{display:none}
 </style>
 </head>
 <body>
@@ -4577,7 +4590,7 @@ if (kind !== 'none') h += `<label class="field" style="margin-top:12px"><span>Я
 h += '</div>';
 }
 h += `<div style="flex:1"></div><div class="sec" style="padding-top:20px"><div class="sbtns">${step > 1 ? '<button class="btn" data-a="obBack">Назад</button>' : ''}<button class="btn fill" data-a="obNext">${step < N ? 'Далі' : 'Почати'}</button></div>${ui.forceOb && setts() ? '<button class="btn" data-a="obCancel" style="width:100%;margin-top:8px;border:0">Скасувати</button>' : ''}</div></div>`;
-if (LOCAL && step === 1) h += `<div class="sec" style="padding:18px 20px 28px"><p class="k" style="margin:0 0 6px">ВЖЕ КОРИСТУВАЛИСЯ ЛАДОМ У CLAUDE?</p><p style="margin:0 0 10px;font-size:15px;color:var(--mute)">У Claude відкрийте «Лад» → Налаштування → «Експорт у файл», а тут оберіть цей файл. Усе перенесеться разом зі сферами й налаштуваннями.</p><button class="btn fill" data-a="imp">Перенести дані з файлу</button></div>`;
+if (LOCAL && step === 1) h += `<div class="sec" style="padding:18px 20px 28px"><p class="k" style="margin:0 0 6px">ВЖЕ МАЄТЕ ЛАД НА ІНШОМУ ПРИСТРОЇ?</p><p style="margin:0 0 10px;font-size:15px;color:var(--mute)">Підключіть синхронізацію, і тут зʼявиться все те саме: справи, сфери, налаштування.</p><div class="sbtns"><button class="btn fill" data-a="syOpen">Синхронізувати з GitHub</button><button class="btn" data-a="imp">З файлу</button></div></div>`;
 return h;
 }
 Object.assign(IN, { obUname(el) { ui.ob.uname = el.value; }, obBday(el) { ui.ob.bday = el.value; }, obWake(el) { ui.ob.wake = el.value; }, obSleep(el) { ui.ob.sleep = el.value; }, obPin(el) { el.value = el.value.replace(/\D/g, '').slice(0, 4); ui.ob.pin = el.value; }, obPin2(el) { el.value = el.value.replace(/\D/g, '').slice(0, 4); ui.ob.pin2 = el.value; }, obName(el) { ui.ob.name = el.value; } });
@@ -4756,7 +4769,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.14.3';
+const APP_V = '2026.12.14.4';
 let BUILD = null;
 const PL = {};
 function plug(n) {
@@ -4946,7 +4959,7 @@ return `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class=
 }
 
 /* ===== easier everyday use: quick line, notification buttons, shortcuts, carry-over, simpler settings, gesture hint, weekly backup, update window ===== */
-const LAD_NEWS = [{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
+const LAD_NEWS = [{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
 const APK_URL = 'https://github.com/sapovaldara-dotcom/Lad/releases/latest/download/Lad.apk';
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
@@ -5349,8 +5362,176 @@ window.addEventListener('hashchange', () => { document.querySelectorAll('.coach'
 { const db0 = dayBanners; dayBanners = function () { return carryBanner() + bkBanner() + db0(); }; }
 coachTry();
 
+/* ===== sync between devices through the person's own private GitHub repository =====
+   Every record gets a change time on this device. A sync reads lad.json from the repository,
+   keeps the newer version of each record from either side, writes back what changed here,
+   and retries if the other device wrote in between. Deleted records are kept as dated markers. */
+const SY_FILE = 'lad.json', SY_API = 'https://api.github.com', SY_OWNER = 'sapovaldara-dotcom';
+const syCfg = () => { try { return JSON.parse(lsGet('lad-sync') || 'null') || {}; } catch (e) { return {}; } };
+const sySetCfg = (o) => lsSet('lad-sync', JSON.stringify(Object.assign(syCfg(), o)));
+const syOn = () => { const c = syCfg(); return !!(LOCAL && c.on && c.token && c.repo); };
+let syM = null, syMT = 0, syApplying = false, syDirtyT = 0, syBusy = false, syAgain = false;
+const syMeta = () => { if (!syM) { try { syM = JSON.parse(lsGet('lad-sm') || 'null'); } catch (e) {} if (!syM || !syM.mt || !syM.del) syM = { mt: {}, del: {} }; } return syM; };
+const syMetaSave = () => { clearTimeout(syMT); syMT = setTimeout(() => lsSet('lad-sm', JSON.stringify(syMeta())), 300); };
+const syMetaSaveNow = () => { clearTimeout(syMT); lsSet('lad-sm', JSON.stringify(syMeta())); };
+const b64e = (s) => { const b = new TextEncoder().encode(s); let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(r); };
+const b64d = (s) => { const bin = atob(String(s).replace(/\s/g, '')), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); };
+function syDirty() { if (!syOn()) return; clearTimeout(syDirtyT); syDirtyT = setTimeout(() => { syDirtyT = 0; sync('auto'); }, 20000); }
+{ const put0 = put; put = function (k, v, delay) { put0(k, v, delay); if (syApplying || !LOCAL) return; const m = syMeta(), t = Date.now(); if (v) { m.mt[k] = t; delete m.del[k]; } else { m.del[k] = t; delete m.mt[k]; } syMetaSave(); syDirty(); }; }
+{ const di0 = A.doImport; A.doImport = function () { const docs = ctx.imp; const r = di0.apply(this, arguments); if (docs && LOCAL) { const m = syMeta(), t = Date.now(); for (const k in docs) { m.mt[k] = t; delete m.del[k]; } syMetaSave(); syDirty(); } return r; }; }
+
+function syErr(st) { const e = new Error(st === 401 ? 'Ключ недійсний або прострочений' : st === 403 ? 'Ключу бракує права Contents: Read and write' : st === 404 ? 'Сховище не знайдено, або ключ не має до нього доступу' : 'GitHub відповів помилкою ' + st); e.status = st; return e; }
+function syApi(path, opt, cfg) {
+const c = cfg || syCfg(), o = opt || {};
+return fetch(SY_API + path, { method: o.method || 'GET', body: o.body, cache: 'no-store', headers: Object.assign({ Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }, o.headers || {}) });
+}
+async function syGet(cfg) {
+const p = `/repos/${cfg.repo}/contents/${SY_FILE}`, r = await syApi(p, null, cfg);
+if (r.status === 404) return { sha: '', data: null };
+if (!r.ok) throw syErr(r.status);
+const j = await r.json();
+let txt = j.content ? b64d(j.content) : '';
+if (!txt && j.size) { const r2 = await syApi(p, { headers: { Accept: 'application/vnd.github.raw+json' } }, cfg); if (!r2.ok) throw syErr(r2.status); txt = await r2.text(); }
+let data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) { throw new Error('Файл lad.json у сховищі пошкоджений'); }
+return { sha: j.sha || '', data: data && data.items ? data : null };
+}
+async function syPut(cfg, data, sha) {
+const body = { message: `Лад · ${window.Capacitor ? 'телефон' : 'компʼютер'} · ${new Date().toLocaleString('uk-UA')}`, content: b64e(JSON.stringify(data)) };
+if (sha) body.sha = sha;
+const r = await syApi(`/repos/${cfg.repo}/contents/${SY_FILE}`, { method: 'PUT', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } }, cfg);
+if (r.status === 409 || r.status === 422) return { conflict: true };
+if (!r.ok) throw syErr(r.status);
+return { ok: true };
+}
+function syLocal() { const m = syMeta(), it = {}; for (const k in S) it[k] = { t: m.mt[k] || 1, v: S[k] }; for (const k in m.del) if (!(k in S)) it[k] = { t: m.del[k], v: null }; return it; }
+function syMerge(L, R) { const X = {}; for (const k of new Set(Object.keys(L).concat(Object.keys(R)))) { const a = L[k], b = R[k]; X[k] = !a ? b : !b ? a : b.t > a.t ? b : a; } return X; }
+function syApply(L, X) {
+const m = syMeta(); let n = 0;
+syApplying = true;
+try {
+for (const k in X) {
+const x = X[k], a = L[k]; if (!x || (a && a.t === x.t)) continue;
+if (x.v == null) { if (k in S) { put(k, null); n++; } m.del[k] = x.t; delete m.mt[k]; }
+else { put(k, x.v); m.mt[k] = x.t; delete m.del[k]; n++; }
+}
+} finally { syApplying = false; }
+if (n) flushAll();
+syMetaSaveNow();
+return n;
+}
+function syRender() {
+const a = document.activeElement;
+if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.closest('#view')) { a.addEventListener('blur', () => setTimeout(() => render(true), 60), { once: true }); return; }
+if (setts()) ui.forceOb = false;
+render(true);
+}
+function syPaint() {
+const el = document.querySelector('.sy-st b'); if (!el) return;
+const c = syCfg(); el.textContent = syStatus(c); const e = document.querySelector('.sy-err'); if (e) e.textContent = c.st === 'err' ? c.err || '' : '';
+}
+function syStatus(c) {
+if (c.st === 'busy') return 'синхронізую…';
+if (c.st === 'err') return 'не вдалося';
+if (!c.last) return 'ще не було';
+const d = new Date(c.last), same = d.toDateString() === new Date().toDateString();
+return (same ? 'сьогодні о ' : d.getDate() + ' ' + MG[d.getMonth()] + ' о ') + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+async function sync(why) {
+if (!syOn()) return 0;
+if (syBusy) { syAgain = true; return 0; }
+syBusy = true; clearTimeout(syDirtyT); syDirtyT = 0;
+sySetCfg({ st: 'busy' }); syPaint();
+let changed = 0;
+try {
+for (let i = 0; i < 4; i++) {
+const cfg = syCfg(), rem = await syGet(cfg);
+const R = (rem.data && rem.data.items) || {}, L = syLocal(), X = syMerge(L, R);
+changed += syApply(L, X);
+const need = !rem.data || Object.keys(X).some((k) => !R[k] || X[k].t !== R[k].t);
+if (!need) break;
+const res = await syPut(cfg, { app: 'lad', v: 1, at: Date.now(), items: X }, rem.sha);
+if (!res.conflict) break;
+if (i === 3) throw new Error('Інший пристрій саме записує, спробуйте ще раз');
+}
+sySetCfg({ st: 'ok', last: Date.now(), err: '' });
+} catch (e) {
+sySetCfg({ st: 'err', err: String((e && e.message) || e).slice(0, 160) });
+if (why === 'manual' || why === 'connect') toast('Синхронізація: ' + ((e && e.message) || 'немає звʼязку'));
+} finally {
+syBusy = false; syPaint();
+if (changed) syRender();
+if (syAgain) { syAgain = false; setTimeout(() => sync('again'), 1500); }
+}
+return changed;
+}
+const syKick = (why, delay) => { if (syOn()) setTimeout(() => sync(why), delay || 0); };
+document.addEventListener('visibilitychange', () => {
+if (!syOn()) return;
+if (document.visibilityState === 'visible') { const c = syCfg(); if (!c.last || Date.now() - c.last > 15000) syKick('show', 500); }
+else if (syDirtyT) { clearTimeout(syDirtyT); syDirtyT = 0; sync('hide'); }
+});
+window.addEventListener('online', () => syKick('online', 800));
+setInterval(() => { if (document.visibilityState === 'visible') syKick('tick'); }, 180000);
+{ const ur0 = updResume; updResume = function () { ur0(); syKick('resume', 700); }; }
+{ let n = 0; const boot = () => { if (!ready) { if (++n < 120) setTimeout(boot, 1000); return; } syKick('boot', 1500); }; setTimeout(boot, 800); }
+
+/* connecting a device */
+function syReplaceLocal(R) {
+syApplying = true;
+try { for (const k of Object.keys(S)) if (!R[k] || R[k].v == null) put(k, null); } finally { syApplying = false; }
+syM = { mt: {}, del: {} };
+syApply({}, R);
+}
+A.syOpen = () => {
+const c = syCfg();
+openSheet(`<h2>Синхронізація</h2><p class="obsub" style="margin:2px 0 12px">Телефон і компʼютер бачитимуть ті самі справи через ваше приватне сховище на GitHub.</p><ol class="sy-steps"><li><b>Приватне сховище</b><span>Назва <code>lad-data</code>, тип <b>Private</b>. <a href="https://github.com/new" target="_blank" rel="noopener">Створити на GitHub</a></span></li><li><b>Ключ доступу</b><span>Fine-grained token: Repository access <b>Only select repositories → lad-data</b>, Permissions <b>Contents: Read and write</b>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Створити ключ</a></span></li><li><b>Вставте ключ нижче</b><span>GitHub показує його лише раз. Збережіть собі, щоб вставити і на другому пристрої.</span></li></ol><label class="field"><span>Сховище</span><input class="inp" id="syRepo" value="${esc(c.repo || SY_OWNER + '/lad-data')}" autocapitalize="off" autocomplete="off" spellcheck="false"></label><label class="field"><span>Ключ доступу</span><input class="inp" id="syTok" type="password" placeholder="github_pat_…" autocapitalize="off" autocomplete="off" spellcheck="false" data-enter="syConnect"></label><div class="sbtns"><button class="btn fill" data-a="syConnect">Підключити</button></div>`);
+};
+A.syConnect = async () => {
+let repo = val('syRepo').trim().replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '');
+const token = val('syTok').trim();
+if (!token) return toast('Вставте ключ доступу');
+const btn = document.querySelector('#sheet [data-a=syConnect]'), idle = () => { if (btn) { btn.disabled = false; btn.textContent = 'Підключити'; } };
+if (btn) { btn.disabled = true; btn.textContent = 'Перевіряю…'; }
+const cfg = { token, repo };
+try {
+if (!repo.includes('/')) { let login = SY_OWNER; try { const u = await syApi('/user', null, cfg); if (u.ok) login = (await u.json()).login || login; } catch (e) {} cfg.repo = repo = login + '/' + (repo || 'lad-data'); }
+const r = await syApi('/repos/' + repo, null, cfg);
+if (!r.ok) throw syErr(r.status);
+if (!(await r.json()).private) throw new Error('Це сховище публічне. Для ваших даних потрібне приватне (Private).');
+const rem = await syGet(cfg), R = rem.data ? rem.data.items : {};
+const hasR = Object.keys(R).some((k) => R[k] && R[k].v != null), hasL = !!setts();
+if (!hasR) await syConnectDone(cfg, 'push', R);
+else if (!hasL) await syConnectDone(cfg, 'pull', R);
+else { ctx.sy = { cfg, R }; syChoose(); }
+} catch (e) { idle(); toast((e && e.message) || 'Не вдалося підключитися'); }
+};
+function syChoose() {
+const R = ctx.sy.R, n = Object.keys(R).filter((k) => R[k] && R[k].v != null && R[k].v.k === 'task').length;
+openSheet(`<h2>Дані є і тут, і в GitHub</h2><p class="obsub" style="margin:2px 0 14px">У GitHub уже збережено ${n} ${pl(n, ['справу', 'справи', 'справ'])}. Що зробити з даними цього пристрою?</p><div class="sy-ch"><button class="btn fill" data-a="syMode" data-m="pull">Взяти дані з GitHub</button><small>Для нового пристрою: тут буде все те саме, що на іншому. Поточні дані цього пристрою заміняться.</small><button class="btn" data-a="syMode" data-m="merge">Обʼєднати</button><small>Залишити все з обох боків. Можуть зʼявитися дублікати сфер.</small><button class="btn" data-a="syMode" data-m="push">Залишити ці, замінити в GitHub</button><small>Якщо в GitHub щось зайве. Попередня версія лишиться в історії сховища.</small></div>`);
+}
+A.syMode = (d) => { const s = ctx.sy; if (!s) return; syConnectDone(s.cfg, d.m, s.R); };
+async function syConnectDone(cfg, mode, R) {
+sySetCfg({ token: cfg.token, repo: cfg.repo, on: true, err: '', st: '' });
+if (mode === 'pull') { if (window.Capacitor && setts()) { try { await bkWrite(false); } catch (e) {} } syReplaceLocal(R || {}); }
+else if (mode === 'push') { const m = syMeta(), t = Date.now(); for (const k in S) { m.mt[k] = t; delete m.del[k]; } for (const k in R || {}) if (!(k in S)) m.del[k] = t; syMetaSaveNow(); }
+closeSheet();
+toast(mode === 'pull' ? 'Дані з GitHub на місці ✓' : 'Синхронізацію увімкнено ✓');
+await sync('connect');
+syRender();
+}
+A.syNow = async () => { if (!syOn()) return A.syOpen(); await sync('manual'); if (syCfg().st === 'ok') toast('Синхронізовано ✓'); };
+A.syOff = () => { sySetCfg({ on: false, token: '', st: '', err: '' }); toast('Синхронізацію вимкнено. Дані залишились на цьому пристрої'); render(true); };
+function sySection() {
+if (!LOCAL) return '';
+if (!syOn()) return `<p class="k" style="margin-top:20px">СИНХРОНІЗАЦІЯ</p><p class="sx-note" style="margin:0 0 10px">Щоб телефон і компʼютер бачили ті самі справи, Лад зберігатиме спільну копію у вашому приватному сховищі на GitHub.</p><div class="sbtns"><button class="btn fill" data-a="syOpen">Підключити</button></div>`;
+const c = syCfg();
+return `<p class="k" style="margin-top:20px">СИНХРОНІЗАЦІЯ</p><div class="kv"><span>Сховище</span><span>${esc(c.repo)}</span></div><div class="kv sy-st"><span>Остання</span><b>${esc(syStatus(c))}</b></div><p class="sx-note sy-err" style="color:var(--rust,#B4532A)">${c.st === 'err' ? esc(c.err || '') : ''}</p><div class="sbtns" style="margin-top:8px"><button class="btn fill" data-a="syNow">Синхронізувати зараз</button><button class="btn" data-a="syOff">Відключити</button></div><p class="sx-note">Зміни надсилаються самі за кілька секунд, а нові підтягуються, коли відкриваєте Лад.</p>`;
+}
+{ const ls1 = localSettings; localSettings = function () { return sySection() + ls1(); }; }
+SET_TOP.splice(SET_TOP.indexOf('РЕЗЕРВНА КОПІЯ'), 0, 'СИНХРОНІЗАЦІЯ');
+
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
-window.__lad = { A, render, qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
+window.__lad = { A, render, sync, syMeta, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
 boot();
 }
 </script>
