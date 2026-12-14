@@ -1205,6 +1205,25 @@ body.locked{overflow:hidden}
 .txchip{display:inline-flex;align-items:center;gap:6px}
 .txraw{margin:10px 0 4px;font-size:12.5px;color:var(--mute)}
 .txraw pre{white-space:pre-wrap;font-family:inherit;margin:6px 0 0}
+.txbalc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 2px;padding:14px;border:1px solid var(--line);border-radius:var(--rad,14px);background:var(--card,transparent)}
+.txbalc>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.txbalc b{font-size:26px;font-variant-numeric:tabular-nums}
+.txbalc small{font-size:12.5px;line-height:1.4;color:var(--mute)}
+.bill-amt{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:8px}
+.bill-of{font-size:12px;color:var(--mute)}
+.dall-r .bill-amt{font-weight:600}
+.hdnav{display:flex;align-items:center;gap:8px;margin:6px 0 0}
+.hdnav .ib{width:46px;height:46px;font-size:22px;flex:none}
+.hdnav .ib[disabled]{opacity:.3}
+.hdpick{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border:1px solid var(--line);border-radius:999px;background:var(--card,transparent);cursor:pointer}
+.hdpick b{font-size:16px}
+.hdpick small{font-size:12px;color:var(--mute)}
+.hdpin{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0}
+.hdtoday{display:block;margin:6px auto 0;border:0;background:none;color:var(--ink);text-decoration:underline;font-family:inherit;font-size:13px;cursor:pointer}
+.slp{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.slp label{display:flex;flex-direction:column;gap:2px;min-width:0}
+.slp small{font-size:11.5px;color:var(--mute)}
+.slp .inp{height:40px;padding:0 10px;font-size:15px;min-width:0;width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -3652,11 +3671,11 @@ return `<div class="hcol" role="img" aria-label="${esc(key)} за ${days.length}
 }
 const avgK = (key, n) => { const v = []; for (let i = 0; i < n; i++) { const x = Number((S['d-' + addD(today(), -i)] || {})[key]) || 0; if (x) v.push(x); } return v.length ? mean(v) : null; };
 MODS.health.view = (id, mk) => {
-const hd = ui.hd === 'y' ? addD(today(), -1) : today(), x = dayDoc(hd), g = HG();
+const hd = hDay(), x = dayDoc(hd), g = HG();
 const days = []; for (let i = 13; i >= 0; i--) days.push(addD(today(), -i));
-let h = segUI('hd', [['t', 'Сьогодні'], ['y', 'Вчора']], ui.hd === 'y' ? 'y' : 't');
+let h = hDayNav(hd);
 h += `<div class="dgrid" style="padding:12px 0 0;--m:${mk.m};--m3:${mk.st(0.3)}">`;
-h += `<div class="dc kpi"><span class="k">Сон</span><span class="kv2"><b>${x.sleep ? fmtS(x.sleep) : '—'}</b><span class="m11">ГОД</span></span><span class="stp"><button class="btn" data-a="hStep" data-k="sleep" data-v="-0.5" aria-label="Менше сну">−</button><button class="btn" data-a="hStep" data-k="sleep" data-v="0.5" aria-label="Більше сну">+</button></span><span class="dlt eq">ЦІЛЬ ${g.sleep} ГОД</span></div>`;
+h += `<div class="dc kpi"><span class="k">Сон</span><span class="kv2"><b>${x.sleep ? fmtS(x.sleep) : '—'}</b><span class="m11">ГОД</span></span>${hSleepIn(x)}<span class="dlt eq">ЦІЛЬ ${g.sleep} ГОД</span></div>`;
 h += `<div class="dc kpi"><span class="k">Кроки</span><span class="kv2"><b>${x.steps ? Number(x.steps).toLocaleString('uk-UA').replace(/[  ]/g, ' ') : '—'}</b></span><input class="inp" type="number" inputmode="numeric" min="0" id="hSteps" data-in="hSteps" data-d="${hd}" placeholder="Скільки кроків" value="${x.steps || ''}" style="margin-top:auto;height:38px"><span class="dlt eq">ЦІЛЬ ${g.steps.toLocaleString('uk-UA').replace(/[  ]/g, ' ')}</span></div>`;
 h += `<div class="dc"><div class="dh" style="margin-bottom:8px"><div><h3 class="dt">Вода</h3><span class="k">ВИПИТО ${x.water || 0} ІЗ ${g.water}</span></div></div><div class="glasses">${Array.from({ length: Math.max(g.water, x.water || 0) }, (_, i) => `<button class="gl2${i < (x.water || 0) ? ' on' : ''}" data-a="hWater" data-i="${i}" aria-label="Склянка ${i + 1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14l-2 18H7z" fill="${i < (x.water || 0) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>`).join('')}<button class="gl2 add" data-a="hWater" data-i="${x.water || 0}" aria-label="Ще склянка">+</button></div></div>`;
 const sec = (t, key, goal, fmt, n7) => `<section class="dc"><div class="dh" style="margin-bottom:8px"><div><h3 class="dt">${t}</h3><span class="k">14 ДНІВ · СЕРЕДНЄ ЗА 7 ДНІВ ${n7 == null ? '—' : fmt(n7)}</span></div></div>${hCols(key, days, goal, fmt, mk)}</section>`;
@@ -3668,8 +3687,8 @@ return h;
 };
 MODS.health.dash = (id, mk) => { const x = dayDoc(today()), g = HG(); const r = (n, v, gl, f) => `<div class="mrow"><span class="mn"><b>${n}</b><span class="m11">ЦІЛЬ ${f(gl)}</span></span><span class="meter"><i style="width:${Math.min(100, ((Number(v) || 0) / gl) * 100)}%"></i></span><b class="fig">${v ? f(v) : '—'}</b></div>`; return `<section class="dc w6" style="--m:${mk.m}"><div class="dh"><div><h3 class="dt">Самопочуття</h3><span class="k">СЬОГОДНІ</span></div><button class="btn sm" data-a="areaTab" data-t="m:health">Відкрити</button></div>${r('Сон', x.sleep, g.sleep, (v) => fmtS(v) + ' ГОД')}${r('Кроки', x.steps, g.steps, (v) => (v >= 1000 ? Math.round(v / 100) / 10 + 'К' : v))}${r('Вода', x.water, g.water, (v) => v + ' СКЛ.')}</section>`; };
 Object.assign(A, {
-hStep(d) { const day = ui.hd === 'y' ? addD(today(), -1) : today(), x = dayDoc(day); x.sleep = Math.max(0, Math.min(16, (Number(x.sleep) || (Number(d.v) > 0 ? 6.5 : 0)) + Number(d.v))); put('d-' + day, x); render(true); },
-hWater(d) { const day = ui.hd === 'y' ? addD(today(), -1) : today(), x = dayDoc(day), i = Number(d.i); x.water = (x.water || 0) === i + 1 ? i : i + 1; put('d-' + day, x); render(true); },
+hStep(d) { const day = hDay(), x = dayDoc(day); x.sleep = Math.max(0, Math.min(16, (Number(x.sleep) || (Number(d.v) > 0 ? 6.5 : 0)) + Number(d.v))); put('d-' + day, x); render(true); },
+hWater(d) { const day = hDay(), x = dayDoc(day), i = Number(d.i); x.water = (x.water || 0) === i + 1 ? i : i + 1; put('d-' + day, x); render(true); },
 hGoals() { const g = HG(); openSheet(`<h2>Цілі самопочуття</h2><label class="field"><span>Сон, годин</span><input class="inp" id="gS" type="number" step="0.5" min="4" max="12" value="${g.sleep}"></label><label class="field"><span>Кроки</span><input class="inp" id="gK" type="number" step="500" min="1000" value="${g.steps}"></label><label class="field"><span>Вода, склянок</span><input class="inp" id="gW" type="number" min="1" max="20" value="${g.water}"></label><div class="sbtns"><button class="btn" data-a="closeSheet">Скасувати</button><button class="btn fill" data-a="saveHG">Зберегти</button></div>`); },
 saveHG() { const n = (v, a, b, df) => { const x = Number(v); return x >= a && x <= b ? x : df; }; put('settings', Object.assign({}, setts(), { hg: { sleep: n(val('gS'), 3, 14, 8), steps: Math.round(n(val('gK'), 500, 60000, 8000)), water: Math.round(n(val('gW'), 1, 20, 8)) } })); closeSheet(); render(true); }
 });
@@ -4898,7 +4917,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.14.8';
+const APP_V = '2026.12.14.9';
 let BUILD = null;
 const PL = {};
 function plug(n) {
@@ -5088,7 +5107,7 @@ return `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class=
 }
 
 /* ===== easier everyday use: quick line, notification buttons, shortcuts, carry-over, simpler settings, gesture hint, weekly backup, update window ===== */
-const LAD_NEWS = [{"v":"2026.12.14h","d":"14 грудня","items":[["Оплати зі сповіщень ПУМБ","У «Фінансах» нова вкладка «Оплати»: Лад сам записує покупки й надходження зі сповіщень ПУМБ і Google Гаманця, без дублів. Потрібна нова версія застосунку й один дозвіл."],["Категорії витрат","Продукти, транспорт, кафе тощо визначаються самі, можна створити свої й запамʼятати для кожного місця."],["Поділитися в Лад","Посилання з будь-якого застосунку через «Поділитися» потрапляє в «Збережене» → «Розібрати»."]]},{"v":"2026.12.14g","d":"14 грудня","items":[["Сторінка зйомки","Натисніть на зйомку, і відкриється її повна сторінка: етапи, оплата, дедлайн, галерея, публікація, нотатки."],["Один блок нагадувань","«Не забути» тепер усередині «Нагадувань»."],["Кнопка «+»","Пропонує, що саме додати: справу, подію, нагадування, думку, посилання, бажання, зйомку, постійну задачу."],["Колір сфери в справах","У фокусі дня кожна перлина й крапка біля назви сфери тепер кольору своєї сфери."],["Зйомки за статусами","Розділи розгортаються: Віддати, В обробці, Відзнято, На публікацію, Заплановано, Заявки, Віддано."],["Етап «Віддати»","Після обробки зйомка переходить у «Віддати», а потім у «Віддано»."],["Публікація","У зйомці можна позначити, чи дозволив клієнт публікувати, і чи вже опубліковано. Без відповіді Лад нагадає спитати."]]},{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
+const LAD_NEWS = [{"v":"2026.12.14i","d":"14 грудня","items":[["Сон: з якої до якої","У «Самопочутті» вкажіть, коли заснули й прокинулися, і Лад порахує години."],["Попередні дні","Стрілки ‹ › і календар: можна подивитися й заповнити будь-який минулий день."],["Баланс картки","У «Оплатах» вкажіть, скільки на картці, і Лад рахуватиме далі сам. Сповіщення ПУМБ із «Доступно» звіряють баланс із банком."],["Заплановані платежі","«Фінанси» → «Платежі»: підписки й рахунки щомісяця (можна кілька чисел), кожні N тижнів, щороку чи один раз. У день оплати вони на головному екрані, нагадування приходить заздалегідь."],["Оплачено само","Якщо ПУМБ надішле оплату на ту саму суму, платіж позначиться оплаченим."]]},{"v":"2026.12.14h","d":"14 грудня","items":[["Оплати зі сповіщень ПУМБ","У «Фінансах» нова вкладка «Оплати»: Лад сам записує покупки й надходження зі сповіщень ПУМБ і Google Гаманця, без дублів. Потрібна нова версія застосунку й один дозвіл."],["Категорії витрат","Продукти, транспорт, кафе тощо визначаються самі, можна створити свої й запамʼятати для кожного місця."],["Поділитися в Лад","Посилання з будь-якого застосунку через «Поділитися» потрапляє в «Збережене» → «Розібрати»."]]},{"v":"2026.12.14g","d":"14 грудня","items":[["Сторінка зйомки","Натисніть на зйомку, і відкриється її повна сторінка: етапи, оплата, дедлайн, галерея, публікація, нотатки."],["Один блок нагадувань","«Не забути» тепер усередині «Нагадувань»."],["Кнопка «+»","Пропонує, що саме додати: справу, подію, нагадування, думку, посилання, бажання, зйомку, постійну задачу."],["Колір сфери в справах","У фокусі дня кожна перлина й крапка біля назви сфери тепер кольору своєї сфери."],["Зйомки за статусами","Розділи розгортаються: Віддати, В обробці, Відзнято, На публікацію, Заплановано, Заявки, Віддано."],["Етап «Віддати»","Після обробки зйомка переходить у «Віддати», а потім у «Віддано»."],["Публікація","У зйомці можна позначити, чи дозволив клієнт публікувати, і чи вже опубліковано. Без відповіді Лад нагадає спитати."]]},{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
 const APK_URL = 'https://github.com/sapovaldara-dotcom/Lad/releases/latest/download/Lad.apk';
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
@@ -6243,6 +6262,199 @@ if (ready) render(true);
 }
 { let n = 0; const go = () => { if (!ready || !setts()) { if (++n < 600) setTimeout(go, 1000); return; } migTx(); }; setTimeout(go, 700); }
 { const ps1 = putSeq; putSeq = async function (e) { const r = await ps1(e); setTimeout(migTx, 400); return r; }; }
+
+/* ===== card balance that keeps itself up to date, planned payments ===== */
+
+/* --- balance: set it once, then every payment and income moves it; a ПУМБ «Доступно» resets it to the bank's figure --- */
+function bkBalanceNow() {
+const a = S['bank-acct']; if (!a || a.bal == null) return null;
+let b = Number(a.bal) || 0, n = 0;
+for (const x of all('txn')) { if (x.hide || x.acct === 'cash' || !(x.at > a.at)) continue; b += x.dir === 'in' ? x.amt : -x.amt; n++; }
+return { bal: Math.round(b * 100) / 100, a, n };
+}
+function balCard() {
+const now = bkBalanceNow();
+if (!now) return `<div class="txbalc"><span><span class="k">БАЛАНС КАРТКИ</span><small>Вкажіть, скільки зараз на картці, і Лад рахуватиме далі сам: мінус витрати, плюс надходження.</small></span><button class="btn fill" data-a="txBal">Вказати</button></div>`;
+const a = now.a, when = new Date(a.at).toLocaleString('uk-UA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+return `<div class="txbalc"><span><span class="k">БАЛАНС КАРТКИ${a.card ? ' *' + esc(a.card) : ''}</span><b>${bkMoney(now.bal, a.cur)}</b><small>${a.hand ? 'вказано ' + when : 'за даними ПУМБ, ' + when}${now.n ? ` · далі ${now.n} ${pl(now.n, ['оплата', 'оплати', 'оплат'])}` : ''}</small></span><button class="btn" data-a="txBal">Змінити</button></div>`;
+}
+A.txBal = () => {
+const now = bkBalanceNow(), a = S['bank-acct'] || {};
+openSheet(`<h2>Баланс картки</h2><p class="obsub" style="margin:2px 0 12px">Скільки зараз на картці? Далі Лад сам відніматиме витрати й додаватиме надходження. Коли ПУМБ надішле «Доступно», баланс звіриться з банком.</p><div class="inrow2"><label class="field"><span>Зараз на картці, ₴</span><input class="inp" id="balAmt" type="number" inputmode="decimal" step="0.01" value="${now ? now.bal : ''}"></label><label class="field"><span>Картка, останні 4 цифри</span><input class="inp" id="balCard" inputmode="numeric" maxlength="4" value="${esc(a.card || '')}" placeholder="1739"></label></div><div class="sbtns"><button class="btn" data-a="closeSheet">Скасувати</button><button class="btn fill" data-a="txBalSave">Зберегти</button></div>`);
+};
+A.txBalSave = () => {
+const raw = val('balAmt'); if (raw === '' || isNaN(bkNum(raw))) return toast('Вкажіть суму');
+const at = Math.floor(Date.now() / 60e3) * 60e3;
+put('bank-acct', { k: 'set', card: val('balCard').replace(/\D/g, '').slice(-4), bal: bkNum(raw), cur: 'UAH', at, hand: true });
+closeSheet(); render(true); toast('Баланс збережено');
+};
+
+/* --- planned payments --- */
+KINDS.add('bill');
+const BPER = [['m', 'Щомісяця'], ['w', 'Кожні N тижнів'], ['y', 'Щороку'], ['once', 'Один раз']];
+const BREM = [[0, 'У день оплати'], [1, 'За 1 день'], [3, 'За 3 дні']];
+function billOn(b, d) {
+const x = parseD(d);
+if (b.from && d < b.from) return false;
+if (b.per === 'w') { const diff = Math.round((x - parseD(b.start || b.from || d)) / 864e5); return diff >= 0 && diff % (7 * Math.max(1, b.n || 1)) === 0; }
+if (b.per === 'y') { const s = parseD(b.start || d); return x.getMonth() === s.getMonth() && x.getDate() === Math.min(s.getDate(), lastDay(x.getFullYear(), x.getMonth())); }
+if (b.per === 'once') return d === b.start;
+const ld = lastDay(x.getFullYear(), x.getMonth());
+return (b.days || []).some((dd) => Math.min(dd, ld) === x.getDate());
+}
+function billDates(b, from, to) { const out = []; for (let d = from, i = 0; d <= to && i < 400; d = addD(d, 1), i++) if (billOn(b, d)) out.push(d); return out; }
+const billPaid = (b, d) => !!(b.paid || {})[d];
+function billPer(b) {
+if (b.per === 'w') return (b.n || 1) === 1 ? 'щотижня' : 'кожні ' + b.n + ' ' + pl(b.n, ['тиждень', 'тижні', 'тижнів']);
+if (b.per === 'y') { const s = parseD(b.start || today()); return 'щороку ' + s.getDate() + ' ' + MG[s.getMonth()]; }
+if (b.per === 'once') { const s = parseD(b.start || today()); return 'один раз, ' + s.getDate() + ' ' + MG[s.getMonth()]; }
+const d = (b.days || []).slice().sort((p, q) => p - q);
+return 'щомісяця, ' + (d.length ? d.join(' і ') + '-го' : 'дні не обрано');
+}
+const billsDue = (from, to) => { const L = []; for (const b of all('bill')) for (const d of billDates(b, from, to)) L.push({ b, d, paid: billPaid(b, d) }); return L.sort((p, q) => p.d.localeCompare(q.d) || p.b.title.localeCompare(q.b.title)); };
+function billMark(id, d, on) { const x = S[id]; if (!x) return; const paid = Object.assign({}, x.paid || {}); if (on === false || (on == null && paid[d])) delete paid[d]; else paid[d] = today(); put(id, Object.assign({}, x, { paid })); }
+function billRow(o, t) {
+const over = !o.paid && o.d < t, dd = parseD(o.d);
+const when = o.d === t ? 'сьогодні' : o.d === addD(t, 1) ? 'завтра' : (over ? 'прострочено з ' : '') + dd.getDate() + ' ' + MG[dd.getMonth()];
+return `<div class="dty${o.paid ? ' done' : ''}"><div class="dty-r"><button class="dty-c" data-a="billPaid" data-id="${esc(o.b.id)}" data-d="${o.d}" aria-label="${o.paid ? 'Скасувати оплату' : 'Оплачено'}: ${esc(o.b.title)}"><span class="cbx${o.paid ? ' on' : ''}">${IC.check}</span></button><button class="dty-t" data-a="billEdit" data-id="${esc(o.b.id)}"><span>${esc(o.b.title)}</span><small${over ? ' style="color:var(--rust,#B4532A)"' : ''}>${esc(when)} · ${esc(billPer(o.b))}</small></button><b class="bill-amt">${bkMoney(Number(o.b.amount) || 0)}</b></div></div>`;
+}
+/* on «Сьогодні»: what to pay today and anything left unpaid from the last 10 days */
+function billBlock() {
+const t = today(), L = billsDue(addD(t, -10), t).filter((o) => !o.paid);
+if (!L.length) return '';
+const sum = L.reduce((s, o) => s + (Number(o.b.amount) || 0), 0);
+return `<section class="wkb bill-b" style="--wc:var(--rust,#B4532A)"><div class="wkh"><span><span class="k">ОПЛАТИТИ${L.some((o) => o.d < t) ? ' · Є ПРОСТРОЧЕНІ' : ' СЬОГОДНІ'}</span><b>${L.length === 1 ? esc(L[0].b.title) : L.length + ' ' + pl(L.length, ['платіж', 'платежі', 'платежів'])}</b></span><span class="wkn">${bkMoney(sum)}</span></div><div class="wkl">${L.map((o) => billRow(o, t)).join('')}</div></section>`;
+}
+A.billPaid = (d) => { const x = S[d.id]; if (!x) return; const was = billPaid(x, d.d); billMark(d.id, d.d); buzz(was ? 'light' : 'success'); if (!was) toast('Оплачено: ' + x.title, true); undoBuf = [[d.id, x]]; render(true); notifKick(1200); };
+function billExtra() {
+if (ctx.per === 'm') return `<label class="field"><span>Яких чисел (через кому)</span><input class="inp" id="bDays" inputmode="numeric" value="${esc((ctx.days || []).join(', '))}" placeholder="Напр.: 5 або 5, 20"></label>`;
+if (ctx.per === 'w') return `<div class="inrow2"><label class="field"><span>Кожні, тижнів</span><input class="inp" id="bN" type="number" min="1" max="52" inputmode="numeric" value="${ctx.n || 2}"></label><label class="field"><span>Найближча оплата</span><input class="inp" id="bStart" type="date" value="${ctx.start || today()}"></label></div>`;
+return `<label class="field"><span>${ctx.per === 'y' ? 'Дата оплати' : 'Коли оплатити'}</span><input class="inp" id="bStart" type="date" value="${ctx.start || today()}"></label>`;
+}
+function billKeep() { const dd = document.getElementById('bDays'), n = document.getElementById('bN'), s = document.getElementById('bStart'); if (dd) ctx.days = billParseDays(dd.value); if (n) ctx.n = Number(n.value) || ctx.n; if (s) ctx.start = s.value || ctx.start; }
+const billParseDays = (s) => [...new Set(String(s || '').split(/[^\d]+/).map(Number).filter((n) => n >= 1 && n <= 31))].sort((a, b) => a - b).slice(0, 6);
+A.billEdit = (d) => {
+const x = d.id && S[d.id] ? S[d.id] : null;
+ctx = { id: d.id || '', per: x ? x.per || 'm' : 'm', days: x ? (x.days || []).slice() : [parseD(today()).getDate()], n: x ? x.n : 2, start: x ? x.start : '', rem: x ? x.remind || 0 : 1, auto: x ? x.auto !== false : true, area: x ? x.area : d.area || (finArea() || {}).id || '' };
+openSheet(`<h2>${x ? 'Платіж' : 'Новий платіж'}</h2><label class="field"><span>Що оплатити</span><input class="inp" id="bTitle" value="${esc(x ? x.title : '')}" placeholder="Напр.: Netflix, рахунок за світло" maxlength="80"></label><label class="field"><span>Сума, ₴</span><input class="inp" id="bAmt" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(x ? x.amount : '')}"></label><span class="k" style="display:block;margin:12px 0 6px">ЯК ЧАСТО</span><div class="dchips" id="bPerC">${BPER.map(([k, l]) => `<button class="pchip${ctx.per === k ? ' on' : ''}" data-a="bPer" data-p="${k}" aria-pressed="${ctx.per === k}">${l}</button>`).join('')}</div><div id="bPerX">${billExtra()}</div><span class="k" style="display:block;margin:12px 0 6px">НАГАДАТИ</span><div class="dchips" id="bRemC">${BREM.map(([k, l]) => `<button class="pchip${ctx.rem === k ? ' on' : ''}" data-a="bRem" data-v="${k}" aria-pressed="${ctx.rem === k}">${l}</button>`).join('')}</div><button class="prow" data-a="bAuto"><span class="cbx${ctx.auto ? ' on' : ''}" id="bAutoBox">${IC.check}</span><span class="t14">Позначати оплаченим самому, коли ПУМБ пришле оплату на цю суму</span></button><label class="field"><span>Нотатка</span><input class="inp" id="bNote" value="${esc(x ? x.note || '' : '')}" maxlength="200" placeholder="Рахунок, особовий, як платити"></label><div class="sbtns">${x ? `<button class="btn" data-a="billDel" data-id="${esc(d.id)}">Видалити</button>` : '<button class="btn" data-a="closeSheet">Скасувати</button>'}<button class="btn fill" data-a="billSave">Зберегти</button></div>`);
+};
+A.bPer = (d) => { billKeep(); ctx.per = d.p; document.querySelectorAll('#bPerC .pchip').forEach((b) => { const on = b.dataset.p === d.p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); const x = document.getElementById('bPerX'); if (x) x.innerHTML = billExtra(); };
+A.bRem = (d) => { ctx.rem = Number(d.v); document.querySelectorAll('#bRemC .pchip').forEach((b) => { const on = Number(b.dataset.v) === ctx.rem; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+A.bAuto = () => { ctx.auto = !ctx.auto; const b = document.getElementById('bAutoBox'); if (b) b.classList.toggle('on', ctx.auto); };
+A.billSave = () => {
+billKeep();
+const title = val('bTitle').trim(); if (!title) return toast('Що оплатити?');
+if (ctx.per === 'm' && !(ctx.days || []).length) return toast('Вкажіть число місяця');
+const id = ctx.id || 'bl-' + uid(), x = S[id] || { paid: {}, created: Date.now(), from: today() };
+const start = ctx.per === 'm' ? '' : ctx.start || today();
+const b = Object.assign({}, x, { k: 'bill', area: ctx.area, title: title.slice(0, 80), amount: Math.max(0, bkNum(val('bAmt'))), per: ctx.per, days: ctx.per === 'm' ? ctx.days : [], n: ctx.per === 'w' ? clampN(ctx.n || 2, 1, 52) : 0, start, remind: ctx.rem, auto: ctx.auto, note: val('bNote').trim().slice(0, 200) });
+if (ctx.per !== 'm' && start < (b.from || today())) b.from = start;
+put(id, b); closeSheet(); render(true); notifKick(1200);
+const nx = billDates(b, today(), addD(today(), 400)).find((dd) => !billPaid(b, dd));
+toast(nx ? 'Наступна оплата: ' + (nx === today() ? 'сьогодні' : parseD(nx).getDate() + ' ' + MG[parseD(nx).getMonth()]) : 'Збережено');
+};
+A.billDel = (d) => { closeSheet(); undoBuf = [[d.id, S[d.id]]]; put(d.id, null); toast('Платіж видалено', true); render(true); notifKick(1200); };
+
+/* «Платежі» in the finance area */
+const finArea = () => areas().find((x) => modsOf(x).includes('txns')) || areas().find((x) => modsOf(x).includes('money')) || areas().find((x) => /фінанс/i.test(x.name));
+MODS.bills = { n: 'Платежі', d: 'підписки й рахунки за графіком' };
+MODS.bills.view = (id) => {
+const t = today(), mk0 = t.slice(0, 7), mon = billsDue(mk0 + '-01', mk0 + '-' + pad(lastDay(parseD(t).getFullYear(), parseD(t).getMonth())));
+const paidSum = mon.filter((o) => o.paid).reduce((s, o) => s + (Number(o.b.amount) || 0), 0), allSum = mon.reduce((s, o) => s + (Number(o.b.amount) || 0), 0);
+const open = billsDue(addD(t, -10), addD(t, 45)).filter((o) => !o.paid);
+let h = `<div class="txsum" style="margin-top:14px"><div><span class="k">ЦЬОГО МІСЯЦЯ</span><b>${bkMoney(paidSum)}</b><small class="bill-of">сплачено з ${bkMoney(allSum)}</small></div><div><span class="k">ДО КІНЦЯ МІСЯЦЯ</span><b>${bkMoney(allSum - paidSum)}</b><small class="bill-of">${mon.filter((o) => !o.paid).length} ${pl(mon.filter((o) => !o.paid).length, ['платіж', 'платежі', 'платежів'])}</small></div></div>`;
+h += `<div class="mhd" style="margin-top:16px"><span class="k">НАЙБЛИЖЧІ // ${pad(open.length)}</span><button class="btn" data-a="billEdit" data-area="${esc(id)}">+ Платіж</button></div>`;
+h += open.length ? `<div class="wkl">${open.map((o) => billRow(o, t)).join('')}</div>` : '<p class="empty">Підписки, рахунки, кредит: додайте, коли й скільки платити. Лад нагадає і покаже на головному екрані в день оплати.</p>';
+const B = all('bill').filter((b) => b.area === id || !areaOf(b.area)).sort((a, b) => a.title.localeCompare(b.title));
+if (B.length) h += `<p class="k" style="margin:22px 0 6px">УСІ ПЛАТЕЖІ // ${pad(B.length)}</p><div class="dall">${B.map((b) => `<button class="dall-r" data-a="billEdit" data-id="${esc(b.id)}"><span><b>${esc(b.title)}</b><small>${esc(billPer(b) + (b.remind ? ' · нагадати за ' + b.remind + ' ' + pl(b.remind, ['день', 'дні', 'днів']) : ''))}</small></span><b class="bill-amt">${bkMoney(Number(b.amount) || 0)}</b><i aria-hidden="true">›</i></button>`).join('')}</div>`;
+return h;
+};
+MODS.bills.dash = (id) => {
+const t = today(), L = billsDue(addD(t, -10), addD(t, 14)).filter((o) => !o.paid).slice(0, 4);
+return `<section class="dc w6"><div class="dh"><div><h3 class="dt">Платежі</h3><span class="k">${L.length ? 'НАЙБЛИЖЧІ' : 'НІЧОГО НЕ ГОРИТЬ'}</span></div><button class="btn sm" data-a="areaTab" data-t="m:bills">Усі</button></div>${L.length ? `<div class="wkl">${L.map((o) => billRow(o, t)).join('')}</div>` : '<p class="dnote">Найближчі два тижні оплат немає.</p>'}</section>`;
+};
+/* the old money tab keeps the money boxes; payments live in «Платежі» */
+{ const mv0 = MODS.money.view; MODS.money.view = (id, mk) => {
+let h = mv0(id, mk);
+const i = h.indexOf('<div class="mhd" style="margin-top:18px"><span class="k">ПЛАТЕЖІ'), j = h.indexOf('<p class="k" style="margin:18px 0 6px">ВАЛЮТА</p>');
+if (i >= 0 && j > i) h = h.slice(0, i) + `<div class="mhd" style="margin-top:18px"><span class="k">ПЛАТЕЖІ</span><button class="btn" data-a="areaTab" data-t="m:bills">Усі платежі →</button></div>` + h.slice(j);
+const t = today(), mk0 = t.slice(0, 7), mon = billsDue(mk0 + '-01', mk0 + '-' + pad(lastDay(parseD(t).getFullYear(), parseD(t).getMonth())));
+const ps = mon.reduce((s, o) => s + (Number(o.b.amount) || 0), 0), pp = mon.filter((o) => o.paid).reduce((s, o) => s + (Number(o.b.amount) || 0), 0);
+h = h.replace(/(<span class="k">Платежі місяця<\/span><span class="kv2"><b style="font-size:28px">)[^<]*(<\/b><\/span><span class="dlt eq">СПЛАЧЕНО ІЗ )[^<]*(<\/span><span class="meter" style="margin-top:auto"><i style="width:)[^%]*%/, (m, a, b, c) => a + esc(money(pp)) + b + esc(money(ps)) + c + (ps ? (pp / ps) * 100 : 0) + '%');
+return h;
+}; }
+{ const md0 = MODS.money.dash; MODS.money.dash = (id, mk) => { const t = today(), un = billsDue(t.slice(0, 7) + '-01', addD(t, 31)).filter((o) => !o.paid && o.d.slice(0, 7) === t.slice(0, 7)).length; return md0(id, mk).replace(/НЕ СПЛАЧЕНО \d+/, 'НЕ СПЛАЧЕНО ' + un); }; }
+/* upcoming in the reminders block (next 3 days), reminders on the phone, «Оплачено» from the notification */
+SOONF.push(() => { const t = today(); return billsDue(addD(t, 1), addD(t, 3)).filter((o) => !o.paid).map((o) => ({ d: o.d, t: 'Оплатити: ' + o.b.title, sub: bkMoney(Number(o.b.amount) || 0), area: o.b.area, act: `data-a="billEdit" data-id="${esc(o.b.id)}"` })); });
+NACT.push({ id: 'lad-bill', actions: [{ id: 'paid', title: 'Оплачено' }, { id: 'snooze', title: 'Відкласти на годину' }] });
+{ const nl1 = notifList; notifList = function () {
+const L = nl1();
+try {
+const now = Date.now(), t = today();
+for (const o of billsDue(t, addD(t, 35))) {
+if (o.paid) continue;
+const r = Math.max(0, o.b.remind || 0), dd = addD(o.d, -r), at = parseD(dd); at.setHours(9, 0, 0, 0);
+if (at.getTime() <= now + 30000) continue;
+L.push({ id: nid('b' + o.b.id + o.d), title: 'Оплатити: ' + o.b.title, body: bkMoney(Number(o.b.amount) || 0) + (r ? ' · ' + (r === 1 ? 'завтра' : 'через ' + r + ' дні') : ' · сьогодні'), schedule: { at, allowWhileIdle: true }, extra: { key: 'b' + o.b.id + o.d, ty: 'bill', id: o.b.id, d: o.d }, actionTypeId: 'lad-bill' });
+}
+} catch (e) {}
+return L.sort((a, b) => a.schedule.at - b.schedule.at).slice(0, 60);
+}; }
+{ const na1 = notifAction; notifAction = function (a) { const n = (a && a.notification) || {}, ex = n.extra || {}; if (ex.ty === 'bill' && a.actionId === 'paid') { if (S[ex.id]) { billMark(ex.id, ex.d, true); render(true); toast('Оплачено: ' + S[ex.id].title); } notifKick(1200); return; } return na1(a); }; }
+/* a ПУМБ payment for the same amount marks the planned payment as paid */
+function billAuto(p) {
+if (!p || p.dir !== 'out') return;
+const d0 = dk(new Date(p.at)), k2 = bkKey(p.title);
+for (const b of all('bill')) {
+if (b.auto === false || !(b.amount > 0)) continue;
+const diff = Math.abs(b.amount - p.amt), k1 = bkKey(b.title), nameOk = k1.length >= 3 && k2.length >= 3 && (k2.includes(k1.slice(0, 5)) || k1.includes(k2.slice(0, 5)));
+if (diff > 0.01 && !(nameOk && diff <= Math.max(1, b.amount * 0.03))) continue;
+const d = billDates(b, addD(d0, -5), addD(d0, 5)).find((dd) => !billPaid(b, dd));
+if (d) { billMark(b.id, d, true); setTimeout(() => toast('Позначено оплаченим: ' + b.title), 2600); return; }
+}
+}
+{ const bi0 = bkIngest; bkIngest = function (p) { const r = bi0(p); if (r === 'new') try { billAuto(p); } catch (e) {} return r; }; }
+/* «Сьогодні»: payments first */
+{ const db2 = dayBanners; dayBanners = function () { return billBlock() + db2(); }; }
+/* earlier monthly payments move over once; the finance area gets «Платежі» next to «Оплати» */
+function migBills() {
+if (!setts()) return;
+const a = finArea();
+if (a && !a.migBills) put(a.id, Object.assign({}, S[a.id], { mods: (() => { const m = modsOf(a).filter((x) => x !== 'bills'), i = m.indexOf('txns'); m.splice(i >= 0 ? i + 1 : 0, 0, 'bills'); return m; })(), migBills: 1 }));
+for (const p of all('pay')) {
+const id = 'bl-' + p.id, paid = {};
+for (const mk in p.paid || {}) { const [y, m] = mk.split('-').map(Number); if (y && m) paid[dk(new Date(y, m - 1, Math.min(Number(p.day) || 1, lastDay(y, m - 1))))] = p.paid[mk]; }
+if (!S[id]) put(id, { k: 'bill', area: p.area, title: p.title, amount: Number(p.amount) || 0, per: 'm', days: [Math.max(1, Math.min(31, Number(p.day) || 1))], n: 0, start: '', remind: 0, auto: true, note: p.note || '', paid, from: dk(new Date(p.created || Date.now())), created: p.created || Date.now() });
+put(p.id, null);
+}
+if (ready) render(true);
+}
+{ let n = 0; const go = () => { if (!ready || !setts()) { if (++n < 600) setTimeout(go, 1000); return; } migBills(); }; setTimeout(go, 900); }
+{ const ps2 = putSeq; putSeq = async function (e) { const r = await ps2(e); setTimeout(migBills, 600); return r; }; }
+/* the «Оплати» tab shows the balance first; quick add offers a payment */
+{ const tv0 = MODS.txns.view; MODS.txns.view = (id) => { const h = tv0(id); return h.replace(/<p class="txbal">[\s\S]*?<\/p>/, '').replace('<div class="txnav">', balCard() + '<div class="txnav">'); }; }
+{ const tq0 = qTiles; qTiles = function () { const T = tq0(); T.splice(Math.min(6, T.length), 0, ['billEdit', '', 'Платіж', 'підписка чи рахунок за графіком']); return T; }; }
+
+/* manual entries: paid by card (counts in the card balance) or in cash (does not) */
+{ const tn0 = A.txNew; A.txNew = () => { tn0(); ctx.acct = 'card'; const seg = document.getElementById('txDir'); if (seg) { const w = document.createElement('div'); w.className = 'seg'; w.id = 'txAcct'; w.style.marginBottom = '10px'; w.innerHTML = '<button class="on" data-a="txAcct" data-v="card">Карткою</button><button data-a="txAcct" data-v="cash">Готівкою</button>'; seg.after(w); } }; }
+A.txAcct = (d) => { ctx.acct = d.v; document.querySelectorAll('#txAcct button').forEach((b) => b.classList.toggle('on', b.dataset.v === d.v)); };
+{ const ta0 = A.txAdd; A.txAdd = () => { const acct = ctx.acct || 'card', before = new Set(all('txn').map((x) => x.id)); ta0(); const nw = all('txn').find((x) => !before.has(x.id)); if (nw) { const z = Object.assign({}, S[nw.id], { acct }); if (!z.title || z.title === 'Витрата' || z.title === 'Надходження') z.title = txCatById(z.cat).n; put(nw.id, z); render(true); } }; }
+
+/* ===== wellbeing: any past day via arrows or a calendar; sleep as «fell asleep → woke up» ===== */
+function hDay() { const t = today(); if (ui.hd === 'y') return addD(t, -1); if (/^\d{4}-\d\d-\d\d$/.test(ui.hd || '') && ui.hd <= t) return ui.hd; return t; }
+function hDayNav(hd) {
+const t = today(), d = parseD(hd), lbl = hd === t ? 'Сьогодні' : hd === addD(t, -1) ? 'Вчора' : WD[d.getDay()];
+return `<div class="hdnav"><button class="ib" data-a="hDayGo" data-v="-1" aria-label="Попередній день">‹</button><label class="hdpick"><b>${lbl}</b><small>${d.getDate()} ${MG[d.getMonth()]}${d.getFullYear() !== parseD(t).getFullYear() ? ' ' + d.getFullYear() : ''} · календар</small><input class="hdpin" type="date" data-hpick="1" max="${t}" value="${hd}" aria-label="Обрати день у календарі"></label><button class="ib" data-a="hDayGo" data-v="1" aria-label="Наступний день"${hd >= t ? ' disabled' : ''}>›</button></div>${hd !== t ? '<button class="hdtoday" data-a="hDayToday">Повернутися до сьогодні</button>' : ''}`;
+}
+A.hDayGo = (d) => { const t = today(), nx = addD(hDay(), Number(d.v)); if (nx > t) return; ui.hd = nx === t ? 't' : nx; render(true); };
+A.hDayToday = () => { ui.hd = 't'; render(true); };
+const hSleepCalc = (a, b) => { if (!a || !b) return 0; const [h1, m1] = a.split(':').map(Number), [h2, m2] = b.split(':').map(Number); let m = h2 * 60 + m2 - (h1 * 60 + m1); if (m <= 0) m += 1440; return Math.round(m / 6) / 10; };
+const hSleepIn = (x) => `<span class="slp"><label><small>Заснула</small><input class="inp" type="time" data-hs="from" value="${esc(x.sFrom || '')}"></label><label><small>Прокинулась</small><input class="inp" type="time" data-hs="to" value="${esc(x.sTo || '')}"></label></span>`;
+document.addEventListener('change', (e) => {
+const el = e.target; if (!el || !el.dataset) return;
+if (el.dataset.hs) { const day = hDay(), x = dayDoc(day); x[el.dataset.hs === 'from' ? 'sFrom' : 'sTo'] = el.value; if (x.sFrom && x.sTo) x.sleep = hSleepCalc(x.sFrom, x.sTo); put('d-' + day, x); render(true); }
+else if (el.dataset.hpick) { const v = el.value, t = today(); if (v && v <= t) { ui.hd = v === t ? 't' : v; render(true); } }
+});
 
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, bkParse, bkPull, shareSave, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
