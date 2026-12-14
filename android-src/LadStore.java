@@ -15,10 +15,10 @@ public class LadStore {
         try {
             SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             JSONArray a = new JSONArray(p.getString(KEY, "[]"));
-            String sig = o.optString("pkg") + "|" + o.optString("title") + "|" + o.optString("text") + "|" + o.optString("big");
+            String sig = o.optString("key") + "|" + o.optString("pkg") + "|" + o.optString("title") + "|" + o.optString("text") + "|" + o.optString("big");
             for (int i = 0; i < a.length(); i++) {
                 JSONObject x = a.getJSONObject(i);
-                String s2 = x.optString("pkg") + "|" + x.optString("title") + "|" + x.optString("text") + "|" + x.optString("big");
+                String s2 = x.optString("key") + "|" + x.optString("pkg") + "|" + x.optString("title") + "|" + x.optString("text") + "|" + x.optString("big");
                 if (s2.equals(sig)) return;
             }
             a.put(o);

@@ -1169,6 +1169,42 @@ body.locked{overflow:hidden}
 .qtile small{font-size:12px;line-height:1.3;color:var(--mute)}
 .qtile:active{transform:scale(.98)}
 .rem-soon .m11{min-width:0}
+.txcon{display:flex;flex-direction:column;gap:6px;margin:14px 0 4px;padding:14px;border:1px solid color-mix(in srgb,var(--rust,#B4532A) 40%,var(--line));border-radius:var(--rad,14px);background:var(--card,transparent)}
+.txcon>b{font-size:16px}
+.txcon>small{font-size:13px;line-height:1.45;color:var(--mute)}
+.txcon .sy-steps{margin:8px 0 6px}
+.txcon .btn{justify-content:center;text-decoration:none}
+.txnav{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px}
+.txnav b{font-size:17px}
+.txnav .ib{width:40px;height:40px;font-size:22px}
+.txnav .ib[disabled]{opacity:.3}
+.txsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.txsum>div{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:var(--rad,12px);background:var(--card,transparent)}
+.txsum b{font-size:20px;font-variant-numeric:tabular-nums}
+.txin{color:var(--green,#3D7A4A)}
+.txbal{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.txbal b{color:var(--ink)}
+.txcats{display:flex;flex-direction:column;gap:4px}
+.txcat{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:6px 10px;border:0;border-radius:10px;background:none;color:var(--ink);font-family:inherit;font-size:14px;cursor:pointer;overflow:hidden;text-align:left}
+.txcat em{position:absolute;left:0;bottom:3px;height:3px;border-radius:2px;opacity:.75}
+.txcat span{display:flex;align-items:center;gap:8px}
+.txcat i,.txr>i,.txchip i,.txdash-r i{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.txcat b{font-variant-numeric:tabular-nums}
+.txcat.on{background:var(--soft)}
+.txclr{border:0;background:none;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+.txday{display:flex;justify-content:space-between;margin:14px 0 2px;font-size:12.5px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.txr{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}
+.txr>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.txr>span b{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txr small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txr>b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.txdash{margin:6px 0 4px}
+.txdash b{font-size:26px}
+.txdash-r{display:flex;justify-content:space-between;margin:4px 0;font-size:13.5px}
+.txdash-r span:first-child{display:flex;align-items:center;gap:8px}
+.txchip{display:inline-flex;align-items:center;gap:6px}
+.txraw{margin:10px 0 4px;font-size:12.5px;color:var(--mute)}
+.txraw pre{white-space:pre-wrap;font-family:inherit;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -4862,7 +4898,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.14.7';
+const APP_V = '2026.12.14.8';
 let BUILD = null;
 const PL = {};
 function plug(n) {
@@ -5052,7 +5088,7 @@ return `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class=
 }
 
 /* ===== easier everyday use: quick line, notification buttons, shortcuts, carry-over, simpler settings, gesture hint, weekly backup, update window ===== */
-const LAD_NEWS = [{"v":"2026.12.14g","d":"14 грудня","items":[["Сторінка зйомки","Натисніть на зйомку, і відкриється її повна сторінка: етапи, оплата, дедлайн, галерея, публікація, нотатки."],["Один блок нагадувань","«Не забути» тепер усередині «Нагадувань»."],["Кнопка «+»","Пропонує, що саме додати: справу, подію, нагадування, думку, посилання, бажання, зйомку, постійну задачу."],["Колір сфери в справах","У фокусі дня кожна перлина й крапка біля назви сфери тепер кольору своєї сфери."],["Зйомки за статусами","Розділи розгортаються: Віддати, В обробці, Відзнято, На публікацію, Заплановано, Заявки, Віддано."],["Етап «Віддати»","Після обробки зйомка переходить у «Віддати», а потім у «Віддано»."],["Публікація","У зйомці можна позначити, чи дозволив клієнт публікувати, і чи вже опубліковано. Без відповіді Лад нагадає спитати."]]},{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
+const LAD_NEWS = [{"v":"2026.12.14h","d":"14 грудня","items":[["Оплати зі сповіщень ПУМБ","У «Фінансах» нова вкладка «Оплати»: Лад сам записує покупки й надходження зі сповіщень ПУМБ і Google Гаманця, без дублів. Потрібна нова версія застосунку й один дозвіл."],["Категорії витрат","Продукти, транспорт, кафе тощо визначаються самі, можна створити свої й запамʼятати для кожного місця."],["Поділитися в Лад","Посилання з будь-якого застосунку через «Поділитися» потрапляє в «Збережене» → «Розібрати»."]]},{"v":"2026.12.14g","d":"14 грудня","items":[["Сторінка зйомки","Натисніть на зйомку, і відкриється її повна сторінка: етапи, оплата, дедлайн, галерея, публікація, нотатки."],["Один блок нагадувань","«Не забути» тепер усередині «Нагадувань»."],["Кнопка «+»","Пропонує, що саме додати: справу, подію, нагадування, думку, посилання, бажання, зйомку, постійну задачу."],["Колір сфери в справах","У фокусі дня кожна перлина й крапка біля назви сфери тепер кольору своєї сфери."],["Зйомки за статусами","Розділи розгортаються: Віддати, В обробці, Відзнято, На публікацію, Заплановано, Заявки, Віддано."],["Етап «Віддати»","Після обробки зйомка переходить у «Віддати», а потім у «Віддано»."],["Публікація","У зйомці можна позначити, чи дозволив клієнт публікувати, і чи вже опубліковано. Без відповіді Лад нагадає спитати."]]},{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
 const APK_URL = 'https://github.com/sapovaldara-dotcom/Lad/releases/latest/download/Lad.apk';
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
@@ -5986,8 +6022,230 @@ A.qState = () => A.chkOpen();
 function addLinks() { document.querySelectorAll('#view .w-cta [data-a="newTask"], #view .w-rb[data-a="newTask"]').forEach((b) => { b.dataset.a = 'quick'; b.setAttribute('aria-label', 'Додати'); }); }
 { const ar2 = afterRender; afterRender = function (fresh) { ar2(fresh); try { addLinks(); } catch (e) {} }; }
 
+KINDS.add('txn');
+/* ===== payments from bank notifications (ПУМБ, Google Гаманець) and «Поділитися» into Лад ===== */
+const BK_PKG = { 'com.fuib.android.spot.online': 'pumb', 'com.google.android.apps.walletnfcrel': 'gpay' };
+const BK_SRC = { pumb: 'ПУМБ', gpay: 'Google Pay', bank: 'банк', hand: 'вручну' };
+const TXCAT = [
+['food', 'Продукти', '#6E8B3D', /SILPO|СІЛЬПО|\bATB\b|\bАТБ\b|NOVUS|\bFORA\b|ФОРА|VARUS|AUCHAN|АШАН|METRO\s*CASH|\bEKO\b|TAVRIA|\bKOLO\b|LOTOK|BILLA|\bSPAR\b|MARKET|МАРКЕТ/i],
+['cafe', 'Кафе й доставка', '#C8742A', /CAFE|КАФЕ|\bKAVA|КАВА|COFFEE|ESPRESSO|\bARO\b|MCDONALD|\bKFC\b|PIZZA|SUSHI|\bBAR\b|RESTAUR|РЕСТОР|GLOVO|BOLT\s*FOOD|PUZATA|ПУЗАТА|DOMINO|BAKERY|ПЕКАР/i],
+['transp', 'Транспорт', '#4A6FA5', /PASTRANS|TRANSPORT|\bMETRO\b|МЕТРО|KYIV\s*DIGITAL|\bUBER\b|\bBOLT\b|UKLON|\bWOG\b|\bOKKO\b|SOCAR|\bUPG\b|\bKLO\b|АЗС|UKRZALIZ|УКРЗАЛІЗ|PARKING|ПАРКУВ|TAXI|ТАКСІ/i],
+['health', 'Здоровʼя й аптека', '#5C8A6E', /APTEKA|АПТЕК|PHARM|ПОДОРОЖНИК|BAZHAEMO|\bANC\b|CLINIC|КЛІНІК|MEDIC|МЕДИЦ|DOBROBUT|ДОБРОБУТ|SYNEVO|СІНЕВО|\bDILA\b|ДІЛА/i],
+['beauty', 'Краса й догляд', '#B5657F', /\bEVA\b|WATSONS|MAKEUP|PROSTOR|ПРОСТОР|SALON|САЛОН|BEAUTY|\bNAIL|BARBER/i],
+['shop', 'Покупки', '#7A5C8A', /ROZETKA|PROM\.UA|TEMU|ALIEXPRESS|EPICENTR|ЕПІЦЕНТР|\bIKEA\b|\bZARA\b|H&M|KASTA|LCWAIKIKI|SINSAY|RESERVED|COMFY|FOXTROT|\bALLO\b|NOVA\s*POSHTA|НОВА\s*ПОШТА|MEEST|UKRPOSHTA/i],
+['home', 'Дім і звʼязок', '#8A7A5C', /KYIVSTAR|КИЇВСТАР|VODAFONE|LIFECELL|VOLIA|KYIVENERGO|YASNO|ЯСНО|ВОДОКАНАЛ|NAFTOGAZ|НАФТОГАЗ|ОСББ|INTERNET|ІНТЕРНЕТ|\bGERC\b|ГЕРЦ/i],
+['subs', 'Підписки', '#5C6B8A', /NETFLIX|SPOTIFY|APPLE\.COM|ITUNES|GOOGLE|YOUTUBE|MEGOGO|SWEET\.TV|CHATGPT|OPENAI|ANTHROPIC|CLAUDE\.AI|ICLOUD|ADOBE|CANVA|NOTION/i],
+['fun', 'Дозвілля', '#A0522D', /CINEMA|КІНО|MULTIPLEX|PLANETA\s*KINO|THEAT|ТЕАТР|CONCERT|KARABAS|TICKET|STEAM|PLAYSTATION/i],
+['cash', 'Готівка й перекази', '#777777', /\bATM\b|БАНКОМАТ|CASH|ГОТІВК|ПЕРЕКАЗ|TRANSFER|P2P/i],
+['other', 'Інше', '#9A9086', null],
+['in', 'Надходження', '#3D7A4A', null]
+];
+const bkNative = () => LOCAL && !!window.Capacitor && !!BUILD && !!BUILD.nb;
+const bkNum = (s) => Number(String(s).replace(/[\s ]/g, '').replace(',', '.')) || 0;
+const bkCur = (s) => (/USD|\$/i.test(s) ? 'USD' : /EUR|€/i.test(s) ? 'EUR' : 'UAH');
+const bkKey = (t) => String(t || '').toLowerCase().replace(/[^\p{L}\d]/gu, '');
+function bkMerchant(s) {
+let m = String(s || '').replace(/\s+/g, ' ').trim();
+m = m.replace(/^(GERC|LIQPAY|WAYFORPAY|FONDY|PORTMONE|IPAY|PLATON|EASYPAY|PAYPRO)\s*\*\s*/i, '');
+m = m.replace(/\s+[A-Z]{2}$/, '').replace(/\s+(KYIV|KIEV|LVIV|ODESA|DNIPRO|KHARKIV|KROPYVNYTSKYI|VINNYTSIA)$/i, '').trim();
+if (m && m === m.toUpperCase() && /[A-ZА-ЯІЇЄ]/.test(m)) m = m.toLowerCase().replace(/(^|[\s\-*.])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+return m.replace(/^\*\s*/, '') || 'Оплата';
+}
+function bkParse(o) {
+const src = BK_PKG[o.pkg] || 'bank', title = String(o.title || '').trim();
+const body = String([o.big, o.lines, o.text].find((x) => x && String(x).trim()) || '');
+if (src === 'gpay') {
+const m = /(\d[\d\s ]*[.,]\d{2}|\d+)\s*(грн|₴|UAH|USD|\$|EUR|€)/i.exec(body); if (!m) return null;
+const card = (/(?:••|\*\*|·{2}|\*)\s?(\d{4})/.exec(body) || [])[1] || '';
+return { at: o.t, amt: bkNum(m[1]), cur: bkCur(m[2]), dir: 'out', title: bkMerchant(title), card, cb: 0, bal: null, src, kind: 'Оплата', raw: title + '\n' + body, nk: o.key || '' };
+}
+if (!/купівл|оплат|списан|зняття|переказ|платіж|покупк|зарахув|поповн|надходж|повернен/i.test(title + ' ' + body.split('\n')[0])) return null;
+const lines = body.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+const am = /(-?\d[\d\s ]*[.,]\d{2})\s*(UAH|USD|EUR|грн|₴|\$|€)/i.exec(lines[0] || body) || /(-?\d[\d\s ]*[.,]\d{2})\s*(UAH|USD|EUR|грн|₴)/i.exec(body);
+if (!am) return null;
+const dir = /зарахув|поповн|надходж|повернен|отриман|переказ на (ваш|вашу)/i.test(title) ? 'in' : 'out';
+const cb = (/Кешбек:?\s*(\d[\d\s ]*[.,]\d{2})/i.exec(body) || [])[1];
+const bal = (/Доступно:?\s*(-?\d[\d\s ]*[.,]\d{2})/i.exec(body) || [])[1];
+const card = (/Картк[аи]:?\s*\*?(\d{4})/i.exec(body) || [])[1] || '';
+const dt = /(\d{2})[-.](\d{2})[-.](\d{4})\s+(\d{2}):(\d{2})/.exec(body);
+const at = dt ? new Date(+dt[3], +dt[2] - 1, +dt[1], +dt[4], +dt[5]).getTime() : o.t;
+const merch = lines.slice(1).find((l) => !/^\d{2}[-.]\d{2}[-.]\d{4}|^Картк|^Доступно|^Кешбек|^Баланс|^Комісія/i.test(l)) || title;
+return { at, amt: Math.abs(bkNum(am[1])), cur: bkCur(am[2]), dir, title: bkMerchant(merch), card, cb: cb ? bkNum(cb) : 0, bal: bal != null ? bkNum(bal) : null, src, kind: title, raw: title + '\n' + body, nk: o.key || '' };
+}
+function bkHash(s) { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h).toString(36); }
+/* one purchase arrives from ПУМБ and from Google Гаманець: same amount, same card, a few minutes apart → one record */
+function bkIngest(p) {
+const L = all('txn');
+const twin = L.find((x) => x.dir === p.dir && Math.abs((x.amt || 0) - p.amt) < 0.005 && Math.abs((x.at || 0) - p.at) <= 5 * 60e3 && (!x.card || !p.card || x.card === p.card) && !String(x.src || '').split('+').includes(p.src) && !(p.nk && (x.nks || []).includes(p.nk)));
+if (twin) {
+const z = Object.assign({}, S[twin.id], { src: twin.src + '+' + p.src, nks: (S[twin.id].nks || []).concat(p.nk ? [p.nk] : []) });
+if (p.src === 'pumb') Object.assign(z, { at: p.at, title: S[twin.id].tEdited ? S[twin.id].title : p.title, cb: p.cb, bal: p.bal, kind: p.kind, card: p.card || z.card, raw: p.raw + '\n—\n' + (z.raw || '') });
+else z.raw = (z.raw || '') + '\n—\n' + p.raw;
+put(twin.id, z); bkBal(p); return 'merged';
+}
+if (p.nk && L.some((x) => (x.nks || []).includes(p.nk))) return 'dup';
+if (!p.nk && L.some((x) => String(x.src || '').split('+').includes(p.src) && x.dir === p.dir && Math.abs((x.amt || 0) - p.amt) < 0.005 && Math.abs((x.at || 0) - p.at) <= 5 * 60e3 && (!x.card || !p.card || x.card === p.card) && (x.bal == null || p.bal == null || Math.abs(x.bal - p.bal) < 0.005))) return 'dup';
+const id = 'tx-' + bkHash(p.src + '|' + (p.nk || Math.round(p.at / 60e3)) + '|' + p.amt + '|' + bkKey(p.title) + '|' + (p.bal == null ? '' : p.bal));
+if (S[id]) return 'dup';
+put(id, Object.assign({ k: 'txn', cat: '', note: '', created: Date.now(), nks: p.nk ? [p.nk] : [] }, p)); bkBal(p);
+return 'new';
+}
+function bkBal(p) { if (p.bal == null) return; const b = S['bank-acct'] || {}; if (b.at && b.at > p.at) return; put('bank-acct', { k: 'set', card: p.card || b.card || '', bal: p.bal, cur: p.cur, at: p.at }); }
+let bnkBusy = false;
+async function bkPull(why) {
+const P = bkNative() && plug('LadNative'); if (!P || bnkBusy || !ready || !setts()) return 0;
+bnkBusy = true; let n = 0, last = null;
+try {
+const r = await P.bankRead(); const items = JSON.parse((r && r.items) || '[]'); let maxT = 0;
+for (const o of items) { maxT = Math.max(maxT, Number(o.t) || 0); const p = bkParse(o); if (p && p.amt > 0) { const res = bkIngest(p); if (res === 'new') { n++; last = p; } } }
+if (items.length) { flushAll(); await P.bankAck({ upTo: maxT }); }
+if (n) { render(true); if (why !== 'boot') toast(n === 1 ? `${last.dir === 'in' ? '+' : '−'}${bkMoney(last.amt, last.cur)} · ${last.title}` : `Нових оплат: ${n}`); }
+} catch (e) {} finally { bnkBusy = false; }
+return n;
+}
+const bkMoney = (n, cur) => { const v = (Math.round(n * 100) / 100).toLocaleString('uk-UA', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); return v + ' ' + (cur === 'USD' ? '$' : cur === 'EUR' ? '€' : '₴'); };
+
+/* categories: built-in, own ones, and «always for this place» rules */
+const txOwn = () => (S['txcats'] && S['txcats'].list) || [];
+const txCats = () => TXCAT.map(([id, n, c]) => ({ id, n, c })).concat(txOwn());
+const txCatById = (id) => txCats().find((c) => c.id === id) || txCats().find((c) => c.id === 'other');
+function txCatOf(x) {
+if (x.dir === 'in' && !x.cat) return 'in';
+if (x.cat) return x.cat;
+const rules = (S['txrules'] && S['txrules'].r) || {}, k = bkKey(x.title);
+if (rules[k]) return rules[k];
+const hay = (x.title || '') + ' ' + (x.raw || '');
+const hit = TXCAT.find(([, , , re]) => re && re.test(hay));
+return hit ? hit[0] : 'other';
+}
+
+/* «Оплати» in the finance area */
+MODS.txns = { n: 'Оплати', d: 'витрати й надходження зі сповіщень банку' };
+function txMonth() { return ui.txm || today().slice(0, 7); }
+function txConnectCard() {
+if (!LOCAL || !window.Capacitor) return '<div class="txcon"><b>Оплати зі сповіщень банку</b><small>Працюють у застосунку на телефоні.</small></div>';
+if (!bkNative()) return `<div class="txcon"><b>Потрібна нова версія застосунку</b><small>Щоб Лад читав сповіщення ПУМБ, один раз встановіть нову версію поверх цієї. Усі дані залишаться.</small><a class="btn fill" href="${APK_URL}">Завантажити Lad.apk</a></div>`;
+if (ui.bkOn === true) return '';
+if (ui.bkOn == null) { const P = plug('LadNative'); Promise.resolve(P.bankStatus()).then((r) => { ui.bkOn = !!(r && r.enabled); if (ui.bkOn) bkPull('connect'); render(true); }).catch(() => {}); return ''; }
+return `<div class="txcon"><b>Підключіть сповіщення ПУМБ</b><small>Лад читатиме лише сповіщення ПУМБ і Google Гаманця, щоб самому записувати оплати. Нічого не надсилається з телефону.</small><ol class="sy-steps"><li><b>Дозволити обмежені налаштування</b><span>Відкриється сторінка Ладу в налаштуваннях: натисніть <b>⋮</b> угорі справа → <b>Дозволити обмежені налаштування</b>. Якщо такого пункту немає, переходьте до кроку 2.</span></li><li><b>Доступ до сповіщень</b><span>Увімкніть <b>Лад: оплати з банку</b>.</span></li></ol><div class="sbtns"><button class="btn" data-a="bkApp">1. Налаштування Ладу</button><button class="btn fill" data-a="bkNotif">2. Доступ до сповіщень</button></div><button class="btn" data-a="bkCheck" style="width:100%;margin-top:8px">Я увімкнула, перевірити</button></div>`;
+}
+MODS.txns.view = (id) => {
+const mk = txMonth(), [y, m] = mk.split('-').map(Number), L = all('txn').filter((x) => !x.hide && dk(new Date(x.at)).startsWith(mk)).sort((a, b) => b.at - a.at);
+const out = L.filter((x) => x.dir === 'out'), inn = L.filter((x) => x.dir === 'in');
+const sOut = out.reduce((s, x) => s + x.amt, 0), sIn = inn.reduce((s, x) => s + x.amt, 0), sCb = L.reduce((s, x) => s + (x.cb || 0), 0);
+const acct = S['bank-acct'], f = ui.txc || '';
+let h = txConnectCard();
+h += `<div class="txnav"><button class="ib" data-a="txMon" data-d="-1" aria-label="Попередній місяць">‹</button><b>${MN[m - 1]} ${y}</b><button class="ib" data-a="txMon" data-d="1" aria-label="Наступний місяць"${mk >= today().slice(0, 7) ? ' disabled' : ''}>›</button></div>`;
+h += `<div class="txsum"><div><span class="k">ВИТРАЧЕНО</span><b>${bkMoney(sOut)}</b></div><div><span class="k">НАДІЙШЛО</span><b class="txin">${bkMoney(sIn)}</b></div>${sCb ? `<div><span class="k">КЕШБЕК</span><b>${bkMoney(sCb)}</b></div>` : ''}</div>`;
+if (acct && acct.bal != null) h += `<p class="txbal">На картці ${acct.card ? '*' + esc(acct.card) : ''}: <b>${bkMoney(acct.bal, acct.cur)}</b> · ${new Date(acct.at).toLocaleString('uk-UA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>`;
+if (out.length) {
+const by = {}; out.forEach((x) => { const c = txCatOf(x); by[c] = (by[c] || 0) + x.amt; });
+const rows = Object.entries(by).sort((a, b) => b[1] - a[1]), mx = rows[0][1];
+h += `<p class="k" style="margin:18px 0 6px">ЗА КАТЕГОРІЯМИ${f ? ' · <button class="txclr" data-a="txCat" data-c="">показати все</button>' : ''}</p><div class="txcats">${rows.map(([c, v]) => { const C = txCatById(c); return `<button class="txcat${f === c ? ' on' : ''}" data-a="txCat" data-c="${esc(c)}" aria-pressed="${f === c}"><span><i style="background:${C.c}"></i>${esc(C.n)}</span><b>${bkMoney(v)}</b><em style="width:${Math.max(4, (v / mx) * 100)}%;background:${C.c}"></em></button>`; }).join('')}</div>`;
+}
+const LL = f ? L.filter((x) => txCatOf(x) === f) : L;
+h += `<div class="mhd" style="margin-top:18px"><span class="k">ОПЛАТИ // ${pad(LL.length)}</span><button class="btn" data-a="txNew">+ Вручну</button></div>`;
+if (!LL.length) h += `<p class="empty">${L.length ? 'У цій категорії оплат немає.' : bkNative() && ui.bkOn ? 'Нові оплати зʼявлятимуться тут самі, щойно ПУМБ пришле сповіщення.' : 'Тут будуть оплати цього місяця.'}</p>`;
+let day = '';
+for (const x of LL) {
+const d = dk(new Date(x.at));
+if (d !== day) { day = d; const dd = parseD(d), tot = LL.filter((z) => dk(new Date(z.at)) === d && z.dir === 'out').reduce((s, z) => s + z.amt, 0); h += `<p class="txday"><span>${d === today() ? 'Сьогодні' : d === addD(today(), -1) ? 'Вчора' : dd.getDate() + ' ' + MG[dd.getMonth()]}</span>${tot ? `<span>−${bkMoney(tot)}</span>` : ''}</p>`; }
+const C = txCatById(txCatOf(x)), tm = new Date(x.at);
+h += `<button class="txr" data-a="txEdit" data-id="${esc(x.id)}"><i style="background:${C.c}"></i><span><b>${esc(x.title)}</b><small>${esc([C.n, pad(tm.getHours()) + ':' + pad(tm.getMinutes()), String(x.src || '').split('+').map((s) => BK_SRC[s] || s).join(' + '), x.cb ? 'кешбек ' + bkMoney(x.cb) : ''].filter(Boolean).join(' · '))}</small></span><b class="${x.dir === 'in' ? 'txin' : ''}">${x.dir === 'in' ? '+' : '−'}${bkMoney(x.amt, x.cur)}</b></button>`;
+}
+return h;
+};
+MODS.txns.dash = (id) => {
+const mk = today().slice(0, 7), out = all('txn').filter((x) => !x.hide && x.dir === 'out' && dk(new Date(x.at)).startsWith(mk)), s = out.reduce((a, x) => a + x.amt, 0);
+const by = {}; out.forEach((x) => { const c = txCatOf(x); by[c] = (by[c] || 0) + x.amt; });
+const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3);
+return `<section class="dc w6"><div class="dh"><div><h3 class="dt">Оплати</h3><span class="k">${MN[parseD(today()).getMonth()].toUpperCase()} · ${out.length} ${pl(out.length, ['ОПЛАТА', 'ОПЛАТИ', 'ОПЛАТ'])}</span></div><button class="btn sm" data-a="areaTab" data-t="m:txns">Усі</button></div><p class="txdash"><b>−${bkMoney(s)}</b></p>${top.map(([c, v]) => { const C = txCatById(c); return `<p class="txdash-r"><span><i style="background:${C.c}"></i>${esc(C.n)}</span><span>${bkMoney(v)}</span></p>`; }).join('')}</section>`;
+};
+A.txMon = (d) => { const [y, m] = txMonth().split('-').map(Number), z = new Date(y, m - 1 + Number(d.d), 1); const k = z.getFullYear() + '-' + pad(z.getMonth() + 1); if (k > today().slice(0, 7)) return; ui.txm = k; ui.txc = ''; render(true); };
+A.txCat = (d) => { ui.txc = ui.txc === d.c ? '' : d.c; render(true); };
+A.bkApp = () => { const P = plug('LadNative'); if (P) P.appSettings().catch(() => toast('Відкрийте Налаштування → Застосунки → Лад')); };
+A.bkNotif = () => { const P = plug('LadNative'); if (P) P.bankSettings().catch(() => toast('Відкрийте Налаштування → Сповіщення → Доступ до сповіщень')); };
+A.bkCheck = async () => { const P = plug('LadNative'); if (!P) return; try { const r = await P.bankStatus(); ui.bkOn = !!(r && r.enabled); toast(ui.bkOn ? 'Підключено ✓ Наступна оплата зʼявиться сама' : 'Ще не ввімкнено'); if (ui.bkOn) bkPull('connect'); render(true); } catch (e) { toast('Не вдалося перевірити'); } };
+function txCatChips(sel) {
+return `<div class="dchips" id="txCatC">${txCats().filter((c) => c.id !== 'in' || ctx.dir === 'in').map((c) => `<button class="pchip txchip${sel === c.id ? ' on' : ''}" data-a="txPick" data-c="${esc(c.id)}" aria-pressed="${sel === c.id}"><i style="background:${c.c}"></i>${esc(c.n)}</button>`).join('')}<button class="pchip" data-a="txNewCat">+ Категорія</button></div>`;
+}
+A.txEdit = (d) => {
+const x = S[d.id]; if (!x) return;
+ctx = { id: d.id, cat: txCatOf(Object.assign({ id: d.id }, x)), dir: x.dir, rule: true };
+const tm = new Date(x.at);
+openSheet(`<h2>${x.dir === 'in' ? '+' : '−'}${bkMoney(x.amt, x.cur)}</h2><p class="obsub" style="margin:2px 0 12px">${tm.toLocaleString('uk-UA', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}${x.card ? ' · картка *' + esc(x.card) : ''} · ${esc(String(x.src || '').split('+').map((s) => BK_SRC[s] || s).join(' + '))}${x.cb ? ' · кешбек ' + bkMoney(x.cb) : ''}</p><label class="field"><span>Назва</span><input class="inp" id="txTitle" value="${esc(x.title)}"></label><span class="k" style="display:block;margin:12px 0 6px">КАТЕГОРІЯ</span>${txCatChips(ctx.cat)}<button class="prow" data-a="txRule" id="txRuleRow"><span class="cbx on" id="txRuleBox">${IC.check}</span><span class="t14">Завжди так для «${esc(x.title)}»</span></button><label class="field"><span>Нотатка</span><input class="inp" id="txNote" value="${esc(x.note || '')}" placeholder="Для чого, з ким"></label>${x.raw ? `<details class="txraw"><summary>Текст сповіщення</summary><pre>${esc(x.raw)}</pre></details>` : ''}<div class="sbtns"><button class="btn" data-a="txDel" data-id="${esc(d.id)}">Видалити</button><button class="btn fill" data-a="txSave">Зберегти</button></div>`);
+};
+A.txPick = (d) => { ctx.cat = d.c; document.querySelectorAll('#txCatC .txchip').forEach((b) => { const on = b.dataset.c === d.c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+A.txRule = () => { ctx.rule = !ctx.rule; const b = document.getElementById('txRuleBox'); if (b) b.classList.toggle('on', ctx.rule); };
+A.txNewCat = () => {
+const box = document.getElementById('txCatC'); if (!box || document.getElementById('txCatNew')) return;
+const w = document.createElement('div'); w.className = 'subadd'; w.innerHTML = '<input class="inp" id="txCatNew" placeholder="Назва категорії" autocomplete="off" data-enter="txCatAdd"><button class="btn" data-a="txCatAdd">Додати</button>';
+box.after(w); document.getElementById('txCatNew').focus();
+};
+A.txCatAdd = () => {
+const n = val('txCatNew').trim(); if (!n) return;
+const PALx = ['#B4532A', '#3E7C8C', '#8C6A3E', '#6A5ACD', '#2F7D5B', '#A23E6B', '#5B6770'], own = txOwn();
+const c = { id: 'c-' + uid().slice(-6), n: n.slice(0, 30), c: PALx[own.length % PALx.length] };
+put('txcats', { k: 'set', list: own.concat(c) });
+ctx.cat = c.id;
+const box = document.getElementById('txCatC'); if (box) box.outerHTML = txCatChips(c.id);
+const w = document.getElementById('txCatNew'); if (w) w.parentElement.remove();
+};
+A.txSave = () => {
+const x = S[ctx.id]; if (!x) return closeSheet();
+const title = val('txTitle').trim() || x.title;
+const z = Object.assign({}, x, { title, cat: ctx.cat, note: val('txNote').trim().slice(0, 300), tEdited: title !== x.title || x.tEdited });
+put(ctx.id, z);
+if (ctx.rule && ctx.cat !== 'in') { const r = Object.assign({}, (S['txrules'] && S['txrules'].r) || {}); r[bkKey(x.title)] = ctx.cat; if (title !== x.title) r[bkKey(title)] = ctx.cat; put('txrules', { k: 'set', r }); }
+closeSheet(); render(true);
+};
+A.txDel = (d) => { closeSheet(); undoBuf = [[d.id, S[d.id]]]; put(d.id, null); toast('Оплату видалено', true); render(true); };
+A.txNew = () => {
+ctx = { id: '', cat: 'other', dir: 'out' };
+openSheet(`<h2>Оплата вручну</h2><div class="seg" id="txDir" style="margin-bottom:10px"><button class="on" data-a="txDir" data-v="out">Витрата</button><button data-a="txDir" data-v="in">Надходження</button></div><div class="inrow2"><label class="field"><span>Сума, ₴</span><input class="inp" id="txAmt" type="number" inputmode="decimal" min="0" step="0.01"></label><label class="field"><span>Дата</span><input class="inp" id="txDate" type="date" value="${today()}"></label></div><label class="field"><span>Що і де</span><input class="inp" id="txTitle" placeholder="Напр.: ринок, овочі"></label><span class="k" style="display:block;margin:12px 0 6px">КАТЕГОРІЯ</span>${txCatChips('other')}<div class="sbtns"><button class="btn" data-a="closeSheet">Скасувати</button><button class="btn fill" data-a="txAdd">Додати</button></div>`);
+};
+A.txDir = (d) => { ctx.dir = d.v; if (d.v === 'in') ctx.cat = 'in'; document.querySelectorAll('#txDir button').forEach((b) => b.classList.toggle('on', b.dataset.v === d.v)); const box = document.getElementById('txCatC'); if (box) box.outerHTML = txCatChips(ctx.cat); };
+A.txAdd = () => {
+const amt = bkNum(val('txAmt')); if (!(amt > 0)) return toast('Вкажіть суму');
+const d = val('txDate') || today(), now = new Date(), at = parseD(d); at.setHours(now.getHours(), now.getMinutes(), 0, 0);
+put('tx-' + uid(), { k: 'txn', at: at.getTime(), amt, cur: 'UAH', dir: ctx.dir, title: val('txTitle').trim() || (ctx.dir === 'in' ? 'Надходження' : 'Витрата'), card: '', cb: 0, bal: null, src: 'hand', kind: '', raw: '', cat: ctx.cat, note: '', created: Date.now() });
+closeSheet(); render(true); toast('Додано');
+};
+
+/* «Поділитися» from another app: a link goes to «Збережене» → «Розібрати», other text to «Вхідні» */
+function shareSave(text, subj) {
+const t = String(text || '').trim(); if (!t) return;
+const um = t.match(/https?:\/\/[^\s<>"']+/i);
+if (um) {
+const url = um[0].replace(/[),.;!?]+$/, ''), rest = t.replace(um[0], '').replace(/\s+/g, ' ').trim();
+if (all('link').some((l) => l.url === url)) { toast('Це посилання вже є в «Збереженому»'); return; }
+put('l-' + uid(), { k: 'link', url: url.slice(0, 2000), title: (subj || rest || domain(url)).slice(0, 200), desc: rest && subj ? rest.slice(0, 2000) : '', folder: 'Розібрати', tags: [], created: Date.now() });
+ui.saved = 'links'; ui.folder = 'Розібрати';
+location.hash = '#saved'; render(true); toast('Збережено в «Розібрати»');
+} else {
+put('x-' + uid(), { k: 'inbox', text: t.slice(0, 1000), created: Date.now() });
+location.hash = '#inbox'; render(true); toast('Записано у вхідні');
+}
+}
+async function shareTake() { const P = bkNative() && plug('LadNative'); if (!P) return; try { const r = await P.shareTake(); if (r && r.text) whenFree(() => shareSave(r.text, r.subject), { cover: true, sheet: true, delay: 200 }); } catch (e) {} }
+
+/* wiring: on start, on return to the app, and the moment a new bank notification lands */
+{ const ns1 = nativeSetup; nativeSetup = function () { ns1(); if (!bkNative()) return; const P = plug('LadNative'); try { P.addListener('bank', () => bkPull('live')); P.addListener('share', () => shareTake()); } catch (e) {} setTimeout(() => { bkPull('boot'); shareTake(); }, 1200); }; }
+{ const ur1 = updResume; updResume = function () { ur1(); setTimeout(() => { bkPull('resume'); shareTake(); }, 600); }; }
+
+/* the finance area gets «Оплати» first */
+function migTx() {
+if (!setts()) return;
+const a = areas().find((x) => modsOf(x).includes('money')) || areas().find((x) => /фінанс/i.test(x.name));
+if (!a || a.migTx) return;
+put(a.id, Object.assign({}, S[a.id], { mods: ['txns'].concat(modsOf(a).filter((m) => m !== 'txns')), migTx: 1 }));
+if (ready) render(true);
+}
+{ let n = 0; const go = () => { if (!ready || !setts()) { if (++n < 600) setTimeout(go, 1000); return; } migTx(); }; setTimeout(go, 700); }
+{ const ps1 = putSeq; putSeq = async function (e) { const r = await ps1(e); setTimeout(migTx, 400); return r; }; }
+
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
-window.__lad = { A, render, sync, syMeta, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
+window.__lad = { A, render, sync, syMeta, bkParse, bkPull, shareSave, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
 boot();
 }
 </script>

@@ -29,6 +29,7 @@ public class LadNotifService extends NotificationListenerService {
             JSONObject o = new JSONObject();
             o.put("pkg", sbn.getPackageName());
             o.put("t", sbn.getPostTime());
+            o.put("key", sbn.getKey() == null ? "" : sbn.getKey());
             o.put("title", s(e.getCharSequence(Notification.EXTRA_TITLE)));
             o.put("text", s(e.getCharSequence(Notification.EXTRA_TEXT)));
             o.put("big", s(e.getCharSequence(Notification.EXTRA_BIG_TEXT)));
