@@ -1290,6 +1290,23 @@ body.locked{overflow:hidden}
 .fm-li{display:flex;justify-content:space-between;gap:10px;margin:8px 0 0;font-size:14px}
 .fm-li span:first-child{display:flex;align-items:center;gap:8px}
 .fm-link{cursor:pointer}
+.dash{max-width:1700px;margin:0 auto;padding:22px 30px 48px;box-sizing:border-box}
+.dash-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:24px;align-items:start;margin-bottom:24px}
+.dash-top.solo{grid-template-columns:minmax(0,1fr)}
+.dash-top>*{margin:0!important;min-width:0}
+.dash-side{display:flex;flex-direction:column;gap:16px}
+.dash-cols{display:grid;gap:24px;align-items:start}
+.dash.n3 .dash-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dash.n2 .dash-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dash-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.dash-col>*{margin-top:0!important;margin-bottom:0!important;margin-left:0!important;margin-right:0!important;max-width:none!important;width:auto!important}
+.dash .dgrp,.dash .sec.moodq{background:color-mix(in srgb,var(--panel,#fff) 62%,transparent);border:1px solid var(--line);border-radius:24px;padding:4px 2px 14px;box-sizing:border-box}
+.dash .dgrp>.sh{padding-top:14px}
+.dash .dgrp>.sec{padding-bottom:0}
+.dash .sec.moodq{padding:16px 18px}
+.dash-side .stc{margin:0!important}
+.dash .w-dune{margin:0!important}
+
 .kb-sw{margin:14px 0 2px}
 .tt-bar select.inp{flex:0 1 220px;height:40px;font-size:14px}
 .kb{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;align-items:flex-start}
@@ -5089,7 +5106,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.15.6';
+const APP_V = '2026.12.15.7';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -7955,6 +7972,41 @@ if (parts.length) b.insertAdjacentHTML('beforeend', `<span class="tt-x">${parts.
 const s = document.getElementById('ttArea'); if (s && !s.dataset.in) s.dataset.in = 'ttArea';
 } catch (e) {}
 }; }
+
+/* ===== компʼютер: «Сьогодні» дашбордом — блоки сіткою на всю ширину, колонки вирівняні за висотою ===== */
+function deskDash() {
+const de = document.documentElement;
+if (!de.classList.contains('desk') || route().name !== 'today') return;
+const g = document.querySelector('#view .tgrid'); if (!g) return;
+const W = document.getElementById('view').clientWidth, n = W >= 1380 ? 3 : W >= 1000 ? 2 : 0;
+if (!n) return;
+const L = g.querySelector(':scope > .tcl'), R = g.querySelector(':scope > .tcr'); if (!L) return;
+const items = [];
+const take = (P) => { if (!P) return; const k = [...P.children]; for (let i = 0; i < k.length; i++) { const c = k[i]; if (c.classList.contains('sh') && k[i + 1] && k[i + 1].classList.contains('sec')) { const w = document.createElement('div'); w.className = 'dgrp'; w.append(c, k[++i]); items.push(w); } else if (c.getBoundingClientRect().height > 2 || c.children.length) items.push(c); } };
+take(L); take(R);
+if (!items.length) return;
+const hero = items.shift();
+const has = (el, s) => el.matches(s) || !!el.querySelector(s);
+const pick = (f) => { const i = items.findIndex(f); return i >= 0 ? items.splice(i, 1)[0] : null; };
+const side = [pick((x) => has(x, '.med-b')), pick((x) => x.matches('.stc')), pick((x) => has(x, '.moodq'))].filter(Boolean);
+const dash = document.createElement('div'); dash.className = 'dash n' + n;
+const top = document.createElement('div'); top.className = 'dash-top' + (side.length ? '' : ' solo');
+top.appendChild(hero);
+if (side.length) { const s = document.createElement('div'); s.className = 'dash-side'; s.append(...side); top.appendChild(s); }
+const cols = Array.from({ length: n }, () => Object.assign(document.createElement('div'), { className: 'dash-col' }));
+const body = Object.assign(document.createElement('div'), { className: 'dash-cols' }); body.append(...cols);
+dash.append(top, body);
+g.replaceWith(dash);
+const focus = pick((x) => has(x, '[data-a="pickFocus"]'));
+if (focus) cols[0].appendChild(focus);
+const order = new Map(items.map((el, i) => [el, i]));
+const hs = items.map((el) => { cols[n - 1].appendChild(el); const h = el.offsetHeight; el.remove(); return [el, h]; });
+const H = cols.map((c) => c.offsetHeight), put2 = cols.map(() => []);
+for (const [el, h] of hs.sort((a, b) => b[1] - a[1])) { let k = 0; for (let i = 1; i < n; i++) if (H[i] < H[k] - 4) k = i; put2[k].push(el); H[k] += h + 18; }
+put2.forEach((L, i) => L.sort((a, b) => order.get(a) - order.get(b)).forEach((el) => cols[i].appendChild(el)));
+}
+{ const ar10 = afterRender; afterRender = function (fresh) { ar10(fresh); try { deskDash(); } catch (e) {} }; }
+{ let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (route().name === 'today' && document.documentElement.classList.contains('desk') && !typing()) render(true); }, 250); }); }
 
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, bkParse, bkPull, shareSave, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
