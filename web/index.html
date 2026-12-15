@@ -1292,6 +1292,83 @@ body.locked{overflow:hidden}
 .fm-li{display:flex;justify-content:space-between;gap:10px;margin:8px 0 0;font-size:14px}
 .fm-li span:first-child{display:flex;align-items:center;gap:8px}
 .fm-link{cursor:pointer}
+.m2g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.m2c{position:relative;display:flex;flex-direction:column;min-height:150px;padding:14px;border-radius:24px;background:var(--card,#fff);color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden;min-width:0}
+.m2k{font-size:13px;color:var(--mute);padding-right:34px;overflow-wrap:anywhere}
+.m2i{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:9px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:radial-gradient(circle at 50% 50%,var(--c) 0 5px,transparent 6px)}
+.m2v{display:flex;align-items:baseline;gap:4px;margin-top:14px}
+.m2v b{font-size:32px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.m2v span{font-size:12px;color:var(--mute)}
+.m2s{margin-top:6px;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);line-height:1.3}
+.m2s2{font-size:11.5px;color:var(--mute);margin-top:2px}
+.m2b{display:flex;align-items:flex-end;gap:3px;height:26px;margin-top:auto;padding-top:10px}
+.m2b i{flex:1;border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent);min-height:3px}
+.m2b i.cur{background:var(--c)}
+.w-vlist{display:flex!important;flex-direction:column;gap:8px!important}
+.w-vt{min-height:0!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px;padding:12px 14px!important;border-radius:20px!important}
+.w-vt .w-sw{order:-1;align-self:center!important;width:30px!important;height:30px!important;flex:none;border-radius:50%!important;background:transparent!important;box-shadow:inset 0 0 0 2px var(--c)}
+.w-vt .w-sw i{display:none}
+.w-vt.on .w-sw{background:var(--c)!important;box-shadow:none}
+.w-vt.on .w-sw::after{content:'';position:absolute;left:10px;top:6px;width:7px;height:13px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.w-vt .w-vtt{flex:1;min-width:0;gap:3px!important}
+.w-vt .w-vtt span{font-size:11.5px}
+.w-vt .w-vtt b{font-size:16px!important;overflow-wrap:anywhere}
+.w-vt.on .w-vtt b{text-decoration:line-through;color:var(--mute)}
+.w-vt .tbg{margin-top:3px}
+.w-vt .w-vmini{left:-50px!important;right:auto!important;width:130px;top:50%;bottom:auto!important;height:130px;transform:translateY(-50%)}
+#sheet.tpv #tH2{display:none}
+.tpv-hero{position:relative;overflow:hidden;margin:8px 0 10px;padding:18px 18px 16px;border-radius:28px;background:var(--card,#fff);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tpv-glow{position:absolute;left:12%;right:12%;bottom:-80px;height:140px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);filter:blur(18px);opacity:.3;pointer-events:none;transition:opacity .5s,bottom .5s}
+.tpv-hero.on .tpv-glow{opacity:.85;bottom:-60px}
+.tpv-top{position:relative;display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.tpv-hero .field{position:relative;margin:0!important}
+.tpv-hero .field>span{display:none}
+.tpv-hero #tTitle{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;height:auto!important;min-height:0!important;font-size:25px!important;font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--ink);border-radius:0!important}
+.tpv-foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.tpv-prog{font-size:13px;color:var(--mute)}
+.tpv-sw{align-self:center!important}
+.tpv-hero.on .tpv-sw{background:var(--acc)}
+.tpv-hero.on .tpv-sw i{left:23px}
+.tpv-hero #tKindSeg{position:relative;margin-top:14px!important;height:38px}
+.tpv-hero #tKindSeg button{font-size:13px!important}
+#sheet.tpv .tmeta{display:block;padding:0!important;margin:0!important;border:0!important;background:none!important}
+.tpv-card{margin:0 0 10px;padding:14px 16px 16px;border-radius:24px;background:var(--card,#fff);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tpv-k{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.tpv-card .field{margin:10px 0 0!important}
+.tpv-card .field>span{font-size:11.5px!important;letter-spacing:.02em}
+.tpv-card .inp{background:color-mix(in srgb,var(--ink) 4.5%,transparent)!important;border:0!important;box-shadow:none!important;border-radius:14px!important}
+.tpv-card textarea.inp{min-height:88px}
+.tpv-card .inrow{margin:0!important}
+.tpv-st .inrow:has(#tStSel){display:none!important}
+.tpv-chips{display:flex;flex-direction:column;gap:4px}
+.tpv-sk{font-size:11.5px;color:var(--mute);margin-top:4px}
+.tpv-ch{display:flex;flex-wrap:wrap;gap:6px}
+.tpv-c{border:0;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;line-height:1.1;background:color-mix(in srgb,var(--c) 13%,transparent);color:color-mix(in srgb,var(--c) 75%,var(--ink));cursor:pointer;font-family:inherit}
+.tpv-c.on{background:var(--c);color:#fff}
+.tpv-card .subs{margin:0!important}
+.tpv-card .prow{margin-top:10px!important}
+[data-a="reOnboard"],[data-a="newsOpen"]{white-space:normal!important;height:auto!important;min-height:44px;line-height:1.2!important;padding-top:8px!important;padding-bottom:8px!important}
+
+.sh.sh2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sh.sh2>.k{margin-right:auto}
+
+.atabs+.apanel{background-image:linear-gradient(to bottom,var(--paper) 0,color-mix(in srgb,var(--paper) 55%,transparent) 34px,transparent 96px)}
+.atabs{position:relative;z-index:1}
+
+.skins{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:6px!important}
+.skin{padding:6px!important;gap:2px!important;min-width:0}
+.skin .skp{height:30px!important;padding:4px!important;margin-bottom:2px!important}
+.skin b{font-size:13px!important;line-height:1.2;overflow-wrap:anywhere}
+.skin>span:not(.skp){font-size:10.5px!important;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.skin .skf{display:none!important}
+.skin.on{box-shadow:inset 0 0 0 2px var(--ink)!important}
+.skin.on b::after{content:' ✓'}
+.wvs{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))!important}
+.wvo{min-width:0}
+.wvo b,.wvo small{overflow-wrap:anywhere}
+.wv-mini{display:flex;justify-content:center;align-items:center;height:56px;overflow:hidden}
+.wv-mini .mini{transform:scale(.72);transform-origin:center}
+
 .tt-bar{gap:8px 10px}
 .tt-bar .seg.mseg{flex:1 1 230px;min-width:0}
 .tt-tools{display:flex;gap:8px;margin-left:auto}
@@ -2547,7 +2624,7 @@ const CMP = { week: 'ДО МИН. ТИЖНЯ', month: 'ДО МИН. МІСЯЦЯ
 const PN = { week: 'Тиждень', month: 'Місяць', quarter: 'Квартал', year: 'Рік' };
 
 function viewAreas() {
-const st = setts() || {}, p = ui.period || st.period || 'week', view = st.view || 'wheel';
+const st = setts() || {}, p = ui.period || st.period || 'week', wvg = String(wviewOf(skin()) || ''), view = (/^g:/.test(wvg) ? wvg.slice(2) : st.view) || 'wheel';
 const L = areas(), cur = periodDef(p, 0), prv = periodDef(p, -1);
 const sc = scoresFor(cur.pred), ps = scoresFor(prv.pred);
 const avg = avgOf(sc, L), pavg = avgOf(ps, L);
@@ -4346,7 +4423,7 @@ A.setSkin = (d) => { put('settings', Object.assign({}, setts(), { skin: d.s }));
 A.setMode = (d) => { put('settings', Object.assign({}, setts(), { mode: d.m })); applyTheme(); render(true); };
 function settingsThemes() {
 const sk = skin(), md = (setts() || {}).mode || 'system';
-return `${profileSettings()}<p class="k" style="margin-top:20px">ОБКЛАДИНКА РАНКУ</p><div class="seg"><button class="${(setts() || {}).cover !== false ? 'on' : ''}" data-a="setCover" data-v="on">Показувати</button><button class="${(setts() || {}).cover === false ? 'on' : ''}" data-a="setCover" data-v="off">Не показувати</button></div><p class="k" style="margin-top:20px">ТЕМА</p><button class="btn fill" data-a="cmpOn" style="margin:4px 0 10px">Гортати теми на головному екрані</button><div class="skins">${Object.entries(SKINS).map(([k, v]) => `<button class="skin${k === sk ? ' on' : ''}" data-a="setSkin" data-s="${k}" aria-pressed="${k === sk}"><span class="skp" style="background:${v.sw[0]}">${v.sw.slice(1).map((c) => `<i style="background:${c}"></i>`).join('')}</span><b style="font-family:${v.ff || 'inherit'}">${esc(v.n)}</b><span>${esc(v.d)}</span><small class="skf">${esc(v.f || '')}</small></button>`).join('')}</div><span class="k" style="display:block;margin:12px 0 4px">ДЕНЬ І НІЧ</span><div class="seg">${MODES.map(([k, n]) => `<button class="${md === k ? 'on' : ''}" data-a="setMode" data-m="${k}" aria-pressed="${md === k}">${n}</button>`).join('')}</div>${md === 'auto' ? '<p class="m11" style="color:var(--mute);margin:6px 0 0;white-space:normal">ДЕНЬ З 7:00 ДО 20:00, ДАЛІ НІЧ</p>' : ''}`;
+return `${profileSettings()}<p class="k" style="margin-top:20px">ОБКЛАДИНКА РАНКУ</p><div class="seg"><button class="${(setts() || {}).cover !== false ? 'on' : ''}" data-a="setCover" data-v="on">Показувати</button><button class="${(setts() || {}).cover === false ? 'on' : ''}" data-a="setCover" data-v="off">Не показувати</button></div><p class="k" style="margin-top:20px">ТЕМА · ЗАРАЗ «${esc((SKINS[sk] || {}).n || '')}»</p><button class="btn fill" data-a="cmpOn" style="margin:4px 0 10px">Гортати теми на головному екрані</button><div class="skins">${Object.entries(SKINS).map(([k, v]) => `<button class="skin${k === sk ? ' on' : ''}" data-a="setSkin" data-s="${k}" aria-pressed="${k === sk}"><span class="skp" style="background:${v.sw[0]}">${v.sw.slice(1).map((c) => `<i style="background:${c}"></i>`).join('')}</span><b style="font-family:${v.ff || 'inherit'}">${esc(v.n)}</b><span>${esc(v.d)}</span><small class="skf">${esc(v.f || '')}</small></button>`).join('')}</div><span class="k" style="display:block;margin:12px 0 4px">ДЕНЬ І НІЧ</span><div class="seg">${MODES.map(([k, n]) => `<button class="${md === k ? 'on' : ''}" data-a="setMode" data-m="${k}" aria-pressed="${md === k}">${n}</button>`).join('')}</div>${md === 'auto' ? '<p class="m11" style="color:var(--mute);margin:6px 0 0;white-space:normal">ДЕНЬ З 7:00 ДО 20:00, ДАЛІ НІЧ</p>' : ''}`;
 }
 /* hero decoration per skin (behind the date and the companion) */
 
@@ -4543,7 +4620,7 @@ return `<svg viewBox="0 0 150 180" class="gsvg g-${mood}" aria-hidden="true"><de
 /* --- vognyk: quiet cards and a living light --- */
 function vognykToday(D) {
 const pct = Math.round(D.ratio * 100), c = (GLOWC[D.md.mood] || GLOWC.calm)[1], wd = WD[D.d.getDay()].toLowerCase();
-let h = `${topbar()}<section class="w-vg"><div class="w-vcard"><span class="w-vtop">лад • сьогодні • ${wd}</span><h1 class="w-vh">${D.d.getDate()} ${MG[D.d.getMonth()]}</h1><div class="w-vmeta"><span>колір <i style="background:${c}"></i></span><span>яскравість: <span data-cnt="${pct}">${pct}</span>%</span><button data-a="pickFocus">фокус</button></div></div>
+let h = `${topbar()}<section class="w-vg"><div class="w-vcard"><span class="w-vtop">лад • сьогодні • ${wd}</span><h1 class="w-vh">${D.d.getDate()} ${MG[D.d.getMonth()]}</h1><div class="w-vmeta"><span>колір <i style="background:${c}"></i></span><span>зроблено: <span data-cnt="${pct}">${pct}</span>%</span><button data-a="pickFocus">фокус</button></div></div>
 <div class="w-vfield w-m-${D.md.mood}" style="--p:${D.ratio.toFixed(2)}">${D.comp === 'glow' || D.comp === 'none' ? `<span class="w-vcomp">${glowSVG(D.md.mood, 'gw', D.comp === 'none')}</span>` : `<i class="w-vbg"></i><span class="w-vcomp alt">${compSVG(D.comp, D.md.mood, 'gw')}</span>`}<i class="w-grainx"></i><span class="w-vname">${esc(D.nm.toLowerCase())} ${esc(D.moodW)}</span></div></section>${dayBanners()}
 <div class="sh"><span class="k">сценарії дня • ${D.doneF} з ${D.focus.length}</span><button class="btn" data-a="pickFocus">+ додати</button></div><div class="w-vlist">`;
 h += D.focus.length ? D.focus.map((x, i) => `<div class="w-vt${x.done ? ' on' : ''}${fxc(x)}" style="--c:${aColor(x.area)}"><i class="w-vmini"></i><button class="w-vtt" data-a="editTask" data-id="${esc(x.id)}"><span>${esc(areaName(x).toLowerCase())} • етап ${i + 1}</span><b>${esc(x.title)}</b></button><button class="w-sw" role="switch" aria-checked="${!!x.done}" data-a="toggle" data-id="${esc(x.id)}" aria-label="${esc(x.title)}: ${x.done ? 'повернути в роботу' : 'позначити виконаним'}"><i></i></button></div>`).join('') : '<p class="w-none">оберіть 1–3 справи: кожна стане маленьким світлом, яке вмикається, коли справу зроблено.</p>';
@@ -4553,7 +4630,7 @@ return worldTail(h + remSec(D), D);
 WTODAY.vognyk = vognykToday; WORLDS.push('vognyk');
 var _wa3 = worldAreas2;
 worldAreas2 = function (rows, avg, p) {
-if (skin() === 'vognyk') return `<div class="w-vareas">${rows.map((r) => `<a class="w-va" href="#area-${esc(r.a.id)}" style="--c:${r.c};--v:${(0.25 + 0.75 * (r.s / 10)).toFixed(2)}"><div class="w-vcard"><span class="w-vtop">сфера • ${esc(areaMeta(r.a.id).toLowerCase())}</span><b class="w-vah">${esc(r.a.name.toLowerCase())}</b><div class="w-vmeta"><span>колір <i style="background:${r.c}"></i></span><span>яскравість: ${r.s ? Math.round(r.s * 10) + '%' : '—'}</span><span class="w-ved">відкрити</span></div></div><i class="w-vafield"></i></a>`).join('')}</div>`;
+if (skin() === 'vognyk') return `<div class="w-vareas">${rows.map((r) => `<a class="w-va" href="#area-${esc(r.a.id)}" style="--c:${r.c};--v:${(0.25 + 0.75 * (r.s / 10)).toFixed(2)}"><div class="w-vcard"><span class="w-vtop">сфера • ${esc(areaMeta(r.a.id).toLowerCase())}</span><b class="w-vah">${esc(r.a.name.toLowerCase())}</b><div class="w-vmeta"><span>колір <i style="background:${r.c}"></i></span><span>оцінка: ${r.s ? Math.round(r.s * 10) + '%' : '—'}</span><span class="w-ved">відкрити</span></div></div><i class="w-vafield"></i></a>`).join('')}</div>`;
 return _wa3(rows, avg, p);
 };
 
@@ -4631,7 +4708,7 @@ dawn: [['stages', 'Етапи', 'Картки з прогресом'], ['horizon
 dune: [['tiles', 'Плитки', 'Матові скляні плитки'], ['suns', 'Сонця', 'Кулі кольору сфер: розмір показує оцінку'], ['pearls', 'Намисто', 'Перлини на нитці']],
 studio: [['bento', 'Бенто', 'Картки з міні-графіками'], ['table', 'Таблиця', 'Оцінка, зміна, справи, цілі, звички'], ['rings', 'Кільця', 'Кільця активності для кожної сфери']]
 };
-const wviewOf = (sk) => { const L = WVIEWS[sk]; if (!L) return ''; const v = ((setts() || {}).wv || {})[sk]; return L.some((x) => x[0] === v) ? v : L[0][0]; };
+const wviewOf = (sk) => { const L = WVIEWS[sk]; if (!L) return ''; const v = ((setts() || {}).wv || {})[sk]; return L.some((x) => x[0] === v) || /^(x:\w+:\w+|g:\w+)$/.test(v || '') ? v : L[0][0]; };
 A.setWView = (d) => { const st = setts() || {}, wv = Object.assign({}, st.wv || {}); wv[skin()] = d.v; put('settings', Object.assign({}, st, { wv })); render(true); };
 function viewThumb(sk, v) {
 const C = ['#E0642B', '#6A4FB0', '#3E6FD8', '#5D6A4A', '#C8742A'];
@@ -4674,7 +4751,7 @@ rows.forEach((r, j) => { const a = -Math.PI / 2 + (j * 2 * Math.PI) / n, d = 30 
 return `<div class="w-orbw">${svg}</svg></div>`;
 }
 if (sk === 'vognyk' && v === 'rays') return `<div class="w-rays">${rows.map((r) => `<a href="${href(r)}" style="--c:${r.c};--v:${(r.s / 10).toFixed(2)}"><span>${esc(r.a.name.toLowerCase())}</span><i></i><b>${r.s ? Math.round(r.s * 10) + '%' : '—'}</b></a>`).join('')}</div>`;
-if (sk === 'vognyk' && v === 'list') return `<div class="w-vlst">${rows.map((r) => `<a href="${href(r)}" style="--c:${r.c};--v:${(0.3 + 0.7 * r.s / 10).toFixed(2)}"><i></i><b>${esc(r.a.name.toLowerCase())}</b><span>яскравість: ${r.s ? Math.round(r.s * 10) + '%' : '—'}</span></a>`).join('')}</div>`;
+if (sk === 'vognyk' && v === 'list') return `<div class="w-vlst">${rows.map((r) => `<a href="${href(r)}" style="--c:${r.c};--v:${(0.3 + 0.7 * r.s / 10).toFixed(2)}"><i></i><b>${esc(r.a.name.toLowerCase())}</b><span>оцінка: ${r.s ? Math.round(r.s * 10) + '%' : '—'}</span></a>`).join('')}</div>`;
 if (sk === 'dawn' && v === 'horizon') {
 const n = rows.length, W = 340, H = 250, base = 150;
 let svg = `<svg class="w-hz" viewBox="0 0 ${W} ${H}" role="img" aria-label="Горизонт сфер"><defs>${rows.map((r, j) => `<radialGradient id="hzs${j}" cx="40%" cy="35%"><stop offset="0" style="stop-color:color-mix(in srgb,${r.c} 35%,#fff)"/><stop offset="1" stop-color="${r.c}"/></radialGradient>`).join('')}</defs><line x1="0" y1="${base}" x2="${W}" y2="${base}" class="w-hzl"/>`;
@@ -5215,7 +5292,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.15.10';
+const APP_V = '2026.12.15.11';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -5406,7 +5483,7 @@ return `<p class="k" style="margin-top:20px">ЗАСТОСУНОК</p><div class=
 }
 
 /* ===== easier everyday use: quick line, notification buttons, shortcuts, carry-over, simpler settings, gesture hint, weekly backup, update window ===== */
-const LAD_NEWS = [{"v":"2026.12.15e","d":"15 грудня","items":[["Кілька людей на справу","У справі й у таблиці можна вибрати кількох людей, від кого питання або кому надіслати. Кнопка «+ Інше імʼя» додає нову людину. Групування «Люди» показує справу під кожною з них."],["Компактні «Усі справи»","Пошук і фільтри сховані за круглими кнопками, нова справа додається одним рядком."],["Фокус","Нову справу у фокус можна додати швидко або «З налаштуваннями»: статус, пріоритет, дедлайн, люди, час."],["Оновлення самі","Лад оновлюється сам: при відкритті або коли ви виходите з нього. Кнопка «Оновити» тепер угорі налаштувань."]]},{"v":"2026.12.15d","d":"15 грудня","items":[["Календар на компʼютері","Натисніть на день — він відкриється нижче. Справу можна перетягнути на інший день: дата, дедлайн і нагадування зсунуться разом. Справи на кілька днів — кольоровою смугою, дедлайни — позначкою ⚑."],["Колір у календарі","Над календарем можна вибрати, за чим фарбувати справи: за сферами, пріоритетом або статусом. Поруч підказка, що означає кожен колір."],["Фокус","Справа, додана у фокус, тепер показує, в яку сферу вона пішла, а вибір сфери запамʼятовується на наступний раз."],["Швидке додавання","Текст без дати тепер стає справою (без дати, її видно в «Усіх справах»), а не думкою у «Вхідних». Для думки є плитка «Думка» або кнопка «У вхідні»."],["Справи: менеджер і фільтри","У таблиці справ зʼявилась колонка «Менеджер»: від кого питання або кому надіслати. Можна групувати «За менеджером». Над таблицею й дошкою є фільтри: пошук, статус, пріоритет, дедлайн, менеджер."],["Прострочені справи","На сторінці сфери натисніть на «Прострочено», «Заплановано» чи «Без дати» в картці «Справи», і відкриється список цих справ. Прострочені тепер рахуються і за пропущеним дедлайном."]]},{"v":"2026.12.15c","d":"15 грудня","items":[["Дошка справ","«Усі справи» і «Таблиця» в сферах: перемикач «Таблиця · Дошка». На дошці колонки за статусами, картки перетягуються (на телефоні затисніть картку на мить)."],["Нотатки й звʼязки","У справі є «Нотатки» і «Повʼязані справи». На дошці 🔗 підсвічує повʼязані, а в таблиці нотатка й звʼязки видно під назвою."]]},{"v":"2026.12.15b","d":"15 грудня","items":[["Усі справи таблицею","Натисніть «Фокус» на головному: відкриється сторінка з усіма справами. Статус і пріоритет — випадаючими меню, а справа відкривається окремою сторінкою."]]},{"v":"2026.12.15a","d":"15 грудня","items":[["Статус, пріоритет, дедлайн","У кожної справи: В роботі, Чекаю, На перевірці, Відкладено; пріоритет від «Терміново» до «Низький»; дедлайн. Видно під назвою справи, а дедлайни на 3 дні вперед — у «Нагадуваннях»."],["Таблиця справ","Карʼєра → Таблиця: усі справи стовпцями, групування за статусом чи пріоритетом, сортування, «Усі сфери». Статус, пріоритет і дедлайн міняються просто в таблиці. Таблицю можна додати й до інших сфер: Змінити → Блоки сфери."]]},{"v":"2026.12.14o","d":"14 грудня","items":[["Капітал","Фінанси → Капітал: усі гроші разом. Картки ПУМБ самі, а готівку в будь-якій валюті, інші банки, депозити, ОВДП, акції й крипту додаєте ви. Курси НБУ й ціни оновлюються самі, підсумок у гривнях і доларах, частка кожної валюти і як росте з місяця в місяць."]]},{"v":"2026.12.14n","d":"14 грудня","items":[["Сімейний бюджет","Фінанси → Сімʼя: спільні з чоловіком витрати й надходження через окреме приватне сховище. Для нього є окремий застосунок «Лад · Гроші»."],["Бюджет, звіти, цілі, борги","Ліміти на категорії і скільки ще можна витратити до кінця місяця, звіт місяця з порівнянням, спільні накопичення, хто кому винен."],["Перекази між вами","Не рахуються ні витратою, ні доходом. Можна й самій позначити оплату категорією «Переказ у сімʼї»."]]},{"v":"2026.12.14m","d":"14 грудня","items":[["Надходження","Гроші, які тобі надсилають на картку, записуються як надходження, навіть якщо в сповіщенні ПУМБ написано просто «Переказ»: Лад дивиться, що «Доступно» збільшилось."]]},{"v":"2026.12.14l","d":"14 грудня","items":[["Ліки на головному","Блок «Ліки й вітаміни» тепер видно на «Сьогодні» весь день: прийняте з галочкою (можна зняти, якщо натиснула випадково), а коли все прийнято, видно, що далі й о котрій."]]},{"v":"2026.12.14k","d":"14 грудня","items":[["Відколи пʼєш","У картці ліків нове поле «Почала пити»: Лад рахує, який сьогодні день і тиждень прийому, і показує це у вкладці та на головному екрані."]]},{"v":"2026.12.14j","d":"14 грудня","items":[["Ліки й вітаміни","«Здоровʼя, рух» → нова вкладка: що й коли приймати, нагадування з кнопкою «Прийняла», скільки лишилось і коли купити. Неприйняте видно на головному екрані."],["Дохід","У «Карʼєрі» вкладка «Дохід», у «Фінансах» зведення всього доходу за джерелами."],["Гроші зі зйомок","Коли позначите зйомку оплаченою, Лад спитає: на картку чи готівкою. З картки він сам знайде зарахування ПУМБ і підпише назвою зйомки, без дублів."]]},{"v":"2026.12.14i","d":"14 грудня","items":[["Сон: з якої до якої","У «Самопочутті» вкажіть, коли заснули й прокинулися, і Лад порахує години."],["Попередні дні","Стрілки ‹ › і календар: можна подивитися й заповнити будь-який минулий день."],["Баланс картки","У «Оплатах» вкажіть, скільки на картці, і Лад рахуватиме далі сам. Сповіщення ПУМБ із «Доступно» звіряють баланс із банком."],["Заплановані платежі","«Фінанси» → «Платежі»: підписки й рахунки щомісяця (можна кілька чисел), кожні N тижнів, щороку чи один раз. У день оплати вони на головному екрані, нагадування приходить заздалегідь."],["Оплачено само","Якщо ПУМБ надішле оплату на ту саму суму, платіж позначиться оплаченим."]]},{"v":"2026.12.14h","d":"14 грудня","items":[["Оплати зі сповіщень ПУМБ","У «Фінансах» нова вкладка «Оплати»: Лад сам записує покупки й надходження зі сповіщень ПУМБ і Google Гаманця, без дублів. Потрібна нова версія застосунку й один дозвіл."],["Категорії витрат","Продукти, транспорт, кафе тощо визначаються самі, можна створити свої й запамʼятати для кожного місця."],["Поділитися в Лад","Посилання з будь-якого застосунку через «Поділитися» потрапляє в «Збережене» → «Розібрати»."]]},{"v":"2026.12.14g","d":"14 грудня","items":[["Сторінка зйомки","Натисніть на зйомку, і відкриється її повна сторінка: етапи, оплата, дедлайн, галерея, публікація, нотатки."],["Один блок нагадувань","«Не забути» тепер усередині «Нагадувань»."],["Кнопка «+»","Пропонує, що саме додати: справу, подію, нагадування, думку, посилання, бажання, зйомку, постійну задачу."],["Колір сфери в справах","У фокусі дня кожна перлина й крапка біля назви сфери тепер кольору своєї сфери."],["Зйомки за статусами","Розділи розгортаються: Віддати, В обробці, Відзнято, На публікацію, Заплановано, Заявки, Віддано."],["Етап «Віддати»","Після обробки зйомка переходить у «Віддати», а потім у «Віддано»."],["Публікація","У зйомці можна позначити, чи дозволив клієнт публікувати, і чи вже опубліковано. Без відповіді Лад нагадає спитати."]]},{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
+const LAD_NEWS = [{"v":"2026.12.15f","d":"15 грудня","items":[["Вогник: справи рядками","Сценарії дня тепер рядки-кнопки: кружечок ліворуч означає «виконано». Поруч з «+ додати» є «усі справи», яка відкриває таблицю."],["Сторінка справи","У «Вогнику» справа відкривається світлою карткою зверху, а решта розкладена по картках: стан, хто, кроки, нотатки, коли. Статус і пріоритет вибираються кнопками."],["Вигляди сфер","У будь-якій темі можна вибрати вигляди з інших тем, класичне «Колесо» чи нові «Віконця», схожі на картки в огляді сфери. Налаштування → Вигляд сфер."],["Теми","У налаштуваннях видно, яка тема стоїть зараз, а віконця тем стали меншими. На головному замість «яскравість» тепер «зроблено»."]]},{"v":"2026.12.15e","d":"15 грудня","items":[["Кілька людей на справу","У справі й у таблиці можна вибрати кількох людей, від кого питання або кому надіслати. Кнопка «+ Інше імʼя» додає нову людину. Групування «Люди» показує справу під кожною з них."],["Компактні «Усі справи»","Пошук і фільтри сховані за круглими кнопками, нова справа додається одним рядком."],["Фокус","Нову справу у фокус можна додати швидко або «З налаштуваннями»: статус, пріоритет, дедлайн, люди, час."],["Оновлення самі","Лад оновлюється сам: при відкритті або коли ви виходите з нього. Кнопка «Оновити» тепер угорі налаштувань."]]},{"v":"2026.12.15d","d":"15 грудня","items":[["Календар на компʼютері","Натисніть на день — він відкриється нижче. Справу можна перетягнути на інший день: дата, дедлайн і нагадування зсунуться разом. Справи на кілька днів — кольоровою смугою, дедлайни — позначкою ⚑."],["Колір у календарі","Над календарем можна вибрати, за чим фарбувати справи: за сферами, пріоритетом або статусом. Поруч підказка, що означає кожен колір."],["Фокус","Справа, додана у фокус, тепер показує, в яку сферу вона пішла, а вибір сфери запамʼятовується на наступний раз."],["Швидке додавання","Текст без дати тепер стає справою (без дати, її видно в «Усіх справах»), а не думкою у «Вхідних». Для думки є плитка «Думка» або кнопка «У вхідні»."],["Справи: менеджер і фільтри","У таблиці справ зʼявилась колонка «Менеджер»: від кого питання або кому надіслати. Можна групувати «За менеджером». Над таблицею й дошкою є фільтри: пошук, статус, пріоритет, дедлайн, менеджер."],["Прострочені справи","На сторінці сфери натисніть на «Прострочено», «Заплановано» чи «Без дати» в картці «Справи», і відкриється список цих справ. Прострочені тепер рахуються і за пропущеним дедлайном."]]},{"v":"2026.12.15c","d":"15 грудня","items":[["Дошка справ","«Усі справи» і «Таблиця» в сферах: перемикач «Таблиця · Дошка». На дошці колонки за статусами, картки перетягуються (на телефоні затисніть картку на мить)."],["Нотатки й звʼязки","У справі є «Нотатки» і «Повʼязані справи». На дошці 🔗 підсвічує повʼязані, а в таблиці нотатка й звʼязки видно під назвою."]]},{"v":"2026.12.15b","d":"15 грудня","items":[["Усі справи таблицею","Натисніть «Фокус» на головному: відкриється сторінка з усіма справами. Статус і пріоритет — випадаючими меню, а справа відкривається окремою сторінкою."]]},{"v":"2026.12.15a","d":"15 грудня","items":[["Статус, пріоритет, дедлайн","У кожної справи: В роботі, Чекаю, На перевірці, Відкладено; пріоритет від «Терміново» до «Низький»; дедлайн. Видно під назвою справи, а дедлайни на 3 дні вперед — у «Нагадуваннях»."],["Таблиця справ","Карʼєра → Таблиця: усі справи стовпцями, групування за статусом чи пріоритетом, сортування, «Усі сфери». Статус, пріоритет і дедлайн міняються просто в таблиці. Таблицю можна додати й до інших сфер: Змінити → Блоки сфери."]]},{"v":"2026.12.14o","d":"14 грудня","items":[["Капітал","Фінанси → Капітал: усі гроші разом. Картки ПУМБ самі, а готівку в будь-якій валюті, інші банки, депозити, ОВДП, акції й крипту додаєте ви. Курси НБУ й ціни оновлюються самі, підсумок у гривнях і доларах, частка кожної валюти і як росте з місяця в місяць."]]},{"v":"2026.12.14n","d":"14 грудня","items":[["Сімейний бюджет","Фінанси → Сімʼя: спільні з чоловіком витрати й надходження через окреме приватне сховище. Для нього є окремий застосунок «Лад · Гроші»."],["Бюджет, звіти, цілі, борги","Ліміти на категорії і скільки ще можна витратити до кінця місяця, звіт місяця з порівнянням, спільні накопичення, хто кому винен."],["Перекази між вами","Не рахуються ні витратою, ні доходом. Можна й самій позначити оплату категорією «Переказ у сімʼї»."]]},{"v":"2026.12.14m","d":"14 грудня","items":[["Надходження","Гроші, які тобі надсилають на картку, записуються як надходження, навіть якщо в сповіщенні ПУМБ написано просто «Переказ»: Лад дивиться, що «Доступно» збільшилось."]]},{"v":"2026.12.14l","d":"14 грудня","items":[["Ліки на головному","Блок «Ліки й вітаміни» тепер видно на «Сьогодні» весь день: прийняте з галочкою (можна зняти, якщо натиснула випадково), а коли все прийнято, видно, що далі й о котрій."]]},{"v":"2026.12.14k","d":"14 грудня","items":[["Відколи пʼєш","У картці ліків нове поле «Почала пити»: Лад рахує, який сьогодні день і тиждень прийому, і показує це у вкладці та на головному екрані."]]},{"v":"2026.12.14j","d":"14 грудня","items":[["Ліки й вітаміни","«Здоровʼя, рух» → нова вкладка: що й коли приймати, нагадування з кнопкою «Прийняла», скільки лишилось і коли купити. Неприйняте видно на головному екрані."],["Дохід","У «Карʼєрі» вкладка «Дохід», у «Фінансах» зведення всього доходу за джерелами."],["Гроші зі зйомок","Коли позначите зйомку оплаченою, Лад спитає: на картку чи готівкою. З картки він сам знайде зарахування ПУМБ і підпише назвою зйомки, без дублів."]]},{"v":"2026.12.14i","d":"14 грудня","items":[["Сон: з якої до якої","У «Самопочутті» вкажіть, коли заснули й прокинулися, і Лад порахує години."],["Попередні дні","Стрілки ‹ › і календар: можна подивитися й заповнити будь-який минулий день."],["Баланс картки","У «Оплатах» вкажіть, скільки на картці, і Лад рахуватиме далі сам. Сповіщення ПУМБ із «Доступно» звіряють баланс із банком."],["Заплановані платежі","«Фінанси» → «Платежі»: підписки й рахунки щомісяця (можна кілька чисел), кожні N тижнів, щороку чи один раз. У день оплати вони на головному екрані, нагадування приходить заздалегідь."],["Оплачено само","Якщо ПУМБ надішле оплату на ту саму суму, платіж позначиться оплаченим."]]},{"v":"2026.12.14h","d":"14 грудня","items":[["Оплати зі сповіщень ПУМБ","У «Фінансах» нова вкладка «Оплати»: Лад сам записує покупки й надходження зі сповіщень ПУМБ і Google Гаманця, без дублів. Потрібна нова версія застосунку й один дозвіл."],["Категорії витрат","Продукти, транспорт, кафе тощо визначаються самі, можна створити свої й запамʼятати для кожного місця."],["Поділитися в Лад","Посилання з будь-якого застосунку через «Поділитися» потрапляє в «Збережене» → «Розібрати»."]]},{"v":"2026.12.14g","d":"14 грудня","items":[["Сторінка зйомки","Натисніть на зйомку, і відкриється її повна сторінка: етапи, оплата, дедлайн, галерея, публікація, нотатки."],["Один блок нагадувань","«Не забути» тепер усередині «Нагадувань»."],["Кнопка «+»","Пропонує, що саме додати: справу, подію, нагадування, думку, посилання, бажання, зйомку, постійну задачу."],["Колір сфери в справах","У фокусі дня кожна перлина й крапка біля назви сфери тепер кольору своєї сфери."],["Зйомки за статусами","Розділи розгортаються: Віддати, В обробці, Відзнято, На публікацію, Заплановано, Заявки, Віддано."],["Етап «Віддати»","Після обробки зйомка переходить у «Віддати», а потім у «Віддано»."],["Публікація","У зйомці можна позначити, чи дозволив клієнт публікувати, і чи вже опубліковано. Без відповіді Лад нагадає спитати."]]},{"v":"2026.12.14f","d":"14 грудня","items":[["Постійні задачі","У сфері «Кар'єра, бізнес» нова вкладка «Постійні»: щодня, по буднях, щотижня у вибрані дні (наприклад, щопонеділка), щомісяця або кожні N днів. У робочий час вони стоять першими на «Сьогодні»."],["Робочий графік","Пн–Пт, 08:00–17:00. Змінити можна у вкладці «Постійні»."],["Пункти задачі","У будь-якій справі можна розписати, з чого вона складається, і відмічати пункти по одному."],["Вкладки сфери","У «Змінити» → «Вкладки» можна прибрати зайві. У «Кар'єрі» «Звички» вже прибрано."]]},{"v":"2026.12.14d","d":"14 грудня","items":[["Синхронізація з компʼютером","Налаштування → Синхронізація: телефон і компʼютер бачать ті самі справи через ваше приватне сховище на GitHub."]]},{"v":"2026.12.14c","d":"14 грудня","items":[["Відсоток дня","Тепер підписаний як «виконано за день». Коли справ немає, Лад підкаже: можливо, щось забули записати?"]]},{"v":"2026.12.14b","d":"14 грудня","items":[["Кулі сфер у кольорі сфер","У «Дюні» і «Світанку» кожна сфера на загальному екрані тепер свого кольору, як і всередині."],["Вкладки сфери","Підписи «Огляд», «Книги», «Справи» стоять рівно по центру."]]},{"v":"2026.12.14","d":"14 грудня","items":[["Додавання одним рядком","Натисніть + і пишіть як думаєте: «завтра 15:00 зйомка #фото». Лад сам поставить дату, час і сферу, а знак ! додасть справу у фокус."],["Кнопки у сповіщеннях","«Готово» і «Відкласти на годину» прямо в нагадуванні, для оплат — «Оплачено»."],["Незроблене за один дотик","Якщо щось лишилось з минулих днів, зранку зʼявиться рядок «На сьогодні»."],["Простіші налаштування","Головне зверху, решта згорнута в розділи нижче."],["Автокопія щотижня","Лад сам зберігає копію в «Документи/Lad». Раз на місяць нагадає надіслати її в хмару."],["Ярлики на іконці","Довге натискання на іконку: «Нова справа», «Як я сьогодні», «Таймер читання»."],["Вікно оновлень","Коли зʼявиться нова версія, Лад покаже, що в ній, і оновиться одним дотиком."]]}]; //END-NEWS
 const APK_URL = 'https://github.com/sapovaldara-dotcom/Lad/releases/latest/download/Lad.apk';
 const MONEY_APK = 'https://github.com/sapovaldara-dotcom/Lad/releases/download/money-latest/LadGroshi.apk';
 const apkUrl = () => (FIN() ? MONEY_APK : APK_URL);
@@ -8441,6 +8518,108 @@ return `<div class="upd-top"><div class="upd-t"><b>Версія ${esc(APP_V)}${B
 }
 A.updReload = () => { flushAll(); setTimeout(() => location.reload(), 300); };
 { const vs0 = viewSettings; viewSettings = function (a) { const h = vs0(a), H = '<h1 class="h1" style="margin-top:10px">Налаштування</h1>'; return h.includes(H) ? h.replace(H, H + updTop()) : h; }; }
+
+/* ===== sphere views: every theme can use the views of the other themes and the classic ones ===== */
+{ const wa0 = worldAreas; worldAreas = function (rows, avg, p) {
+const v = wviewOf(skin()) || '';
+if (/^g:/.test(v)) return '';
+const m = /^x:(\w+):(\w+)$/.exec(v);
+if (m && SKINS[m[1]] && WVIEWS[m[1]]) {
+const st = setts(), ob = ui.ob, wv0 = st && st.wv;
+ui.ob = Object.assign({}, ob || {}, { skin: m[1] }); if (st) st.wv = Object.assign({}, wv0 || {}, { [m[1]]: m[2] });
+try { return `<div class="xview">${wa0(rows, avg, p)}</div>`; } finally { ui.ob = ob; if (st) st.wv = wv0; }
+}
+return wa0(rows, avg, p);
+}; }
+{ const wp0 = wviewPicker; wviewPicker = function () {
+const h = wp0(); if (!h) return h;
+const sk = skin(), cur = wviewOf(sk);
+const G = VIEWS.map(([k, n]) => ['g:' + k, n, 'класика', `<span class="wv-mini">${miniView(k)}</span>`]);
+const X = Object.entries(WVIEWS).filter(([s]) => s !== sk && SKINS[s]).flatMap(([s, L]) => L.map(([k, n]) => ['x:' + s + ':' + k, n, 'з теми «' + SKINS[s].n + '»', viewThumb(s, k)]));
+return h + `<p class="k" style="margin-top:14px">ЩЕ ВИГЛЯДИ ДЛЯ ЦІЄЇ ТЕМИ</p><div class="wvs">${G.concat(X).map(([k, n, src, th]) => `<button class="wvo${k === cur ? ' on' : ''}" data-a="setWView" data-v="${k}" aria-pressed="${k === cur}">${th}<b>${esc(n)}</b><small>${esc(src)}</small></button>`).join('')}</div>`;
+}; }
+
+/* today: «усі справи» next to the focus add button opens the all-tasks table */
+{ const ar13 = afterRender; afterRender = function (fresh) {
+ar13(fresh);
+try {
+if (route().name !== 'today') return;
+document.querySelectorAll('#view .sh [data-a="pickFocus"]').forEach((b) => {
+const sh = b.closest('.sh'); if (!sh || sh.querySelector('[data-a="openTasks"]')) return;
+const x = document.createElement('button'); x.className = b.className + ' sh-all'; x.dataset.a = 'openTasks';
+const low = b.textContent === b.textContent.toLowerCase(); x.textContent = low ? 'усі справи' : 'Усі справи';
+sh.classList.add('sh2'); b.before(x);
+});
+} catch (e) {}
+}; }
+
+/* ===== spheres view «Віконця»: small cards like the sphere overview ===== */
+function areasMini(rows, avg, p) {
+const hist = []; for (let i = 7; i >= 0; i--) hist.push(scoresFor(periodDef(p, -i).pred));
+const prv = hist[6] || {};
+return `<div class="m2g">${rows.map((r) => {
+const id = r.a.id, open = all('task').filter((x) => x.area === id && !x.done).length, goals = all('goal').filter((g) => g.area === id && !g.done).length;
+const ps = prv[id], dlt = r.s && ps ? r.s - ps : null;
+const bars = hist.map((h, i) => { const v = h[id] || 0; return `<i style="height:${v ? Math.max(8, v * 10) : 6}%"${i === 7 ? ' class="cur"' : ''}></i>`; }).join('');
+return `<a class="m2c" href="#area-${esc(id)}" style="--c:${r.c}"><span class="m2k">${esc(r.a.name.toLowerCase())}</span><i class="m2i" aria-hidden="true"></i><span class="m2v"><b>${r.s ? fmtS(r.s) : '—'}</b><span>/10</span></span><span class="m2s">${dlt == null ? (open ? open + ' ' + pl(open, ['справа', 'справи', 'справ']) : 'ще не оцінено') : (dlt > 0.05 ? '▲ ' : dlt < -0.05 ? '▼ ' : '= ') + fmt1(Math.abs(dlt)) + ' ' + (CMP[p] || '').toLowerCase()}</span><span class="m2s2">${open} ${pl(open, ['справа', 'справи', 'справ'])}${goals ? ' · ' + goals + ' ' + pl(goals, ['ціль', 'цілі', 'цілей']) : ''}</span><span class="m2b" aria-hidden="true">${bars}</span></a>`;
+}).join('')}</div>`;
+}
+{ const wa1 = worldAreas; worldAreas = function (rows, avg, p) { if (wviewOf(skin()) === 'g:mini' && rows.length) return areasMini(rows, avg, p); return wa1(rows, avg, p); }; }
+{ const wp1 = wviewPicker; wviewPicker = function () {
+const h = wp1(); if (!h) return h; const cur = wviewOf(skin());
+const th = '<svg viewBox="0 0 64 44" aria-hidden="true"><rect width="64" height="44" rx="6" fill="var(--card,#fff)"/>' + [[4, 4], [33, 4], [4, 24], [33, 24]].map(([x, y], i) => `<rect x="${x}" y="${y}" width="27" height="16" rx="4" fill="${['#E0642B', '#3E6FD8', '#5D6A4A', '#C8742A'][i]}" opacity=".22"/><rect x="${x + 3}" y="${y + 3}" width="9" height="5" rx="1.5" fill="currentColor" opacity=".7"/><rect x="${x + 3}" y="${y + 11}" width="21" height="2" rx="1" fill="currentColor" opacity=".3"/>`).join('') + '</svg>';
+const btn = `<button class="wvo${cur === 'g:mini' ? ' on' : ''}" data-a="setWView" data-v="g:mini" aria-pressed="${cur === 'g:mini'}">${th}<b>Віконця</b><small>як картки в огляді сфери</small></button>`;
+const k = 'ЩЕ ВИГЛЯДИ ДЛЯ ЦІЄЇ ТЕМИ</p><div class="wvs">';
+return h.includes(k) ? h.replace(k, k + btn) : h;
+}; }
+/* ===== task page in the Вогник theme: a lit card on top, the rest in soft cards ===== */
+function tpvDecorate(id) {
+const sh = document.getElementById('sheet'); if (!sh || skin() !== 'vognyk' || !document.getElementById('tTitle') || sh.classList.contains('tpv')) return;
+const q = (s) => sh.querySelector(s), box = (s) => { const e = q(s); return e ? e.closest('.inrow,.field') : null; }, x = id && S[id];
+sh.classList.add('tpv');
+const card = (k, nodes, cls) => { nodes = nodes.filter(Boolean); if (!nodes.length) return null; const c = document.createElement('section'); c.className = 'tpv-card' + (cls ? ' ' + cls : ''); c.innerHTML = `<span class="tpv-k">${k}</span>`; nodes.forEach((n) => c.appendChild(n)); return c; };
+const kindL = (KT[ctx.kind] || KT.task)[1].toLowerCase(), aN = (areaOf((x && x.area) || val('tArea')) || {}).name || 'без сфери';
+const hero = document.createElement('section'); hero.className = 'tpv-hero' + (x && x.done ? ' on' : '');
+hero.style.setProperty('--c', aColor((x && x.area) || val('tArea') || ''));
+hero.innerHTML = `<i class="tpv-glow" aria-hidden="true"></i><span class="tpv-top">${esc(aN.toLowerCase())} • ${esc(kindL)}</span>`;
+const tf = box('#tTitle'); if (tf) hero.appendChild(tf);
+if (x) {
+const L = Array.isArray(x.subs) ? x.subs : [], n = L.filter((s) => s.d).length, pc = x.done ? 100 : L.length ? Math.round((n / L.length) * 100) : 0;
+const bits = []; if (L.length) bits.push(pc + '% · ' + n + '/' + L.length); if (x.due && !x.done) bits.push('до ' + dueTxt(x.due).replace(/^до\s*/, ''));
+hero.insertAdjacentHTML('beforeend', `<div class="tpv-foot"><span class="tpv-prog">${esc(bits.join(' · ')) || (x.done ? 'зроблено' : 'ще не зроблено')}</span><button type="button" class="w-sw tpv-sw" role="switch" aria-checked="${!!x.done}" aria-label="Виконано" data-a="tpvDone" data-id="${esc(id)}"><i></i></button></div>`);
+}
+const seg = q('#tKindSeg'); if (seg) hero.appendChild(seg);
+const top = q('.tp-top'); if (top) top.after(hero); else sh.prepend(hero);
+let after = hero;
+const meta = q('#tMeta');
+if (meta) {
+const st = q('#tStSel'), pr = q('#tPrSel'), stRow = st && st.closest('.inrow');
+const chips = (f, L, cur) => `<div class="tpv-ch" role="group" aria-label="${f === 'st' ? 'Статус' : 'Пріоритет'}">${L.map(([k, nm, c]) => `<button type="button" class="tpv-c${k === cur ? ' on' : ''}" data-a="tpvSet" data-f="${f}" data-v="${esc(k)}" style="--c:${c}" aria-pressed="${k === cur}">${esc(nm)}</button>`).join('')}</div>`;
+const chipBox = document.createElement('div'); chipBox.className = 'tpv-chips';
+chipBox.innerHTML = (st ? `<span class="tpv-sk">статус</span>${chips('st', TST, st.value)}` : '') + (pr ? `<span class="tpv-sk">пріоритет</span>${chips('pr', TPR, pr.value)}` : '');
+const cSt = card('стан', [chipBox, stRow, box('#tDue')], 'tpv-st');
+const cWho = card('хто', [q('.tmgr')]);
+const cSteps = card('кроки', [q('.subs')]);
+const lk = q('#tLinks'); const cNote = card('нотатки', [box('#tNote'), lk && lk.closest('.field')]);
+[cSt, cWho, cSteps, cNote].forEach((c) => c && meta.appendChild(c));
+after.after(meta); after = meta;
+}
+const df = q('#tDate'), cWhen = card('коли', [df && df.closest('.inrow'), q('#tUntilF'), q('#tEndF'), box('#tRem'), q('#tRemF'), box('#tRep'), q('#tFocusRow')]);
+if (cWhen) { after.after(cWhen); after = cWhen; }
+const cWhere = card('сфера і ціль', [box('#tArea'), box('#tGoal')]);
+if (cWhere) { after.after(cWhere); after = cWhere; }
+}
+A.tpvSet = (d) => {
+const s = document.getElementById(d.f === 'st' ? 'tStSel' : 'tPrSel'); if (!s) return;
+s.value = d.v; s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true }));
+document.querySelectorAll(`#sheet .tpv-c[data-f="${d.f}"]`).forEach((b) => { const on = b.dataset.v === d.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+};
+A.tpvDone = (d) => {
+A.toggle({ id: d.id }); const x = S[d.id], on = !!(x && x.done);
+const sw = document.querySelector('#sheet .tpv-sw'); if (sw) sw.setAttribute('aria-checked', on);
+const h = document.querySelector('#sheet .tpv-hero'); if (h) h.classList.toggle('on', on);
+};
+{ const stv = sheetTask; sheetTask = function (id, pre) { const r = stv.apply(this, arguments); queueMicrotask(() => { try { tpvDecorate(id); } catch (e) {} }); return r; }; }
 
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, bkParse, bkPull, shareSave, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
