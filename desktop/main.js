@@ -1,5 +1,5 @@
 // Лад для Windows: the same web app in its own window, data kept on this computer, code updated from GitHub.
-const { app, BrowserWindow, protocol, net, shell, Menu } = require('electron');
+const { app, BrowserWindow, protocol, net, shell, Menu, Tray, ipcMain, globalShortcut, nativeImage } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -12,7 +12,7 @@ app.setAppUserModelId('ua.lad.desktop');
 
 const userWeb = () => path.join(app.getPath('userData'), 'web');
 const bundled = path.join(__dirname, 'web');
-let win = null, pending = false, lastCheck = 0;
+let win = null, pending = false, lastCheck = 0, mini = null, tray = null, widgetJson = '{}', miniPin = true;
 
 function servedIndex() {
   const u = path.join(userWeb(), 'index.html');
@@ -54,11 +54,12 @@ function createWindow() {
     width: b.width || 1400, height: b.height || 900, x: b.x, y: b.y, minWidth: 360, minHeight: 520,
     title: 'Лад', backgroundColor: '#F1EADF', autoHideMenuBar: true, show: false,
     icon: path.join(__dirname, 'icon.png'),
-    webPreferences: { contextIsolation: true, sandbox: true, spellcheck: true }
+    webPreferences: { contextIsolation: true, sandbox: true, spellcheck: true, preload: path.join(__dirname, 'preload.js') }
   });
   if (b.max) win.maximize();
   win.once('ready-to-show', () => win.show());
   win.on('close', saveBounds);
+  win.on('closed', () => { win = null; if (mini && !mini.isDestroyed()) mini.destroy(); });
   win.on('blur', () => { if (pending) { pending = false; win.reload(); } });
   win.on('focus', () => { if (Date.now() - lastCheck > 10 * 60000) laterCheck(); });
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:|^mailto:|^tel:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
@@ -73,11 +74,65 @@ function createWindow() {
   if (process.env.LAD_SMOKE) smoke();
 }
 
+/* mini window «Сьогодні»: a small always-on-top card fed by the main window */
+function miniSettings() { try { return JSON.parse(fs.readFileSync(path.join(app.getPath('userData'), 'mini.json'), 'utf8')); } catch (e) { return {}; } }
+function miniSave(extra) { try { const b = mini ? mini.getBounds() : {}; fs.writeFileSync(path.join(app.getPath('userData'), 'mini.json'), JSON.stringify(Object.assign(miniSettings(), b, { pin: miniPin }, extra || {}))); } catch (e) {} }
+function miniSend() { if (!mini) return; mini.webContents.executeJavaScript(`window.postMessage({ lad: 'data', json: ${JSON.stringify(widgetJson)} }, '*'); window.postMessage({ lad: 'pin', on: ${miniPin} }, '*');`).catch(() => {}); }
+function miniToggle(force) {
+  if (mini && !mini.isDestroyed()) { if (force === true || !mini.isVisible()) { mini.show(); mini.focus(); } else mini.hide(); miniSave({ open: mini.isVisible() }); return; }
+  if (force === false) return;
+  const st = miniSettings(); miniPin = st.pin !== false;
+  const { screen } = require('electron'); const wa = screen.getPrimaryDisplay().workArea;
+  mini = new BrowserWindow({ width: st.width || 320, height: st.height || 440, x: st.x != null ? st.x : wa.x + wa.width - 340, y: st.y != null ? st.y : wa.y + 20, minWidth: 240, minHeight: 260,
+    frame: false, resizable: true, skipTaskbar: true, alwaysOnTop: miniPin, title: 'Лад · Сьогодні', backgroundColor: '#F7F1EA', show: false,
+    icon: path.join(__dirname, 'icon.png'), webPreferences: { contextIsolation: true, sandbox: true } });
+  mini.loadFile(path.join(__dirname, 'mini.html'));
+  mini.once('ready-to-show', () => { mini.show(); miniSend(); });
+  mini.webContents.on('did-finish-load', miniSend);
+  mini.on('page-title-updated', (e, t) => {
+    e.preventDefault();
+    if (t.startsWith('lad-go:')) { const url = t.slice(7).replace(/#\d+$/, ''); if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); win.webContents.send('lad-open', url); } }
+    else if (t.startsWith('lad-hide')) { mini.hide(); miniSave({ open: false }); }
+    else if (t.startsWith('lad-pin')) { miniPin = !miniPin; mini.setAlwaysOnTop(miniPin); miniSend(); miniSave(); }
+  });
+  mini.on('moved', () => miniSave()); mini.on('resized', () => miniSave());
+  mini.on('closed', () => { mini = null; });
+  miniSave({ open: true });
+  trayMenu();
+}
+function trayMenu() {
+  if (!tray) return;
+  tray.setContextMenu(Menu.buildFromTemplate([
+    { label: 'Відкрити Лад', click: () => { if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } } },
+    { label: 'Міні-вікно «Сьогодні»  (Ctrl+Shift+L)', click: () => miniToggle() },
+    { label: 'Нова справа', click: () => { if (win) { win.show(); win.focus(); win.webContents.send('lad-open', 'lad://add'); } } },
+    { type: 'separator' },
+    { label: 'Вийти', click: () => app.quit() }
+  ]));
+}
+function setupTray() {
+  try {
+    tray = new Tray(nativeImage.createFromPath(path.join(__dirname, 'icon.png')).resize({ width: 16, height: 16 }));
+    tray.setToolTip('Лад'); tray.on('click', () => miniToggle()); trayMenu();
+  } catch (e) {}
+  try { globalShortcut.register('CommandOrControl+Shift+L', () => miniToggle()); } catch (e) {}
+  ipcMain.on('lad-widget', (_e, json) => { if (typeof json === 'string' && json.length < 20000) { widgetJson = json; miniSend(); } });
+  if (miniSettings().open) setTimeout(() => miniToggle(true), 1500);
+}
+
 function smoke() {
   const out = process.env.LAD_SMOKE, done = (s) => { try { fs.writeFileSync(out, s); } catch (e) {} app.exit(0); };
   setTimeout(() => done('timeout'), 60000);
   win.webContents.once('did-finish-load', () => setTimeout(async () => {
-    try { done(await win.webContents.executeJavaScript("JSON.stringify({ ok: !!(window.__lad && document.getElementById('view')), href: location.href, title: document.title, len: document.documentElement.outerHTML.length })")); }
+    try {
+      const main = JSON.parse(await win.webContents.executeJavaScript("JSON.stringify({ ok: !!(window.__lad && document.getElementById('view')), desk: !!window.ladDesk, href: location.href, title: document.title, len: document.documentElement.outerHTML.length })"));
+      ipcMain.on('lad-widget', (_e, json) => { if (typeof json === 'string') { widgetJson = json; miniSend(); } });
+      await win.webContents.executeJavaScript("window.__lad && window.__lad.render && window.__lad.render(true)");
+      miniToggle(true);
+      await new Promise((r) => setTimeout(r, 3500));
+      main.mini = mini ? await mini.webContents.executeJavaScript("document.getElementById('date').textContent + ' | ' + document.getElementById('sub').textContent") : 'no mini';
+      done(JSON.stringify(main));
+    }
     catch (e) { done('error ' + e.message); }
   }, 4000));
 }
@@ -98,7 +153,9 @@ else {
     });
     if (!process.env.LAD_SMOKE) await Promise.race([checkUpdate(), new Promise((r) => setTimeout(r, 4000))]);
     createWindow();
+    if (!process.env.LAD_SMOKE) setupTray();
     setInterval(laterCheck, 30 * 60000);
   });
   app.on('window-all-closed', () => app.quit());
+  app.on('will-quit', () => { try { globalShortcut.unregisterAll(); } catch (e) {} });
 }

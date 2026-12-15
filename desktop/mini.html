@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Лад · Сьогодні</title>
+<style>
+:root{color-scheme:light dark;--bg:#F7F1EA;--ink:#2A201B;--mute:#8A7F74;--line:rgba(42,32,27,.12);--acc:#C8742A}
+@media (prefers-color-scheme:dark){:root{--bg:#211C18;--ink:#F1EADF;--mute:#A89C90;--line:rgba(241,234,223,.12)}}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.35 'Segoe UI',system-ui,sans-serif;-webkit-user-select:none;user-select:none;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 12px 6px 16px;-webkit-app-region:drag}
+.bar b{font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{-webkit-app-region:no-drag;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--mute);font-size:15px;cursor:pointer}
+.bar button:hover{background:var(--line);color:var(--ink)}.bar .pin.on{color:var(--acc)}
+.sub{padding:0 16px 8px;color:var(--mute);font-size:12px}
+.prog{height:5px;margin:0 16px 10px;border-radius:3px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+h3{margin:10px 16px 4px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+ul{list-style:none;margin:0;padding:0 8px}li{display:flex;gap:10px;align-items:baseline;padding:7px 8px;border-radius:10px;cursor:pointer}
+li:hover{background:var(--line)}li .m{flex:none;width:18px;color:var(--acc)}li .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+li.done .t{color:var(--mute);text-decoration:line-through}li .w{flex:none;font-size:12px;color:var(--mute)}
+.empty{padding:4px 16px;color:var(--mute);font-size:12.5px}
+.foot{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px;background:linear-gradient(transparent,var(--bg) 35%)}
+.foot button{flex:1;height:36px;border-radius:18px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13px 'Segoe UI',system-ui,sans-serif;cursor:pointer}
+.foot button.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{position:absolute;top:86px;bottom:56px;left:0;right:0;overflow-y:auto}
+</style></head><body>
+<div class="bar"><b id="date">Сьогодні</b><button class="pin" id="pin" title="Поверх усіх вікон">📌</button><button id="close" title="Сховати">✕</button></div>
+<div class="sub" id="sub">Відкрийте «Лад», щоб завантажити справи</div>
+<div class="prog"><i id="pr"></i></div>
+<div class="scroll"><h3>Фокус</h3><ul id="focus"></ul><h3>Найближче</h3><ul id="next"></ul></div>
+<div class="foot"><button id="open">Відкрити Лад</button><button class="fill" id="add">+ Справа</button></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function show(s) {
+  let d = {}; try { d = JSON.parse(s || '{}'); } catch (e) {}
+  const now = new Date(), key = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  const fresh = d.d === key;
+  $('date').textContent = fresh ? d.date : 'Сьогодні';
+  $('sub').textContent = !fresh ? 'Відкрийте «Лад», щоб оновити' : d.total ? 'фокус · зроблено ' + d.done + ' з ' + d.total : 'Фокус порожній';
+  $('pr').style.width = fresh && d.total ? Math.round(d.done / d.total * 100) + '%' : '0';
+  const F = fresh ? d.focus || [] : [], N = fresh ? d.next || [] : [];
+  $('focus').innerHTML = F.length ? F.map((x) => `<li class="${x.done ? 'done' : ''}" data-id="${esc(x.id)}"><span class="m">${x.done ? '✓' : '○'}</span><span class="t">${esc(x.t)}</span></li>`).join('') : '<p class="empty">Оберіть фокус у «Ладі»</p>';
+  $('next').innerHTML = N.length ? N.map((x) => `<li data-id="${esc(x.id)}"><span class="w">${esc(x.tm)}</span><span class="t">${esc(x.t)}</span></li>`).join('') : '<p class="empty">На сьогодні й завтра нічого</p>';
+}
+window.addEventListener('message', (e) => { if (e.data && e.data.lad) { if (e.data.lad === 'data') show(e.data.json); if (e.data.lad === 'pin') $('pin').classList.toggle('on', !!e.data.on); } });
+const go = (u) => { document.title = 'lad-go:' + u + '#' + Date.now(); };
+document.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) go(li.dataset.id ? 'lad://task/' + encodeURIComponent(li.dataset.id) : 'lad://today'); });
+$('open').onclick = () => go('lad://today'); $('add').onclick = () => go('lad://add');
+$('close').onclick = () => { document.title = 'lad-hide#' + Date.now(); };
+$('pin').onclick = () => { document.title = 'lad-pin#' + Date.now(); };
+show('{}');
+</script></body></html>

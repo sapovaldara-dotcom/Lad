@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lw_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/lad_widget_bg" android:padding="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/lw_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Сьогодні" android:textColor="#FF2A201B" android:textSize="16sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+            <TextView android:id="@+id/lw_sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textColor="#FF8A7F74" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+        <TextView android:id="@+id/lw_add" android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/lad_widget_plus" android:gravity="center" android:text="+" android:textColor="#FFF7F1EA" android:textSize="20sp" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="8dp" android:layout_marginBottom="4dp" android:background="#1F2A201B" />
+    <TextView android:id="@+id/lw_r0" style="@style/LadWidgetRow" />
+    <TextView android:id="@+id/lw_r1" style="@style/LadWidgetRow" />
+    <TextView android:id="@+id/lw_r2" style="@style/LadWidgetRow" />
+    <TextView android:id="@+id/lw_r3" style="@style/LadWidgetRow" />
+    <TextView android:id="@+id/lw_r4" style="@style/LadWidgetRow" />
+    <TextView android:id="@+id/lw_r5" style="@style/LadWidgetRow" />
+</LinearLayout>

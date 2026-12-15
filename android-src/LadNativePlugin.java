@@ -70,6 +70,12 @@ public class LadNativePlugin extends Plugin {
     }
 
     @PluginMethod
+    public void widgetSet(PluginCall call) {
+        try { LadWidgets.save(getContext(), call.getString("data", "{}")); call.resolve(); }
+        catch (Exception e) { call.reject("widget"); }
+    }
+
+    @PluginMethod
     public void shareTake(PluginCall call) {
         JSObject r = new JSObject();
         if (shareText != null) { r.put("text", shareText); r.put("subject", shareSubject == null ? "" : shareSubject); }

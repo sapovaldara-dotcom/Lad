@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lad_w_today">Фокус дня і скільки вже зроблено</string>
+    <string name="lad_w_next">Події, нагадування й дедлайни на сьогодні й завтра</string>
+    <string name="lad_w_add">Одна кнопка: нова справа</string>
+    <style name="LadWidgetRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
+        <item name="android:textColor">#FF2A201B</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:visibility">gone</item>
+    </style>
+</resources>

@@ -93,6 +93,12 @@ jobs:
               share = '\n            <intent-filter>\n                <action android:name="android.intent.action.SEND" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <data android:mimeType="text/plain" />\n            </intent-filter>\n        '
               s = s.replace('</activity>', share + '</activity>', 1)
           assert 'LadNotifService' in s and (money or 'android.intent.action.SEND' in s), 'manifest patch failed'
+          if 'LadTodayWidget' not in s and not money:
+              rc = ''
+              for cls, lab, info in [('LadTodayWidget', 'Лад · Сьогодні', 'lad_widget_today_info'), ('LadNextWidget', 'Лад · Найближче', 'lad_widget_next_info'), ('LadAddWidget', 'Лад · Нова справа', 'lad_widget_add_info')]:
+                  rc += '\n        <receiver android:name=".' + cls + '" android:label="' + lab + '" android:exported="false">\n            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/' + info + '" />\n        </receiver>\n'
+              s = s.replace('</application>', rc + '    </application>', 1)
+          assert money or 'LadTodayWidget' in s, 'widgets not added'
           if 'android.app.shortcuts' not in s and not money:
               s = s.replace('</activity>', '    <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />\n        </activity>', 1)
           assert money or 'android.app.shortcuts' in s, 'shortcuts meta-data not added'
