@@ -1308,6 +1308,15 @@ body.locked{overflow:hidden}
 .dash .w-dune{margin:0!important}
 
 .kb-sw{margin:14px 0 2px}
+.kb-card{position:relative}
+.kb-card.clip-a{border-bottom-left-radius:5px;border-bottom-right-radius:5px}
+.kb-card.clip-a+.kb-card{border-top-left-radius:5px;border-top-right-radius:5px}
+.kb-card.clip-a{margin-bottom:-3px}
+.kb-card.clip-a::after{content:'📎';position:absolute;left:50%;bottom:-17px;transform:translateX(-50%) rotate(-35deg);font-size:18px;line-height:1;z-index:2;background:var(--card,#fff);border-radius:50%;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.kb-card.kb-clip{outline:2px dashed #E8590C;outline-offset:2px;background:color-mix(in srgb,#E8590C 8%,var(--card,#fff))}
+.kb-card.kb-clip::before{content:'📎 Скріпити';position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:#E8590C;border-radius:999px;padding:3px 8px;z-index:3}
+.kb-lk{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 .tt-bar select.inp{flex:0 1 220px;height:40px;font-size:14px}
 .kb{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;align-items:flex-start}
 .kb-col{flex:0 0 min(78vw,280px);scroll-snap-align:start;background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:140px;transition:background .15s,box-shadow .15s}
@@ -5106,7 +5115,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.15.7';
+const APP_V = '2026.12.15.8';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -7656,7 +7665,7 @@ return o.length ? `<span class="tbg">${o.join('')}</span>` : '';
 ar7(fresh);
 try {
 document.querySelectorAll('#view [data-a="editTask"][data-id]').forEach((b) => {
-if (b.querySelector('.tbg') || b.closest('.tt') || b.hasAttribute('data-nb')) return;
+if (b.querySelector('.tbg') || b.closest('.tt') || b.classList.contains('kb-card') || b.hasAttribute('data-nb')) return;
 const h = tBadges(S[b.dataset.id]); if (h) b.insertAdjacentHTML('beforeend', h);
 });
 } catch (e) {}
@@ -7813,13 +7822,13 @@ const notePrev = (s, n) => { const t = String(s || '').replace(/\s+/g, ' ').trim
 function tLinksHTML() {
 const L = (ctx.links || []).filter((id) => S[id]);
 const pool = all('task').filter((x) => (x.kind || 'task') === 'task' && !x.done && x.id !== ctx.id && !L.includes(x.id)).sort((a, b) => a.title.localeCompare(b.title, 'uk'));
-return `${L.length ? `<div class="tl-list">${L.map((id) => `<span class="tl-chip"><i class="fm-dot" style="background:${tStDef(tSt(S[id]))[2]}"></i>${esc(notePrev(S[id].title, 40))}<button data-a="tLinkDel" data-id="${esc(id)}" aria-label="Відвʼязати">×</button></span>`).join('')}</div>` : ''}<select class="inp" id="tLinkAdd" data-in="tLinkAdd"><option value="">+ Повʼязати зі справою…</option>${pool.map((x) => `<option value="${esc(x.id)}">${esc(notePrev(x.title, 60))}</option>`).join('')}</select>`;
+return `${L.length ? `<div class="tl-list">${L.map((id) => `<span class="tl-chip"><i class="fm-dot" style="background:${tStDef(tSt(S[id]))[2]}"></i>${esc(notePrev(S[id].title, 40))}<button data-a="tLinkDel" data-id="${esc(id)}" aria-label="Відкріпити">×</button></span>`).join('')}</div>` : ''}<select class="inp" id="tLinkAdd" data-in="tLinkAdd"><option value="">+ Скріпити зі справою…</option>${pool.map((x) => `<option value="${esc(x.id)}">${esc(notePrev(x.title, 60))}</option>`).join('')}</select>`;
 }
 { const st2 = sheetTask; sheetTask = function (id, pre) {
 st2(id, pre);
 const x = id && S[id] ? S[id] : null, m = document.getElementById('tMeta'); if (!m) return;
 ctx.links = taskLinks(x).slice(); ctx.links0 = ctx.links.slice();
-m.insertAdjacentHTML('beforeend', `<label class="field"><span>Нотатки</span><textarea class="inp tnote" id="tNote" rows="4" maxlength="4000" placeholder="Деталі, посилання, домовленості, що вже зроблено">${esc(x && x.note || '')}</textarea></label><div class="field"><span>Повʼязані справи</span><div id="tLinks">${tLinksHTML()}</div></div>`);
+m.insertAdjacentHTML('beforeend', `<label class="field"><span>Нотатки</span><textarea class="inp tnote" id="tNote" rows="4" maxlength="4000" placeholder="Деталі, посилання, домовленості, що вже зроблено">${esc(x && x.note || '')}</textarea></label><div class="field"><span>📎 Скріплені справи</span><div id="tLinks">${tLinksHTML()}</div></div>`);
 }; }
 IN.tLinkAdd = (el) => { const v = el.value; if (!v) return; ctx.links = (ctx.links || []).concat(v); document.getElementById('tLinks').innerHTML = tLinksHTML(); };
 A.tLinkDel = (d) => { ctx.links = (ctx.links || []).filter((x) => x !== d.id); document.getElementById('tLinks').innerHTML = tLinksHTML(); };
@@ -7842,7 +7851,7 @@ if (hasNote && id && S[id]) linkSync(id, links, links0);
 function kbCard(x, multi) {
 const a = areaOf(x.area), p = tPrDef(x.pr), L = taskLinks(x), sub = x.subs || [], hi = ui.kbHi;
 const cls = hi ? (x.id === hi ? ' hi' : taskLinks(S[hi]).includes(x.id) ? ' rel' : ' dim') : '';
-return `<div class="kb-card${x.done ? ' done' : ''}${cls}" data-id="${esc(x.id)}" data-a="editTask" role="button" tabindex="0"><div class="kb-top"><span class="kb-ar"><i class="fm-dot" style="background:${aColor(x.area)}"></i>${esc(a ? a.name : 'Без сфери')}</span>${x.pr ? `<i class="tb-pr" style="--c:${p[2]}">${p[3]}</i>` : ''}</div><b class="kb-t">${esc(x.title)}</b>${x.note ? `<p class="kb-note">${esc(notePrev(x.note, 140))}</p>` : ''}<div class="kb-meta">${x.due ? `<i class="tb-due${dueCls(x)}">${dueShort(x.due)}</i>` : ''}${sub.length ? `<span class="kb-sub">☑ ${sub.filter((z) => z.d).length}/${sub.length}</span>` : ''}${L.length ? `<button class="kb-lk${hi === x.id ? ' on' : ''}" data-a="kbHi" data-id="${esc(x.id)}" aria-label="Показати повʼязані">🔗 ${L.length}</button>` : ''}</div></div>`;
+return `<div class="kb-card${x.done ? ' done' : ''}${cls}" data-id="${esc(x.id)}" data-a="editTask" role="button" tabindex="0"><div class="kb-top"><span class="kb-ar"><i class="fm-dot" style="background:${aColor(x.area)}"></i>${esc(a ? a.name : 'Без сфери')}</span>${x.pr ? `<i class="tb-pr" style="--c:${p[2]}">${p[3]}</i>` : ''}</div><b class="kb-t">${esc(x.title)}</b>${x.note ? `<p class="kb-note">${esc(notePrev(x.note, 140))}</p>` : ''}<div class="kb-meta">${x.due ? `<i class="tb-due${dueCls(x)}">${dueShort(x.due)}</i>` : ''}${sub.length ? `<span class="kb-sub">☑ ${sub.filter((z) => z.d).length}/${sub.length}</span>` : ''}${L.slice(0, 2).map((o) => `<button class="kb-lk${hi === x.id ? ' on' : ''}" data-a="kbHi" data-id="${esc(x.id)}" title="Показати скріплені">📎 ${esc(notePrev(S[o].title, 22))}</button>`).join('')}${L.length > 2 ? `<span class="kb-sub">+${L.length - 2}</span>` : ''}</div></div>`;
 }
 function kbOrder(L) {
 return L.slice().sort((a, b) => {
@@ -7851,15 +7860,21 @@ return oa - ob || String(a.due || '9999').localeCompare(String(b.due || '9999'))
 });
 }
 function ttListDone(id, u) { const from = addD(today(), u.done ? -14 : 0); return all('task').filter((x) => (x.kind || 'task') === 'task' && x.done && (!id || u.all || x.area === id) && String(x.doneAt || '').slice(0, 10) >= from); }
+function kbGroup(C) {
+const out = [], seen = new Set(), ids = new Set(C.map((x) => x.id));
+const add = (x) => { if (seen.has(x.id)) return; seen.add(x.id); out.push(x); for (const o of taskLinks(x)) if (ids.has(o) && !seen.has(o)) add(C.find((z) => z.id === o)); };
+C.forEach(add);
+return out;
+}
 function kbView(id) {
 const u = ttUi(), glob = !id, multi = glob || u.all, L = ttList(id);
 const cols = TST.slice().sort((a, b) => ST_RANK[a[0]] - ST_RANK[b[0]]);
 let h = '';
-if (ui.kbHi && S[ui.kbHi]) h += `<div class="kb-hibar"><span>🔗 Повʼязані з «${esc(notePrev(S[ui.kbHi].title, 40))}»</span><button class="btn sm" data-a="kbHi" data-id="">Скинути</button></div>`;
-h += `<p class="sx-note kb-tip">Перетягуйте картки між колонками${matchMedia('(pointer:coarse)').matches ? ' (затисніть картку на мить)' : ''}. Натисніть картку, щоб відкрити справу.</p><div class="kb" id="kb">`;
+if (ui.kbHi && S[ui.kbHi]) h += `<div class="kb-hibar"><span>📎 Скріплені з «${esc(notePrev(S[ui.kbHi].title, 40))}»</span><button class="btn sm" data-a="kbHi" data-id="">Скинути</button></div>`;
+h += `<p class="sx-note kb-tip">Перетягуйте картки між колонками${matchMedia('(pointer:coarse)').matches ? ' (затисніть картку на мить)' : ''}. Щоб скріпити дві справи, покладіть одну картку на середину іншої. Натисніть картку, щоб відкрити справу.</p><div class="kb" id="kb">`;
 for (const [k, n, c] of cols) {
-const C = kbOrder(k === 'done' ? ttListDone(id, u) : L.filter((x) => tSt(x) === k));
-h += `<section class="kb-col" data-st="${k}"><div class="kb-ch"><i class="fm-dot" style="background:${c}"></i><b>${n}</b><small>${C.length}</small></div><div class="kb-list">${C.map((x) => kbCard(x, multi)).join('')}</div><div class="kb-add"><input class="inp" placeholder="+ Справа" data-st="${k}" data-enter="kbAdd" aria-label="Нова справа: ${n}" maxlength="200"></div></section>`;
+const C = kbGroup(kbOrder(k === 'done' ? ttListDone(id, u) : L.filter((x) => tSt(x) === k)));
+h += `<section class="kb-col" data-st="${k}"><div class="kb-ch"><i class="fm-dot" style="background:${c}"></i><b>${n}</b><small>${C.length}</small></div><div class="kb-list">${C.map((x, i) => { const nx = C[i + 1], s = kbCard(x, multi); return nx && taskLinks(x).includes(nx.id) ? s.replace('class="kb-card', 'class="kb-card clip-a') : s; }).join('')}</div><div class="kb-add"><input class="inp" placeholder="+ Справа" data-st="${k}" data-enter="kbAdd" aria-label="Нова справа: ${n}" maxlength="200"></div></section>`;
 }
 return h + '</div>';
 }
@@ -7896,7 +7911,14 @@ d.x = x; d.y = y;
 d.ghost.style.transform = `translate(${x - d.offX}px,${y - d.offY}px) rotate(2deg)`;
 const el = document.elementFromPoint(x, y), col = el && el.closest('.kb-col');
 document.querySelectorAll('.kb-col.over').forEach((c) => c !== col && c.classList.remove('over'));
-if (col) {
+const oc = el && el.closest('.kb-card:not(.kb-src):not(.kb-ghost)');
+let clip = null;
+if (oc) { const r = oc.getBoundingClientRect(); if (y > r.top + r.height * 0.28 && y < r.bottom - r.height * 0.28 && !taskLinks(S[d.id]).includes(oc.dataset.id)) clip = oc; }
+document.querySelectorAll('.kb-card.kb-clip').forEach((c) => c !== clip && c.classList.remove('kb-clip'));
+d.clip = clip ? clip.dataset.id : '';
+if (clip) { clip.classList.add('kb-clip'); d.ph.style.display = 'none'; d.col = col; }
+else d.ph.style.display = '';
+if (col && !clip) {
 col.classList.add('over');
 const list = col.querySelector('.kb-list'), cards = [...list.querySelectorAll('.kb-card:not(.kb-src)')];
 const before = cards.find((c) => { const r = c.getBoundingClientRect(); return y < r.top + r.height / 2; });
@@ -7915,6 +7937,15 @@ kbNoClick = Date.now();
 document.body.classList.remove('kb-drag');
 d.ghost && d.ghost.remove();
 document.querySelectorAll('.kb-col.over').forEach((c) => c.classList.remove('over'));
+document.querySelectorAll('.kb-card.kb-clip').forEach((c) => c.classList.remove('kb-clip'));
+if (drop && d.clip && S[d.clip] && S[d.id]) {
+d.ph.remove(); d.card.classList.remove('kb-src');
+const a = S[d.id], b = S[d.clip];
+put(d.id, Object.assign({}, a, { links: [...new Set(taskLinks(a).concat(d.clip))] }));
+put(d.clip, Object.assign({}, b, { links: [...new Set(taskLinks(b).concat(d.id))] }));
+toast('📎 Скріплено: ' + notePrev(a.title, 24) + ' + ' + notePrev(b.title, 24));
+return render(true);
+}
 if (!drop || !d.col || !d.ph.parentNode) { d.ph.remove(); d.card.classList.remove('kb-src'); return; }
 const st = d.col.dataset.st, list = d.col.querySelector('.kb-list');
 const ids = [...list.children].map((c) => (c === d.ph ? d.id : c.classList.contains('kb-src') ? null : c.dataset.id)).filter(Boolean);
@@ -7934,6 +7965,7 @@ if (kbD.touch) kbD.timer = setTimeout(kbStart, 300);
 });
 document.addEventListener('pointermove', (e) => {
 const d = kbD; if (!d) return;
+if (d.started && e.pointerType === 'mouse' && e.buttons === 0) return kbEnd(false);
 const dist = Math.hypot(e.clientX - d.x0, e.clientY - d.y0);
 if (!d.started) {
 if (d.touch) { if (dist > 10) { clearTimeout(d.timer); kbD = null; } return; }
@@ -7946,6 +7978,11 @@ document.addEventListener('touchmove', (e) => { if (kbD && kbD.started) e.preven
 document.addEventListener('pointerup', () => kbEnd(true));
 document.addEventListener('pointercancel', () => kbEnd(false));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && kbD) kbEnd(false); });
+function kbCancel() { if (kbD) kbEnd(false); kbD = null; document.querySelectorAll('.kb-ghost,.kb-ph').forEach((g) => g.remove()); document.querySelectorAll('.kb-src,.kb-clip').forEach((c) => c.classList.remove('kb-src', 'kb-clip')); document.body.classList.remove('kb-drag'); }
+window.addEventListener('blur', kbCancel);
+document.addEventListener('visibilitychange', () => { if (document.hidden) kbCancel(); });
+window.addEventListener('hashchange', kbCancel);
+{ const ar11 = afterRender; afterRender = function (fresh) { if (kbD && kbD.started && !document.body.contains(kbD.card)) kbCancel(); else if (!kbD) document.querySelectorAll('.kb-ghost').forEach((g) => g.remove()); return ar11(fresh); }; }
 document.addEventListener('click', (e) => { if (Date.now() - kbNoClick < 400 && e.target.closest && e.target.closest('.kb')) { e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('.kb-card')) e.preventDefault(); });
 
@@ -7966,7 +8003,7 @@ if (b.querySelector('.tt-x')) return;
 const x = S[b.dataset.id]; if (!x) return;
 const L = taskLinks(x), parts = [];
 if (x.note) parts.push(`<span class="tt-note">${esc(notePrev(x.note, 70))}</span>`);
-if (L.length) parts.push(`<span class="tt-lk">🔗 ${L.map((i) => esc(notePrev(S[i].title, 24))).join(', ')}</span>`);
+if (L.length) parts.push(`<span class="tt-lk">📎 ${L.map((i) => esc(notePrev(S[i].title, 24))).join(', ')}</span>`);
 if (parts.length) b.insertAdjacentHTML('beforeend', `<span class="tt-x">${parts.join('')}</span>`);
 });
 const s = document.getElementById('ttArea'); if (s && !s.dataset.in) s.dataset.in = 'ttArea';
