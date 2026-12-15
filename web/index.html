@@ -2696,7 +2696,7 @@ const dd = avg != null && pavg != null ? avg - pavg : null;
 const n = { week: 6, month: 6, quarter: 4, year: 3 }[p];
 const trend = []; for (let i = n - 1; i >= 0; i--) { const pd = periodDef(p, -i); trend.push([pd.short, avgOf(scoresFor(pd.pred), L)]); }
 let h = topbar() + `<div class="ttop"><div><span class="k">БАЛАНС // ${esc(cur.label)}</span><h1 class="h1">Сфери</h1></div><div class="avg"><span style="display:flex;align-items:baseline;gap:2px"><b data-cnt="${avg == null ? '' : avg.toFixed(1)}">${fmt1(avg)}</b><span class="m11" style="color:var(--mute)">/10</span></span><span class="m11" style="color:${dd != null && dd < 0 ? 'var(--rust)' : 'var(--green)'};font-weight:600">${dd == null ? 'НЕМАЄ ПОРІВНЯННЯ' : (dd >= 0 ? '+' : '−') + fmt1(Math.abs(dd)) + ' ' + CMP[p]}</span></div></div>`;
-h += `<div class="sec">${wheelBanner()}</div><div style="display:flex;justify-content:flex-end;padding:10px 20px 0"><button class="btn" data-a="rate">Оцінити тиждень</button></div>`;
+h += `<div class="sec">${wheelBanner()}</div><div style="display:flex;justify-content:flex-end;gap:8px;padding:10px 20px 0">${WVIEWS[skin()] ? '<button class="btn" data-a="wvSheet">Вигляд сфер</button>' : ''}<button class="btn" data-a="rate">Оцінити тиждень</button></div>`;
 h += '<div class="ptabs">' + ['week', 'month', 'quarter', 'year'].map((k) => `<button class="ptab" data-a="period" data-p="${k}" aria-pressed="${k === p}">${TAB(86, 30, k === p ? 'var(--panel)' : 'rgba(29,18,14,.14)')}<span style="color:var(--ink)">${PN[k].toUpperCase()}</span></button>`).join('') + '</div><div class="panel vw-' + view + '">';
 if (!L.length) return h + '<p class="empty" style="padding:20px">Сфер ще немає. Додайте першу в налаштуваннях.</p></div>';
 const rows = L.map((a, i) => { const c = pc(a.color), t = inkFor(c), s = sc[a.id] || 0, df = s && ps[a.id] ? Math.round(s - ps[a.id]) : 0; return { a, i, c, t, s, r: Math.round(s), df }; });
@@ -5356,7 +5356,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.15.14';
+const APP_V = '2026.12.15.15';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -8772,6 +8772,11 @@ document.body.appendChild(b); try { buzz('light'); } catch (er) {}
 setTimeout(() => { b.classList.add('out'); setTimeout(() => b.remove(), 400); }, 2800);
 });
 window.addEventListener('scroll', () => document.querySelectorAll('.comp-say').forEach((b) => b.remove()), { passive: true, capture: true });
+
+/* spheres page: change the view right here */
+A.wvSheet = (keep) => { const h = wviewPicker(); if (!h) return; ui.wvSheetOn = true; openSheet(`<h2>Вигляд сфер</h2>${h.replace(/<p class="k" style="margin-top:20px">/, '<p class="k" style="margin-top:6px">')}<div class="sbtns"><button class="btn fill" data-a="closeSheet">Готово</button></div>`, keep === true); };
+{ const sw0 = A.setWView; A.setWView = (d) => { sw0(d); if (document.body.classList.contains('sheet') && ui.wvSheetOn && route().name === 'areas') A.wvSheet(true); }; }
+{ const cs1 = closeSheet; closeSheet = function () { ui.wvSheetOn = false; return cs1.apply(this, arguments); }; }
 
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, bkParse, bkPull, shareSave, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
