@@ -1290,6 +1290,14 @@ body.locked{overflow:hidden}
 .fm-li{display:flex;justify-content:space-between;gap:10px;margin:8px 0 0;font-size:14px}
 .fm-li span:first-child{display:flex;align-items:center;gap:8px}
 .fm-link{cursor:pointer}
+body.tpage #scrim{display:none!important}
+#sheet.tpage{background:var(--paper);background-image:var(--grain,none);-webkit-backdrop-filter:none;backdrop-filter:none;top:0;bottom:0;left:0;right:0;transform:none;width:auto;max-width:none;max-height:none;height:auto;border-radius:0;box-shadow:none;padding:max(12px,env(safe-area-inset-top)) 18px 48px;overflow-y:auto;animation:ladFade .18s ease!important}
+.desk #sheet.tpage{left:236px;right:0;top:0;bottom:0;transform:none;width:auto;max-width:none;max-height:none;border-radius:0;padding:18px 32px 48px}
+#sheet.tpage>*{max-width:720px;margin-left:auto;margin-right:auto}
+#sheet.tpage .tp-top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+#sheet.tpage .tp-back{font-size:22px;line-height:1}
+#sheet.tpage h2.tp-h{font-size:clamp(26px,4vw,38px);line-height:1.12;margin:6px auto 14px;overflow-wrap:anywhere}
+
 .tbg{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .tbg i,.tt i.tb-st,.tt i.tb-pr,.tt i.tb-due{display:inline-block;font-style:normal;font-size:11px;font-weight:600;line-height:1.15;padding:4px 8px;border-radius:999px;white-space:nowrap;letter-spacing:0;text-transform:none}
 .tb-st,.tb-pr{color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
@@ -5031,7 +5039,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.15.1';
+const APP_V = '2026.12.15.2';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -7692,6 +7700,20 @@ if (ready) render(true);
 }
 { let n = 0; const go = () => { if (!ready || !setts()) { if (++n < 600) setTimeout(go, 1000); return; } migTt(); }; setTimeout(go, 1700); }
 { const ps6 = putSeq; putSeq = async function (e) { const r = await ps6(e); setTimeout(migTt, 1100); return r; }; }
+
+
+/* an existing task opens as its own page (a new one stays a quick sheet) */
+{ const st1 = sheetTask; sheetTask = function (id, pre) {
+st1(id, pre);
+const x = id && S[id], sh = $('#sheet'); if (!x || !sh) return;
+const a = areaOf(x.area);
+sh.classList.add('tpage'); document.body.classList.add('tpage');
+const g = sh.querySelector('.sgrab'); if (g) g.remove();
+sh.insertAdjacentHTML('afterbegin', `<div class="tp-top"><button class="ib tp-back" data-a="closeSheet" aria-label="Назад">‹</button><span class="k">${esc(a ? a.name : 'Справа').toUpperCase()}</span></div>`);
+const h = document.getElementById('tH2'); if (h) { h.textContent = x.title; h.classList.add('tp-h'); }
+sh.scrollTop = 0;
+}; }
+{ const cs1 = closeSheet; closeSheet = function () { const s = $('#sheet'); if (s) s.classList.remove('tpage'); document.body.classList.remove('tpage'); return cs1(); }; }
 
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, bkParse, bkPull, shareSave, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
