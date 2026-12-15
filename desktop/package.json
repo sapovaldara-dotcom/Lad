@@ -1,0 +1,32 @@
+{
+  "name": "lad-desktop",
+  "productName": "Лад",
+  "version": "1.0.0",
+  "description": "Лад: особистий органайзер",
+  "main": "main.js",
+  "author": "Лад",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ua.lad.desktop",
+    "productName": "Лад",
+    "executableName": "Lad",
+    "artifactName": "Lad-Setup.${ext}",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "icon.png", "web/**"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "icon.png" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Лад",
+      "uninstallDisplayName": "Лад",
+      "runAfterFinish": true
+    }
+  }
+}

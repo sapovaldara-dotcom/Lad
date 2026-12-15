@@ -1,0 +1,55 @@
+name: Лад для Windows
+
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lad-windows
+  cancel-in-progress: true
+
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Зібрати програму
+        working-directory: desktop
+        shell: pwsh
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          New-Item -ItemType Directory -Force -Path web | Out-Null
+          Copy-Item ..\web\index.html web\index.html
+          Copy-Item ..\pwa\* web\
+          npm install --no-audit --no-fund
+          npx electron-builder --win nsis --x64 --publish never
+          Get-ChildItem dist
+      - name: Перевірити, що відкривається
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist\win-unpacked\*.exe | Select-Object -First 1
+          $env:LAD_SMOKE = "$PWD\smoke.txt"
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          $p | Wait-Process -Timeout 90 -ErrorAction SilentlyContinue
+          if (!$p.HasExited) { $p | Stop-Process -Force }
+          if (!(Test-Path smoke.txt)) { Write-Error "Програма не відповіла"; exit 1 }
+          $r = Get-Content smoke.txt -Raw
+          Write-Host $r
+          if ($r -notmatch '"ok":true') { Write-Error "Сторінка не запустилась: $r"; exit 1 }
+      - name: Викласти
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete windows-latest --yes --cleanup-tag 2>$null
+          gh release create windows-latest desktop\dist\Lad-Setup.exe --title "Лад для Windows · збірка $env:GITHUB_RUN_NUMBER" --notes "Завантажте Lad-Setup.exe і запустіть. Windows може попередити «Windows захистив ваш ПК»: натисніть «Докладніше» → «Усе одно запустити». Програма оновлюється сама з GitHub." --latest=false
