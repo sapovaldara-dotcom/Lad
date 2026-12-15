@@ -1292,6 +1292,17 @@ body.locked{overflow:hidden}
 .fm-li{display:flex;justify-content:space-between;gap:10px;margin:8px 0 0;font-size:14px}
 .fm-li span:first-child{display:flex;align-items:center;gap:8px}
 .fm-link{cursor:pointer}
+a.logo{color:inherit;text-decoration:none;cursor:pointer}
+
+button,.btn,.pchip,.ptab,.tpv-c,.chk,.w-sw,[data-a]:not(input):not(textarea):not(select),[role=button],[role=switch],[role=tab]{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button:focus:not(:focus-visible),[data-a]:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+button:focus-visible,[role=button]:focus-visible{outline:2px solid color-mix(in srgb,var(--acc,#E8590C) 70%,transparent);outline-offset:2px}
+.tpv-c{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 38%,transparent),0 1px 2px rgba(0,0,0,.07)}
+.tpv-c.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 70%,#000),0 2px 6px color-mix(in srgb,var(--c) 35%,transparent)}
+#sheet.tpv .mgr-ch .pchip{box-shadow:0 1px 2px rgba(0,0,0,.07);border-color:color-mix(in srgb,var(--ink) 22%,transparent)!important}
+#sheet.tpv .mgr-ch .pchip.on{box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.tpv-hero textarea#tTitle{display:block;width:100%;resize:none;overflow:hidden;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+
 .m2g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
 .m2c{position:relative;display:flex;flex-direction:column;min-height:150px;padding:14px;border-radius:24px;background:var(--card,#fff);color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden;min-width:0}
 .m2k{font-size:13px;color:var(--mute);padding-right:34px;overflow-wrap:anywhere}
@@ -2534,7 +2545,7 @@ document.addEventListener('focusout', () => setTimeout(() => { if (needRender &&
 window.addEventListener('hashchange', () => { const to = route().name, from = lastRoute || to; worldGo(from, to, () => { closeSheet(); try { watchGC(); } catch (e) {} window.scrollTo({ top: 0, behavior: 'instant' }); render(true); }); });
 
 function topbar(onHero) {
-return `<div class="top"><span class="logo">Лад</span><div class="ibs"><button class="ib" data-a="quick" aria-label="Швидко додати">${IC.plus}</button><a class="ib" href="#search" aria-label="Пошук">${IC.search}</a><a class="ib" href="#settings" aria-label="Налаштування">${IC.gear}</a></div></div>`;
+return `<div class="top"><a class="logo" href="#today" aria-label="Лад: на головну">Лад</a><div class="ibs"><button class="ib" data-a="quick" aria-label="Швидко додати">${IC.plus}</button><a class="ib" href="#search" aria-label="Пошук">${IC.search}</a><a class="ib" href="#settings" aria-label="Налаштування">${IC.gear}</a></div></div>`;
 }
 function navHTML(cur) {
 const inbox = all('inbox').length;
@@ -3160,7 +3171,7 @@ return h + body;
 function calSide() {
 const c = ui.cal, t = today(), f = new Date(c.y, c.m, 1), off = (f.getDay() + 6) % 7;
 const mon = addD(c.sel, -((parseD(c.sel).getDay() + 6) % 7)), sun = addD(mon, 6);
-let h = `<div style="display:flex;justify-content:space-between;align-items:center"><span class="logo">Лад</span><button class="btn fill" data-a="newTask" data-date="${c.sel}">+ Подія</button></div><p class="k" style="margin:18px 0 6px">${MN[c.m].toUpperCase()} ${c.y}</p><div class="mmo">${WDS.map((w) => `<span class="wd">${w.charAt(0)}</span>`).join('')}`;
+let h = `<div style="display:flex;justify-content:space-between;align-items:center"><a class="logo" href="#today" aria-label="Лад: на головну">Лад</a><button class="btn fill" data-a="newTask" data-date="${c.sel}">+ Подія</button></div><p class="k" style="margin:18px 0 6px">${MN[c.m].toUpperCase()} ${c.y}</p><div class="mmo">${WDS.map((w) => `<span class="wd">${w.charAt(0)}</span>`).join('')}`;
 for (let i = 0; i < 42; i++) { const d = new Date(c.y, c.m, i - off + 1), k = dk(d); h += `<button class="md${d.getMonth() !== c.m ? ' out' : ''}${k === t ? ' td' : ''}${k >= mon && k <= sun && c.zoom === 'week' ? ' wk' : ''}${k === c.sel ? ' sel' : ''}" data-a="calSel" data-d="${k}" aria-label="${d.getDate()} ${MG[d.getMonth()]}">${d.getDate()}</button>`; }
 h += '</div>';
 h += `<p class="k" style="margin:18px 0 6px">GOOGLE КАЛЕНДАР</p><div class="lg"><i style="${HATCH}"></i>${demo ? 'Приклад подій' : !gcOn() ? 'Вимкнено' : gc.state === 'ok' ? 'Підключено' : gc.state === 'loading' ? 'Оновлюю…' : mcpNS ? 'Немає доступу' : 'Недоступно тут'}</div>`;
@@ -4377,7 +4388,7 @@ A.calDayZoom = (d) => { ui.cal.sel = d.d; ui.cal.zoom = 'day'; render(true); };
 function deskNav(cur, arg) {
 const inbox = all('inbox').length, d = new Date().getDate(), L = areas(), sc = scoresFor(periodDef('week', 0).pred);
 const it = (href, on, icon, label, extra, key) => `<a class="dni${on ? ' on' : ''}" href="${href}"${on ? ' aria-current="page"' : ''}>${icon}<span>${label}</span>${extra || ''}${key ? `<kbd aria-hidden="true">${key}</kbd>` : ''}</a>`;
-let h = `<div class="dnav"><div class="dtop"><span class="logo">Лад</span><span class="ibs"><a class="ib" href="#search" aria-label="Пошук">${IC.search}</a><a class="ib" href="#settings" aria-label="Налаштування">${IC.gear}</a></span></div>`;
+let h = `<div class="dnav"><div class="dtop"><a class="logo" href="#today" aria-label="Лад: на головну">Лад</a><span class="ibs"><a class="ib" href="#search" aria-label="Пошук">${IC.search}</a><a class="ib" href="#settings" aria-label="Налаштування">${IC.gear}</a></span></div>`;
 h += `<button class="dadd" data-a="quick">${IC.plus}<span>Додати</span><kbd aria-hidden="true">N</kbd></button>`;
 h += it('#today', cur === 'today', `<span class="dday">${d}</span>`, 'Сьогодні', '', 'T') + it('#calendar', cur === 'calendar', IC.cal, 'Календар', '', 'C') + it('#areas', cur === 'areas', IC.folder, 'Сфери', '', 'S') + it('#saved', cur === 'saved', IC.mark, 'Збережене') + it('#inbox', cur === 'inbox', IC.tray, 'Вхідні', inbox ? `<span class="dbadge">${inbox}</span>` : '');
 const darOff = (() => { try { return localStorage.getItem('lad-dar-off') === '1'; } catch (e) { return false; } })();
@@ -5080,7 +5091,7 @@ const st = setts() || {};
 const o = ui.ob || (ui.ob = { step: 1, sel: DEF_AREAS.map((a) => a[0]), extra: [], comp: st.comp || 'auto', name: '', uname: st.uname || '', bday: st.bday || '', wake: st.wake || '07:30', sleep: st.sleep || '23:30', occ: st.occ || [], pri: st.pri || [], focusN: st.focusN || 3, skin: SKINS[st.skin] ? st.skin : 'studio', mode: st.mode || 'auto', pin: '', pin2: '' });
 const N = OB_STEPS.length, step = o.step, key = OB_STEPS[step - 1];
 const hd = (k, t, p) => `<div class="sec" style="padding-top:22px"><span class="k">${k}</span><h1 class="h1 obh">${t}</h1>${p ? `<p class="obsub">${p}</p>` : ''}</div>`;
-let h = `<div class="ob ob-${key}"><div class="top"><span class="logo">Лад</span><span class="k">КРОК ${step} / ${N}</span></div><div class="obp" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${OB_STEPS.map((_, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join('')}</div>`;
+let h = `<div class="ob ob-${key}"><div class="top"><a class="logo" href="#today" aria-label="Лад: на головну">Лад</a><span class="k">КРОК ${step} / ${N}</span></div><div class="obp" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${OB_STEPS.map((_, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join('')}</div>`;
 if (key === 'me') {
 h += hd('ЗНАЙОМСТВО', 'Привіт! Як вас звати?', 'Так «Лад» звертатиметься до вас у привітаннях і підсумках.');
 h += `<div class="sec obform"><label class="field"><span>Імʼя</span><input class="inp" id="obUname" data-in="obUname" maxlength="30" autocomplete="given-name" placeholder="Наприклад, Даря" value="${esc(o.uname)}"></label>
@@ -5186,7 +5197,7 @@ function showLock() {
 if (document.getElementById('lock')) return;
 const L = document.createElement('div'); L.id = 'lock'; L.setAttribute('role', 'dialog'); L.setAttribute('aria-label', 'Введіть PIN-код');
 const st = setts() || {};
-L.innerHTML = `<div class="lk-in"><span class="logo">Лад</span><b class="lk-t">${st.uname ? 'Привіт, ' + esc(st.uname) + '!' : 'Привіт!'}</b><span class="lk-s">Введіть PIN-код</span><div class="lk-dots" aria-live="polite"><i></i><i></i><i></i><i></i></div><div class="lk-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map((k) => (k === '' ? '<span></span>' : `<button data-k="${k}" aria-label="${k === '⌫' ? 'Стерти' : k}">${k}</button>`)).join('')}</div><button class="lk-f">Забули PIN?</button></div>`;
+L.innerHTML = `<div class="lk-in"><a class="logo" href="#today" aria-label="Лад: на головну">Лад</a><b class="lk-t">${st.uname ? 'Привіт, ' + esc(st.uname) + '!' : 'Привіт!'}</b><span class="lk-s">Введіть PIN-код</span><div class="lk-dots" aria-live="polite"><i></i><i></i><i></i><i></i></div><div class="lk-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map((k) => (k === '' ? '<span></span>' : `<button data-k="${k}" aria-label="${k === '⌫' ? 'Стерти' : k}">${k}</button>`)).join('')}</div><button class="lk-f">Забули PIN?</button></div>`;
 document.body.appendChild(L); document.body.classList.add('locked');
 let code = '', busy = false;
 const dots = () => L.querySelectorAll('.lk-dots i').forEach((d, i) => d.classList.toggle('on', i < code.length));
@@ -5292,7 +5303,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.15.11';
+const APP_V = '2026.12.15.12';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -8620,6 +8631,19 @@ const sw = document.querySelector('#sheet .tpv-sw'); if (sw) sw.setAttribute('ar
 const h = document.querySelector('#sheet .tpv-hero'); if (h) h.classList.toggle('on', on);
 };
 { const stv = sheetTask; sheetTask = function (id, pre) { const r = stv.apply(this, arguments); queueMicrotask(() => { try { tpvDecorate(id); } catch (e) {} }); return r; }; }
+
+/* task page title wraps onto several lines instead of being cut */
+{ const tpd0 = tpvDecorate; tpvDecorate = function (id) {
+tpd0(id);
+try {
+const i = document.querySelector('#sheet.tpv .tpv-hero input#tTitle'); if (!i) return;
+const ta = document.createElement('textarea');
+ta.id = 'tTitle'; ta.className = i.className; ta.rows = 1; ta.maxLength = 200; ta.value = i.value; ta.dataset.enter = 'saveTask'; ta.setAttribute('aria-label', 'Назва');
+const fit = () => { ta.style.setProperty('height', 'auto', 'important'); ta.style.setProperty('height', ta.scrollHeight + 'px', 'important'); };
+ta.addEventListener('input', () => { ta.value = ta.value.replace(/\n/g, ' '); fit(); });
+i.replaceWith(ta); requestAnimationFrame(fit); setTimeout(fit, 120); setTimeout(fit, 450);
+} catch (e) {}
+}; }
 
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, bkParse, bkPull, shareSave, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
