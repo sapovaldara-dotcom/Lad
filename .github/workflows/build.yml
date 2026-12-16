@@ -58,7 +58,7 @@ jobs:
         run: |
           F=$(node -p "const p=require('@capacitor/core/package.json'); require('path').join(require('path').dirname(require.resolve('@capacitor/core/package.json')), p.unpkg || 'dist/capacitor.js')")
           cp "$F" web/capacitor.js
-          echo "{\"n\":$RUN,\"src\":\"$SRC\",\"sc\":${{ matrix.sc }},\"nb\":1,\"mode\":\"${{ matrix.mode }}\"}" > web/build.json
+          echo "{\"n\":$RUN,\"src\":\"$SRC\",\"sc\":${{ matrix.sc }},\"nb\":1,\"nav\":1,\"mode\":\"${{ matrix.mode }}\"}" > web/build.json
           cat web/build.json
 
       - name: Створити Android-проєкт

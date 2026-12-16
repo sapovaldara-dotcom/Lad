@@ -76,6 +76,18 @@ public class LadNativePlugin extends Plugin {
     }
 
     @PluginMethod
+    public void navBar(PluginCall call) {
+        final String c = call.getString("color", "#F4F1EC");
+        final Boolean lb = call.getBoolean("light", true);
+        final boolean light = lb == null || lb;
+        if (getActivity() == null) { call.reject("activity"); return; }
+        getActivity().runOnUiThread(() -> {
+            try { MainActivity.paintNav(getActivity().getWindow(), android.graphics.Color.parseColor(c), light); call.resolve(); }
+            catch (Exception e) { call.reject("nav"); }
+        });
+    }
+
+    @PluginMethod
     public void shareTake(PluginCall call) {
         JSObject r = new JSObject();
         if (shareText != null) { r.put("text", shareText); r.put("subject", shareSubject == null ? "" : shareSubject); }
