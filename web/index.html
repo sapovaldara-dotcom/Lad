@@ -1313,9 +1313,9 @@ body.locked{overflow:hidden}
 html:not(.desk) body.subn-typing #sheet .sbtns{visibility:hidden}
 .ds-flash{animation:dsFlash 1.2s ease}@keyframes dsFlash{0%{box-shadow:0 0 0 3px #E8590C}100%{box-shadow:0 0 0 0 transparent}}
 html.desk #sheet.tpage{right:0;width:min(730px,calc(100% - 276px));margin:0 auto;top:14px;bottom:14px;border-radius:30px;box-shadow:0 24px 70px rgba(40,25,15,.22),0 2px 8px rgba(40,25,15,.08)}
-@media(min-width:1200px){html.desk #sheet.tpage.tpv{width:min(950px,calc(100% - 276px))}}html.desk.tab #sheet.tpage,html.desk.tab #sheet.tpage.tpv{width:min(660px,calc(100% - 190px))}
+@media(min-width:1200px){html.desk #sheet.tpage.tpv{width:min(950px,calc(100% - 276px))}}html.desk.tab #sheet.tpage,html.desk.tab #sheet.tpage.tpv{width:min(560px,calc(100% - 170px));top:22px;bottom:22px}html.desk.tab #sheet.tpage>*{zoom:.74!important}
 html.desk body.tpage #scrim{display:block!important;background:rgba(29,18,14,.26)}html body:not(.sheet) #scrim{display:none!important}
-@media(min-width:900px){html.desk #sheet.tpage>*{zoom:.82}}html:not(.desk) #sheet.tpage>*{zoom:.86}html.ios:not(.desk) #sheet.tpage :is(input,textarea,select){zoom:1.163}
+@media(min-width:900px){html.desk #sheet.tpage>*{zoom:.82}}html:not(.desk) #sheet.tpage>*{zoom:.8}html.ios:not(.desk) #sheet.tpage :is(input,textarea,select){zoom:1.25}html #sheet.tpage.tpage:has(>.sbtns){padding-bottom:0!important}#sheet.tpage>.sbtns{bottom:0!important}html:not(.desk) #sheet.tpage{top:44px;left:8px;right:8px;bottom:8px;border-radius:28px;box-shadow:0 18px 50px rgba(29,18,14,.28),0 2px 8px rgba(29,18,14,.1);animation:ladUp .28s cubic-bezier(.2,.8,.2,1)!important}html:not(.desk) body.sheet.tpage #scrim{display:block!important;background:rgba(29,18,14,.3)}
 .tpv-dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 10px}
 .tpv-dash[hidden]{display:none}
 .tdb{display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px 14px;border-radius:22px;background:var(--card,#fff);box-shadow:0 1px 2px rgba(0,0,0,.04)}
@@ -5527,7 +5527,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.16.18';
+const APP_V = '2026.12.16.19';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
