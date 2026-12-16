@@ -1312,10 +1312,10 @@ body.locked{overflow:hidden}
 .subnok{flex:none;height:34px;padding:0 12px;border:0;border-radius:99px;background:var(--ink);color:var(--bg,#fff);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
 html:not(.desk) body.subn-typing #sheet .sbtns{visibility:hidden}
 .ds-flash{animation:dsFlash 1.2s ease}@keyframes dsFlash{0%{box-shadow:0 0 0 3px #E8590C}100%{box-shadow:0 0 0 0 transparent}}
-html.desk #sheet.tpage{right:0;width:min(800px,calc(100% - 276px));margin:0 auto;top:14px;bottom:14px;border-radius:30px;box-shadow:0 24px 70px rgba(40,25,15,.22),0 2px 8px rgba(40,25,15,.08)}
-@media(min-width:1200px){html.desk #sheet.tpage.tpv{width:min(1040px,calc(100% - 276px))}}
+html.desk #sheet.tpage{right:0;width:min(730px,calc(100% - 276px));margin:0 auto;top:14px;bottom:14px;border-radius:30px;box-shadow:0 24px 70px rgba(40,25,15,.22),0 2px 8px rgba(40,25,15,.08)}
+@media(min-width:1200px){html.desk #sheet.tpage.tpv{width:min(950px,calc(100% - 276px))}}html.desk.tab #sheet.tpage,html.desk.tab #sheet.tpage.tpv{width:min(660px,calc(100% - 190px))}
 html.desk body.tpage #scrim{display:block!important;background:rgba(29,18,14,.26)}html body:not(.sheet) #scrim{display:none!important}
-@media(min-width:900px){html.desk #sheet.tpage>*{zoom:.9}}
+@media(min-width:900px){html.desk #sheet.tpage>*{zoom:.82}}html:not(.desk) #sheet.tpage>*{zoom:.92}html.ios:not(.desk) #sheet.tpage :is(input,textarea,select){zoom:1.087}
 .tpv-dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 10px}
 .tpv-dash[hidden]{display:none}
 .tdb{display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px 14px;border-radius:22px;background:var(--card,#fff);box-shadow:0 1px 2px rgba(0,0,0,.04)}
@@ -5527,7 +5527,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.16.14';
+const APP_V = '2026.12.16.16';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -9565,6 +9565,20 @@ document.addEventListener('focusout', (e) => { if (e.target && e.target.id === '
 const subNGuard = () => { try { if (ui.subNote && document.getElementById('subNin')) { subNoteDone(); document.body.classList.remove('subn-typing'); try { document.activeElement && document.activeElement.blur && document.activeElement.blur(); } catch (e) {} return true; } } catch (e) {} return false; };
 { const cs2 = closeSheet; closeSheet = function () { if (subNGuard()) return; return cs2.apply(this, arguments); }; }
 A.closeSheet = function () { return closeSheet.apply(this, arguments); };
+{ const csN = closeSheet; closeSheet = function () {
+const r = ui.nowRet; ui.nowRet = null;
+const out = csN.apply(this, arguments);
+if (!r) return out;
+if (document.body.classList.contains('sheet')) { ui.nowRet = r; return out; }
+if (location.hash !== r.h) return out;
+setTimeout(() => {
+if (document.body.classList.contains('sheet') || location.hash !== r.h) return;
+const C = nowCands(); if (!C.length) return;
+let i = C.findIndex((c) => c.x.id === r.id); if (i < 0) i = Math.min(r.i, C.length - 1);
+ui.nowC = C; ui.nowI = i; ui.nowAnim = 0; ctx = { now: 1 }; openSheet(nowSheet());
+}, 0);
+return out;
+}; }
 /* ===== «Чекаю»: everything that waits on someone, how long, and a nudge after 3 days ===== */
 const WAIT_DAYS = 3;
 { const pW = put; put = function (k, v, d) {
@@ -9729,12 +9743,13 @@ document.addEventListener('pointerup', (e) => { if (!p0) return; const c = $('#n
 document.addEventListener('click', (e) => { const c = e.target.closest && e.target.closest('#nwCard'); if (c && Date.now() - Number(c.dataset.drag || 0) < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
 }
 A.nowPick = () => { ui.nowC = nowCands(); ui.nowI = 0; ui.nowAnim = 0; ctx = { now: 1 }; openSheet(nowSheet()); };
-A.nowOpen = () => { const c = (ui.nowC || [])[ui.nowI || 0]; if (!c || ui.nowAnim || !S[c.x.id]) return; A.editTask({ id: c.x.id }); };
+A.nowOpen = () => { const c = (ui.nowC || [])[ui.nowI || 0]; if (!c || ui.nowAnim || !S[c.x.id]) return; A.editTask({ id: c.x.id }); ui.nowRet = { id: c.x.id, i: ui.nowI || 0, h: location.hash }; };
 A.nowNext = () => nowSwap(-1);
 A.nowPrev = () => nowSwap(1);
 A.nowStart = (d) => { const x = S[d.id]; if (!x) return; const t = today(); put(d.id, Object.assign({}, x, { st: x.st && x.st !== 'todo' ? x.st : 'doing', focus: t, date: x.date && x.date > t ? x.date : x.date || t })); closeSheet(); render(true); setTimeout(() => A.editTask({ id: d.id }), 250); toast('Почали: ' + x.title); };
 const nowBtn = () => (all('task').some((x) => !x.done) ? '<button class="nw-pill" data-a="nowPick"><span aria-hidden="true">✦</span> Що робити зараз?</button>' : '');
 { const dbW = dayBanners; dayBanners = function () { let h = ''; try { h += nowBtn(); } catch (e) {} try { h += waitCard(); } catch (e) {} return h + dbW(); }; }
+try { if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios'); } catch (e) {}
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, bkParse, bkPull, shareSave, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
 /* підзадачі на сторінці справи — одразу над нотатками, щоб не губились унизу форми */
