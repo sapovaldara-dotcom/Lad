@@ -1314,7 +1314,7 @@ html:not(.desk) body.subn-typing #sheet .sbtns{visibility:hidden}
 .ds-flash{animation:dsFlash 1.2s ease}@keyframes dsFlash{0%{box-shadow:0 0 0 3px #E8590C}100%{box-shadow:0 0 0 0 transparent}}
 html.desk #sheet.tpage{right:0;width:min(800px,calc(100% - 276px));margin:0 auto;top:14px;bottom:14px;border-radius:30px;box-shadow:0 24px 70px rgba(40,25,15,.22),0 2px 8px rgba(40,25,15,.08)}
 @media(min-width:1200px){html.desk #sheet.tpage.tpv{width:min(1040px,calc(100% - 276px))}}
-html.desk body.tpage #scrim{display:block!important;background:rgba(29,18,14,.26)}
+html.desk body.tpage #scrim{display:block!important;background:rgba(29,18,14,.26)}html body:not(.sheet) #scrim{display:none!important}
 @media(min-width:900px){html.desk #sheet.tpage>*{zoom:.9}}
 .tpv-dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 10px}
 .tpv-dash[hidden]{display:none}
@@ -5527,7 +5527,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.16.13';
+const APP_V = '2026.12.16.14';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -9564,7 +9564,7 @@ document.addEventListener('focusin', (e) => { if (e.target && e.target.id === 's
 document.addEventListener('focusout', (e) => { if (e.target && e.target.id === 'subNin') setTimeout(() => { if (!document.getElementById('subNin') || document.activeElement !== document.getElementById('subNin')) document.body.classList.remove('subn-typing'); }, 150); });
 const subNGuard = () => { try { if (ui.subNote && document.getElementById('subNin')) { subNoteDone(); document.body.classList.remove('subn-typing'); try { document.activeElement && document.activeElement.blur && document.activeElement.blur(); } catch (e) {} return true; } } catch (e) {} return false; };
 { const cs2 = closeSheet; closeSheet = function () { if (subNGuard()) return; return cs2.apply(this, arguments); }; }
-{ const acs = A.closeSheet; A.closeSheet = function () { if (subNGuard()) return; return acs.apply(this, arguments); }; }
+A.closeSheet = function () { return closeSheet.apply(this, arguments); };
 /* ===== «Чекаю»: everything that waits on someone, how long, and a nudge after 3 days ===== */
 const WAIT_DAYS = 3;
 { const pW = put; put = function (k, v, d) {
