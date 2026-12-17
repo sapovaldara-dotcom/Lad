@@ -3127,7 +3127,7 @@ ui.list = id; closeSheet(); render(true); toast('Список «' + name.slice(0
 },
 listIcPick(d) { ctx.lic = d.e; document.querySelectorAll('#sheet .lic').forEach((b) => b.classList.toggle('on', b.dataset.e === d.e)); },
 delList() { const id = ctx.id; closeSheet(); ui.list = ''; removeMany([id].concat(all('item').filter((i) => i.list === id).map((i) => i.id)), 'Список видалено'); },
-addItem() { const t = val('itemNew').trim(); if (!t || !ui.list) return; put('i-' + uid(), { k: 'item', list: ui.list, text: t.slice(0, 300), done: false, created: Date.now() }); render(true); const i = $('#itemNew'); if (i) i.value = ''; },
+addItem(d, el) { const t = val('itemNew').trim(), quick = el && el.tagName === 'INPUT'; if (!ui.list || (quick && !t)) return; const id = 'i-' + uid(); put(id, { k: 'item', list: ui.list, text: t.slice(0, 300), done: false, created: Date.now() }); const i = $('#itemNew'); if (i) i.value = ''; render(true); if (!quick) { A.itemOpen({ id }); ctx.itemNew = true; if (!t) setTimeout(() => { const n = document.getElementById('itT'); if (n) n.focus(); }, 250); } },
 itemToggle(d) { const x = S[d.id]; if (x) { put(d.id, Object.assign({}, x, { done: !x.done })); render(true); } },
 delItem(d) { removeMany([d.id], 'Пункт видалено'); },
 addInbox() { const t = val('inboxNew').trim(); if (!t) return; put('x-' + uid(), { k: 'inbox', text: t.slice(0, 1000), created: Date.now() }); render(true); const i = $('#inboxNew'); if (i) i.value = ''; },
@@ -5536,7 +5536,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.17.09';
+const APP_V = '2026.12.17.10';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -10010,8 +10010,8 @@ return b.length ? `<span class="imeta">${esc(b.join(' · '))}</span>` : '';
 function itemSubsHTML(x) { const L = Array.isArray(x.subs) ? x.subs : []; return L.map((sb) => `<div class="isub${sb.d ? ' on' : ''}"><button type="button" class="chk${sb.d ? ' on' : ''}" data-a="itemSubTog" data-s="${esc(sb.id)}" aria-label="Готово">${IC.check}</button><span>${esc(sb.t)}</span><button type="button" class="isx" data-a="itemSubDel" data-s="${esc(sb.id)}" aria-label="Видалити підпункт">×</button></div>`).join('') || '<p class="isub-empty">Можна розбити пункт на дрібніші: розмір, колір, де купити…</p>'; }
 function itemSheet() {
 const x = S[ctx.item]; if (!x) return ''; const L = S[x.list] || {}, cur = (setts() || {}).cur || '₴';
-return `<span class="k">${esc(listIc(L))} ${esc(String(L.name || 'Список').toUpperCase())}</span><h2 style="margin-top:4px">Пункт</h2>
-<div class="field"><span>Назва</span><input class="inp ifld" id="itT" value="${esc(x.text || '')}" maxlength="300" aria-label="Назва"></div>
+return `<span class="k">${esc(listIc(L))} ${esc(String(L.name || 'Список').toUpperCase())}</span><h2 style="margin-top:4px">${x.text ? 'Пункт' : 'Новий пункт'}</h2>
+<div class="field"><span>Назва</span><input class="inp ifld" id="itT" value="${esc(x.text || '')}" maxlength="300" placeholder="Що саме?" aria-label="Назва"></div>
 <div class="i2"><div class="field"><span>Ціна, ${esc(cur)}</span><input class="inp ifld" id="itP" type="number" inputmode="decimal" min="0" step="0.01" value="${x.price != null ? esc(String(x.price)) : ''}" placeholder="0" aria-label="Ціна"></div><div class="field"><span>Кількість</span><input class="inp ifld" id="itQ" type="number" inputmode="decimal" min="0" step="1" value="${x.qty != null ? esc(String(x.qty)) : ''}" placeholder="1" aria-label="Кількість"></div></div>
 <p class="isum" id="itSum"></p>
 <div class="field"><span>Нотатка</span><textarea class="inp ifld" id="itN" rows="3" maxlength="2000" placeholder="Де купити, який саме, розмір, колір…" aria-label="Нотатка">${esc(x.note || '')}</textarea></div>
@@ -10022,9 +10022,9 @@ return `<span class="k">${esc(listIc(L))} ${esc(String(L.name || 'Список')
 const itemSumPaint = () => { const el = document.getElementById('itSum'), x = S[ctx.item]; if (!el || !x) return; const p = itemNum(val('itP')), q = itemNum(val('itQ')); el.textContent = p != null && q != null && q > 1 ? `Разом: ${money(p * q)}` : ''; };
 A.itemOpen = (d) => { if (!S[d.id]) return; ctx = { item: d.id }; openSheet(itemSheet(), true); $('#sheet').scrollTop = 0; itemSumPaint(); };
 let itemT = 0;
-const itemSaveNow = () => { clearTimeout(itemT); itemT = 0; const id = ctx.item, x = S[id]; if (!x || !document.getElementById('itT')) return; const t = val('itT').trim(); const p = itemNum(val('itP')), q = itemNum(val('itQ')); const rem = (val('itR') || '').slice(0, 16), remCh = rem !== (x.rem || ''); put(id, Object.assign({}, x, { text: (t || x.text).slice(0, 300), price: p, qty: q, note: val('itN').slice(0, 2000), rem })); render(true); if (remCh) notifKick(800); };
+const itemSaveNow = () => { clearTimeout(itemT); itemT = 0; const id = ctx.item, x = S[id]; if (!x || !document.getElementById('itT')) return; const t = val('itT').trim() || (ctx.itemNew ? '' : x.text); const p = itemNum(val('itP')), q = itemNum(val('itQ')); const rem = (val('itR') || '').slice(0, 16), remCh = rem !== (x.rem || ''); put(id, Object.assign({}, x, { text: String(t || '').slice(0, 300), price: p, qty: q, note: val('itN').slice(0, 2000), rem })); render(true); if (remCh) notifKick(800); };
 document.addEventListener('input', (e) => { const t = e.target; if (!t || !t.classList || !t.classList.contains('ifld') || !ctx.item) return; if (t.id === 'itP' || t.id === 'itQ') itemSumPaint(); clearTimeout(itemT); itemT = setTimeout(itemSaveNow, 450); });
-{ const csI = closeSheet; closeSheet = function () { if (itemT && ctx && ctx.item) itemSaveNow(); return csI.apply(this, arguments); }; }
+{ const csI = closeSheet; closeSheet = function () { if (itemT && ctx && ctx.item) itemSaveNow(); const id = ctx && ctx.item, x = id && S[id]; if (x && x.k === 'item' && !String(x.text || '').trim() && !document.getElementById('attV')) { const r = csI.apply(this, arguments); put(id, null); render(true); return r; } return csI.apply(this, arguments); }; }
 const itemSubsPut = (fn) => { const id = ctx.item, x = S[id]; if (!x) return; put(id, Object.assign({}, x, { subs: fn((Array.isArray(x.subs) ? x.subs : []).slice()) })); const box = document.getElementById('itSubs'); if (box) box.innerHTML = itemSubsHTML(S[id]); render(true); };
 A.itemSubAdd = () => { const i = document.getElementById('itSN'), t = i ? i.value.trim() : ''; if (!t) return; itemSubsPut((L) => L.concat({ id: uid(), t: t.slice(0, 200), d: false })); i.value = ''; i.focus(); };
 A.itemSubTog = (d) => itemSubsPut((L) => L.map((x) => x.id === d.s ? Object.assign({}, x, { d: !x.d }) : x));
