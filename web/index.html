@@ -1768,7 +1768,7 @@ body.tpage #scrim{display:none!important}
 .desk #sheet.tpage{left:236px;right:0;top:0;bottom:0;transform:none;width:auto;max-width:none;max-height:none;border-radius:0;padding:18px 32px 48px}
 #sheet.tpage>*{max-width:720px;margin-left:auto;margin-right:auto}
 #sheet.tpage .tp-top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-#sheet.tpage .tp-back{font-size:22px;line-height:1}
+#sheet.tpage .tp-back{font-size:22px;line-height:1}#sheet.tpage .tp-x{margin-left:auto;flex:none;font-size:24px;line-height:1}.tpv-mi .tpv-mx{margin-left:auto;font-size:20px}
 #sheet.tpage h2.tp-h{font-size:clamp(26px,4vw,38px);line-height:1.12;margin:6px auto 14px;overflow-wrap:anywhere}
 
 .tbg{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
@@ -5567,7 +5567,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.17.31';
+const APP_V = '2026.12.17.32';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -8261,7 +8261,7 @@ const x = id && S[id], sh = $('#sheet'); if (!x || !sh) return;
 const a = areaOf(x.area);
 sh.classList.add('tpage'); document.body.classList.add('tpage');
 const g = sh.querySelector('.sgrab'); if (g) g.remove();
-sh.insertAdjacentHTML('afterbegin', `<div class="tp-top"><button class="ib tp-back" data-a="closeSheet" aria-label="Назад">‹</button><span class="k">${esc(a ? a.name : 'Справа').toUpperCase()}</span></div>`);
+sh.insertAdjacentHTML('afterbegin', `<div class="tp-top"><button class="ib tp-back" data-a="closeSheet" aria-label="Назад">‹</button><span class="k">${esc(a ? a.name : 'Справа').toUpperCase()}</span><button class="ib tp-x" data-a="closeSheet" aria-label="Закрити" title="Закрити">×</button></div>`);
 const h = document.getElementById('tH2'); if (h) { h.textContent = x.title; h.classList.add('tp-h'); }
 sh.scrollTop = 0;
 }; }
@@ -9863,7 +9863,7 @@ try {
 const sh = document.getElementById('sheet'); if (!sh || !sh.classList.contains('tpv') || sh.querySelector('.tpv-mini')) return r;
 const hero = sh.querySelector('.tpv-hero'); if (!hero) return r;
 const m = document.createElement('div'); m.className = 'tpv-mini'; m.setAttribute('aria-hidden', 'true');
-m.innerHTML = '<div class="tpv-mi"><button type="button" class="tpv-mb" data-a="closeSheet" tabindex="-1" aria-label="Назад">‹</button><span class="tpv-mt"><b></b><small></small></span></div>';
+m.innerHTML = '<div class="tpv-mi"><button type="button" class="tpv-mb" data-a="closeSheet" tabindex="-1" aria-label="Назад">‹</button><span class="tpv-mt"><b></b><small></small></span><button type="button" class="tpv-mb tpv-mx" data-a="closeSheet" tabindex="-1" aria-label="Закрити">×</button></div>';
 const fill = () => { const t = document.getElementById('tTitle'), tp = hero.querySelector('.tpv-top'), pg = hero.querySelector('.tpv-prog'); m.querySelector('b').textContent = (t && t.value.trim()) || 'Справа'; m.querySelector('small').textContent = [tp && tp.textContent, pg && pg.textContent].filter(Boolean).join(' · '); };
 fill(); sh.prepend(m);
 const t = document.getElementById('tTitle'); if (t) t.addEventListener('input', fill);
