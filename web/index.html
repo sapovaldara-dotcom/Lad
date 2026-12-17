@@ -5567,7 +5567,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.17.35';
+const APP_V = '2026.12.17.36';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -5691,6 +5691,12 @@ const FS = plug('Filesystem'); if (!FS) return;
 try { const r = await FS.readdir({ path: 'www', directory: 'DATA' }); for (const f of r.files || []) { const n = typeof f === 'string' ? f : f.name; if (n && n !== String(keep)) await FS.rmdir({ path: 'www/' + n, directory: 'DATA', recursive: true }); } } catch (e) {}
 }
 let updBusy = false;
+/* GitHub віддає файл із кешу до 5 хвилин; беремо адресу саме останнього коміту — тоді оновлення приходить одразу */
+async function rawFresh(src) {
+const m = /^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.*)$/.exec(String(src || '')); if (!m) return src;
+try { const j = await getRes(`https://api.github.com/repos/${m[1]}/${m[2]}/commits/${m[3]}`, 'json', 'no-cache'); if (j && /^[0-9a-f]{40}$/.test(j.sha || '')) return `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${j.sha}/${m[4]}`; } catch (e) {}
+return src;
+}
 async function updCheck(manual) {
 const FS = plug('Filesystem'), WV = plug('WebView');
 if (!FS || !WV) { if (manual) toast('Оновлення працюють лише в застосунку'); return; }
@@ -5698,7 +5704,7 @@ if (updBusy) return; updBusy = true;
 try {
 const cur = BUILD;
 if (!cur || !cur.src) { if (manual) toast('Не знайшла адресу оновлень'); return; }
-const [remote, local] = await Promise.all([getRes(cur.src + 'index.html', 'text', 'no-cache'), getRes('index.html', 'text')]);
+const fsrc = await rawFresh(cur.src), [remote, local] = await Promise.all([getRes(fsrc + 'index.html', 'text', 'no-cache'), getRes('index.html', 'text')]);
 if (!remote) { if (manual) toast('Немає звʼязку з GitHub, спробую пізніше'); return; }
 if (!/window\.__lad = \{/.test(remote) || !/<\/html>\s*$/.test(remote)) { if (manual) toast('Оновлення не завантажилось повністю, спробую пізніше'); return; }
 if (local && remote === local) { if (manual) toast('У вас остання версія'); return; }
