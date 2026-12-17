@@ -3480,7 +3480,7 @@ else open.push(d);
 }
 h += '</div>' + (open.length ? '<div style="height:12px"></div>' : '');
 open.forEach((d, j) => {
-const dd = parseD(d), wi = (dd.getDay() + 6) % 7, col = pc(d === t ? '#C8742A' : DAYC[j % DAYC.length]), ink = inkFor(col);
+const dd = parseD(d), wi = (dd.getDay() + 6) % 7, col = mixHex(pc(d === t ? '#C8742A' : DAYC[j % DAYC.length]), paperHex(), d === t ? 0.5 : 0.38), ink = inkFor(col);
 const it = itemsOn(d), plan = it.filter((x) => x.time || x.g), tk = all('task').filter((x) => x.date === d);
 h += `<div class="btabrow" style="--p:${prev}"><span class="btab" style="left:${[20, 196, 96, 228, 40, 170, 110][j % 7]}px">${TAB(150, 22, col)}<span style="color:${ink}">${WDS[wi]} ${pad(dd.getDate())}${d === t ? ' · СЬОГОДНІ' : ''}</span></span></div><div class="wbody" style="background:${col};color:${ink}"><div><span class="wl">АГЕНДА</span>${plan.map((x) => `<button class="wi" ${itemAct(x)}><b class="m11" style="width:40px;font-weight:600">${esc(x.time || 'день')}</b><span>${esc(x.title)}${x.g ? ' <b class="gb">G</b>' : ''}</span></button>`).join('') || '<span class="wi" style="opacity:.6">вільно</span>'}</div><div style="border-left:1px solid ${ink === INK ? 'rgba(29,18,14,.3)' : 'rgba(243,229,194,.3)'};padding-left:12px"><span class="wl">ЗРОБЛЕНО</span>${tk.map((x) => `<button class="wi" data-a="toggle" data-id="${esc(x.id)}"><b class="m11" style="width:14px">${x.done ? '☑' : '☐'}</b><span${x.done ? ' style="text-decoration:line-through;opacity:.7"' : ''}>${esc(x.title)}</span></button>`).join('') || '<span class="wi" style="opacity:.6">поки нічого</span>'}<button class="wi" data-a="newTask" data-date="${d}" style="opacity:.8"><b class="m11" style="width:14px">+</b><span>справа</span></button></div></div>`;
 prev = col;
@@ -5567,7 +5567,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.17.29';
+const APP_V = '2026.12.17.30';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -10594,6 +10594,23 @@ document.addEventListener('change', (e) => { if (e.target && (e.target.id === 't
 const fvJust = (x) => !!(ui.fvJust && ui.fvJust[x.id] && Date.now() - ui.fvJust[x.id] < 1100);
 { const fvT0 = A.toggle; A.toggle = function (d) { const x = S[d.id], go = !!(x && x.k === 'task' && !x.done); if (go) { ui.fvJust = ui.fvJust || {}; ui.fvJust[d.id] = Date.now(); } const r = fvT0.apply(this, arguments); try { const y = S[d.id]; if (go && !(y && y.done)) delete ui.fvJust[d.id]; else if (go) setTimeout(() => { if (ui.fvJust && Date.now() - (ui.fvJust[d.id] || 0) >= 1100) delete ui.fvJust[d.id]; render(true); }, 1150); } catch (e) {} return r; }; }
 document.addEventListener('toggle', (e) => { const t = e.target; if (t && t.classList && t.classList.contains('w-varch')) ui.fvOpen = t.open; }, true);
+/* колір паперу поточної теми — щоб «папки» тижня були м'якими й у світлій, і в темній темі */
+function paperHex() { try { const t = document.createElement('i'); t.style.color = 'var(--paper)'; t.style.display = 'none'; document.body.appendChild(t); const c = getComputedStyle(t).color; t.remove(); const m = c.match(/[\d.]+/g); if (m && m.length >= 3) return '#' + m.slice(0, 3).map((x) => Math.round(Number(x)).toString(16).padStart(2, '0')).join(''); } catch (e) {} return '#F6F3EE'; }
+/* плавна зміна Рік / Місяць / Тиждень / День і гортання періодів */
+function calAnim(kind) {
+if (reduceMotion()) return;
+const v = document.getElementById('view'), z = v && v.querySelector('[data-a="calZoom"]'), sec = z && z.closest('.sec'); if (!sec) return;
+const els = []; let on = false; for (const el of sec.parentNode.children) { if (on) els.push(el); if (el === sec) on = true; }
+const from = kind === 'in' ? 'translateY(14px)' : kind === 'out' ? 'translateY(-14px)' : kind === 'next' ? 'translateX(26px)' : 'translateX(-26px)';
+els.forEach((el) => { try { el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' }); } catch (e) {} });
+v.querySelectorAll('.ttop h1, .ttop .k').forEach((el) => { try { el.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' }); } catch (e) {} });
+const on2 = v.querySelector('.seg button.on[data-a="calZoom"]'); if (on2) { try { on2.animate([{ transform: 'scale(.92)', opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); } catch (e) {} }
+}
+{ const ZO = ['year', 'month', 'week', 'day'];
+const czW = A.calZoom; A.calZoom = function (d) { const a = ZO.indexOf((ui.cal || {}).zoom), b = ZO.indexOf(d.z); const r = czW.apply(this, arguments); if (a !== b) calAnim(b > a ? 'in' : 'out'); return r; };
+const cmW = A.calMove; A.calMove = function (d) { const r = cmW.apply(this, arguments); calAnim(Number(d.d) > 0 ? 'next' : 'prev'); return r; };
+const cdW = A.calDayOpen; if (cdW) A.calDayOpen = function () { const r = cdW.apply(this, arguments); calAnim('in'); return r; };
+const coW = A.calOpenMonth; if (coW) A.calOpenMonth = function () { const r = coW.apply(this, arguments); calAnim('in'); return r; }; }
 try { if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios'); } catch (e) {}
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, bkParse, bkPull, shareSave, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
