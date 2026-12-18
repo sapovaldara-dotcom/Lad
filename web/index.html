@@ -5570,7 +5570,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.18.32';
+const APP_V = '2026.12.18.33';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -8230,7 +8230,7 @@ return (a, b) => { for (const k of order) { const r = by[k](a, b); if (r) return
 MODS.ttable.view = (id) => {
 const u = ttUi(), L = ttList(id).sort(ttCmp(u)), glob = !id, multi = glob || u.all;
 let h = `<div class="tt-bar">${glob ? '' : `<div class="seg mseg"><button class="${!u.all ? 'on' : ''}" data-a="ttSet" data-k="all" data-v="">Ця сфера</button><button class="${u.all ? 'on' : ''}" data-a="ttSet" data-k="all" data-v="1">Усі сфери</button></div>`}<span class="tt-gk">Групувати</span><div class="seg mseg"><button class="${u.grp === 'st' ? 'on' : ''}" data-a="ttSet" data-k="grp" data-v="st">Статус</button><button class="${u.grp === 'pr' ? 'on' : ''}" data-a="ttSet" data-k="grp" data-v="pr">Пріоритет</button><button class="${u.grp === 'mgr' ? 'on' : ''}" data-a="ttSet" data-k="grp" data-v="mgr">Люди</button><button class="${!u.grp ? 'on' : ''}" data-a="ttSet" data-k="grp" data-v="">Без груп</button></div><button class="pchip${u.done ? ' on' : ''}" data-a="ttSet" data-k="done" data-v="${u.done ? '' : '1'}" aria-pressed="${!!u.done}">${u.done ? '✓ ' : ''}Виконані</button></div>`;
-h += `${ttFiltBar()}<div class="tt-add"><input class="inp" id="ttNew" placeholder="Нова справа${multi ? '' : ' у цю сферу'}" data-enter="ttAdd" maxlength="200">${glob ? areaSelect('ttArea', ui.ttArea || '') : ''}<button class="btn fill tt-plus" data-a="ttAdd" data-area="${esc(id)}" aria-label="Додати справу"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>`;
+h += `${ttFiltBar()}<div class="tt-add"><input class="inp" id="ttNew" placeholder="Нова справа${multi ? '' : ' у цю сферу'}" data-enter="ttAdd" maxlength="200">${glob ? areaSelect('ttArea', ui.ttArea || '') : ''}<button class="btn fill tt-plus" data-a="ttAddFull" data-area="${esc(id)}" aria-label="Нова справа з усіма налаштуваннями" title="Відкрити всі налаштування (Enter — додати швидко)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>`;
 if (!L.length) return h + '<p class="empty">Справ поки немає. Додайте першу вище: статус, пріоритет і дедлайн можна поставити просто в таблиці.</p>';
 const arr = (k) => (u.sort === k ? ' ↓' : '');
 const head = `<thead><tr><th class="tt-ck"></th><th><button data-a="ttSort" data-k="title">Справа${arr('title')}</button></th><th><button data-a="ttSort" data-k="st">Статус${arr('st')}</button></th><th><button data-a="ttSort" data-k="pr">Пріоритет${arr('pr')}</button></th><th class="tt-rph">Повтор</th><th><button data-a="ttSort" data-k="mgr">Люди${arr('mgr')}</button></th><th><button data-a="ttSort" data-k="due">Дедлайн${arr('due')}</button></th></tr></thead>`;
@@ -8251,6 +8251,13 @@ const t = val('ttNew').trim(); if (!t) return toast('Напишіть справ
 const area = (d && d.area) || (route().name === 'area' ? String(route().arg || '').split('/')[0] : document.getElementById('ttArea') ? (ui.ttArea = val('ttArea')) : '') || '';
 put('t-' + uid(), { k: 'task', kind: 'task', title: t.slice(0, 200), area, date: '', time: '', remind: -1, focus: '', done: false, created: Date.now(), subs: [], st: '', pr: '', due: '' });
 render(true); setTimeout(() => { const i = document.getElementById('ttNew'); if (i) i.focus(); }, 50);
+};
+A.ttAddFull = (d) => {
+const i = document.getElementById('ttNew'), t = i ? i.value.trim() : '';
+const area = (d && d.area) || (route().name === 'area' ? String(route().arg || '').split('/')[0] : document.getElementById('ttArea') ? (ui.ttArea = val('ttArea')) : '') || '';
+if (i) i.value = '';
+sheetTask('', { title: t.slice(0, 200), area, kind: 'task' });
+setTimeout(() => { const f = document.getElementById('tTitle'); if (f && !t) f.focus(); }, 80);
 };
 A.ttPick = (d) => {
 const x = S[d.id]; if (!x) return;
