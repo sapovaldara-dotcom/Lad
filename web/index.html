@@ -5570,7 +5570,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.18.11';
+const APP_V = '2026.12.18.12';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -11104,7 +11104,25 @@ function tdyChips() {
 if (isDesk()) return;
 document.querySelectorAll('#view .w-vlist .w-vt').forEach((t) => { const sc = t.querySelector('.w-vtt > b .subc'); if (!sc) return; let g = t.querySelector('.w-vtt > .tbg'); if (!g) { g = document.createElement('span'); g.className = 'tbg'; t.querySelector('.w-vtt').appendChild(g); } g.insertBefore(sc, g.firstChild); });
 }
-{ const arP = afterRender; afterRender = function () { const r = arP.apply(this, arguments); try { tdyPack(); tdyChips(); } catch (e) {} return r; }; }
+/* «Сьогодні» без зайвого: у нагадуваннях — ні робочих справ, ні тих, що вже в сценаріях дня; порожні «Звички» не показуємо; чипи «сьогодні» й «Середній/Низький» — зайві */
+function tdyTrim() {
+if (FIN() || route().name !== 'today') return;
+const v = document.getElementById('view'); if (!v) return;
+const t = today(), focus = new Set(all('task').filter((x) => x.focus === t).map((x) => x.id)), work = new Set(areas().filter((a) => workOf(a) || isWorkName(a)).map((a) => a.id));
+const kOf = (sh) => { const k = sh.querySelector('.k'); return k ? k.textContent.trim().toUpperCase() : ''; };
+const heads = [...v.querySelectorAll('.sh')];
+const rem = heads.find((h) => kOf(h).startsWith('НАГАДУВАННЯ'));
+if (rem) { const sec = rem.nextElementSibling; if (sec && sec.classList.contains('sec')) {
+sec.querySelectorAll(':scope > .rem').forEach((r) => { const b = r.querySelector('[data-id]'), id = b && b.dataset.id, x = id && S[id]; if (x && x.k === 'task' && (work.has(x.area) || focus.has(id))) r.remove(); });
+const n = sec.querySelectorAll(':scope > .rem').length;
+if (!n) { rem.remove(); sec.remove(); } else { const k = rem.querySelector('.k'); if (k) k.textContent = k.textContent.replace(/\/\/\s*\d+/, '// ' + pad(n)); }
+} }
+const hb = heads.find((h) => kOf(h).startsWith('ЗВИЧКИ')); if (hb && !all('habit').length) { const sec = hb.nextElementSibling; hb.remove(); if (sec && sec.classList.contains('sec')) sec.remove(); }
+v.querySelectorAll('.tbg .tb-due').forEach((e) => { if (e.textContent.trim().toLowerCase() === 'сьогодні') e.remove(); });
+v.querySelectorAll('.tbg .tb-pr').forEach((e) => { if (/середній|низький/i.test(e.textContent)) e.remove(); });
+v.querySelectorAll('.tbg').forEach((g) => { if (!g.children.length) g.remove(); });
+}
+{ const arP = afterRender; afterRender = function () { const r = arP.apply(this, arguments); try { tdyPack(); tdyChips(); } catch (e) {} try { tdyTrim(); } catch (e) {} return r; }; }
 /* ===== повтор: у який день — тиждень (день тижня), місяць (число), рік (дата) ===== */
 function repFirst(r, from, o) {
 if (r === 'w' || r === 'w2') { let d = from; for (let i = 0; i < 7 && parseD(d).getDay() !== o.wd; i++) d = addD(d, 1); return d; }
