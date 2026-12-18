@@ -5570,7 +5570,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.18.30';
+const APP_V = '2026.12.18.31';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -10707,16 +10707,20 @@ A.shTkOff = (d) => { const x = S[d.id]; if (!x) return; const z = Object.assign(
 A.shTkNew = (d) => { const s = S[d.s]; if (!s) return; const id = 't-' + uid(); put(id, { k: 'task', kind: 'task', title: ('Віддати: ' + (s.title || s.client || 'зйомку')).slice(0, 200), area: s.area || '', due: s.deadline || '', date: '', done: false, shoot: d.s, created: Date.now() }); render(true); toast('Справу створено й привʼязано'); };
 A.shFromTask = (d) => { if (!S[d.id]) return; closeSheet(); setTimeout(() => A.shOpen({ id: d.id }), 60); };
 /* у вікні справи — до якої зйомки вона належить */
-function shField() {
+const shAreaOk = (area) => { if (!area) return true; const sa = shootArea(); return !!(sa && sa.id === area) || all('shoot').some((s) => s.area === area); };
+function shField(pick) {
 const ar = document.getElementById('tArea'); if (!ar || document.getElementById('tShoot')) return;
 const sh = all('shoot'); if (!sh.length || (ctx.kind && ctx.kind !== 'task')) return;
-const x = ctx.id ? S[ctx.id] : null, cur = (x && x.shoot) || '', area = ar.value;
+const x = ctx.id ? S[ctx.id] : null, cur = pick != null ? pick : (x && x.shoot) || '', area = ar.value;
+if (!cur && !shAreaOk(area)) return;
 const L = sh.filter((s) => s.id === cur || (s.stage !== 'done' && (!area || s.area === area))).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 if (!L.length && !cur) return;
 const lab = document.createElement('label'); lab.className = 'field'; lab.id = 'tShootF';
 lab.innerHTML = `<span>Зйомка${cur ? ` · <button type="button" class="lnk" data-a="shFromTask" data-id="${esc(cur)}">відкрити</button>` : ''}</span><select class="inp" id="tShoot"><option value="">— не привʼязана —</option>${L.map((s) => `<option value="${esc(s.id)}"${s.id === cur ? ' selected' : ''}>📷 ${esc(s.title || s.client || 'Зйомка')}${s.date ? ' · ' + fmtDay(s.date) : ''}</option>`).join('')}</select><small class="shf-n">Коли справу буде виконано, зйомка стане «Віддано».</small>`;
 const box = ar.closest('.field') || ar.parentNode; box.after(lab);
 }
+/* інша сфера (напр. «Робота») — поле «Зйомка» ховається; якщо справа була привʼязана, після збереження привʼязку знято */
+document.addEventListener('change', (e) => { if (!e.target || e.target.id !== 'tArea') return; try { const f = document.getElementById('tShootF'), prev = f && document.getElementById('tShoot') ? document.getElementById('tShoot').value : ''; if (f) f.remove(); if (shAreaOk(e.target.value)) { shField(prev); return; } if (prev) { const box = e.target.closest('.field') || e.target.parentNode, h = document.createElement('span'); h.id = 'tShootF'; h.hidden = true; h.innerHTML = '<select id="tShoot"><option value="" selected></option></select>'; box.after(h); } } catch (err) {} });
 { const tpdSh = tpvDecorate; tpvDecorate = function () { const r = tpdSh.apply(this, arguments); try { shField(); } catch (e) {} return r; }; }
 { const stSh = sheetTask; sheetTask = function () { const r = stSh.apply(this, arguments); setTimeout(() => { try { shField(); } catch (e) {} }, 30); return r; }; }
 /* ліки: відмітити вчорашнє — зранку на «Сьогодні» і завжди у вкладці «Ліки» */
