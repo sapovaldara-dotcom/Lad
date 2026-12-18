@@ -3964,8 +3964,8 @@ const base = A.toggle;
 A.toggle = (d) => {
 const x = S[d.id]; if (!x) return;
 if (x.k === 'task' && x.rep && !x.done) {
-const t = today(); let n = repNext(x.date || t, x.rep, x.repDay), g = 0;
-while (n && n <= t && g++ < 800) n = repNext(n, x.rep, x.repDay);
+const t = today(), rdx = repDaysOf(x) || x.repDay; let n = repNext(x.date || t, x.rep, rdx), g = 0;
+while (n && n <= t && g++ < 800) n = repNext(n, x.rep, rdx);
 const nid = 't-' + uid();
 put(nid, Object.assign({}, x, { date: n, done: false, doneAt: '', focus: '', fo: 0, created: Date.now(), repNext: '', repGen: 1, st: '', subs: subsFresh(x.subs), cnt: x.cnt ? { unit: x.cnt.unit || '', total: 0, log: [], tlog: [] } : null }));
 put(d.id, Object.assign({}, x, { repNext: nid }));
@@ -5570,7 +5570,7 @@ return b === l ? `Самооцінка стану (1–10) на початку: 
 }
 
 /* ===== standalone app mode: data on the phone, local notifications, self-update ===== */
-const APP_V = '2026.12.18.19';
+const APP_V = '2026.12.18.21';
 let BUILD = null;
 const FIN = () => !!((BUILD && BUILD.mode === 'fin') || /[?&]fin\b/.test(location.search));
 const PL = {};
@@ -9806,7 +9806,7 @@ if (Math.abs(k.dx) > w * .28 || (v > .5 && Math.abs(k.dx) > 30)) { nowSwap(k.dx 
 k.card.style.transition = 'transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .2s'; k.card.style.transform = ''; k.card.style.opacity = '';
 setTimeout(() => { k.card.style.transition = ''; }, 320);
 };
-document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end); window.addEventListener('blur', () => end()); document.addEventListener('visibilitychange', () => { if (document.hidden) end(); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') end(); });
 let p0 = null;
 document.addEventListener('pointerdown', (e) => { p0 = e.target.closest && e.target.closest('#nwCard') ? { x: e.clientX, y: e.clientY } : null; }, true);
 document.addEventListener('pointerup', (e) => { if (!p0) return; const c = $('#nwCard'); if (c && Math.hypot(e.clientX - p0.x, e.clientY - p0.y) > 10) c.dataset.drag = String(Date.now()); p0 = null; }, true);
@@ -10335,6 +10335,7 @@ if (R.touch) { const r = R; r.t = setTimeout(() => { if (R === r) start(r); }, 3
 let raf = 0;
 document.addEventListener('pointermove', (e) => {
 if (!R || e.pointerId !== R.pid) return;
+if (!R.touch && R.on && e.buttons === 0) { end(e); return; }
 const dx = e.clientX - R.x, dy = e.clientY - R.y;
 if (!R.on) { if (R.touch) { if (Math.hypot(dx, dy) > 10) { clearTimeout(R.t); R = null; } return; } if (Math.hypot(dx, dy) < 7) return; R.cx = e.clientX; R.cy = e.clientY; start(R); }
 e.preventDefault();
@@ -10368,7 +10369,7 @@ else if (r.box.dataset.reo === 'dash') dashOrderSave(order);
 else if (r.box.dataset.reo === 'lists') order.forEach((id, i) => { const l = S[id]; if (l && l.o !== i) put(id, Object.assign({}, l, { o: i })); });
 setTimeout(() => { r.box.classList.remove('reo-on'); kidsOf(r).forEach((k) => { k.style.transition = ''; k.style.transform = ''; }); render(true); }, 260);
 };
-document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end); window.addEventListener('blur', () => end()); document.addEventListener('visibilitychange', () => { if (document.hidden) end(); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') end(); });
 document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-reo]'); if (b && Date.now() - Number(b.dataset.reoT || 0) < 450) { e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('[data-reo] > [data-rk]')) e.preventDefault(); });
 document.addEventListener('touchmove', (e) => { if (R && R.on) e.preventDefault(); }, { passive: false });
@@ -11150,7 +11151,9 @@ const sel = document.getElementById('tRep'); if (!sel) return;
 let x = document.getElementById('tRepX');
 if (!x) { x = document.createElement('div'); x.id = 'tRepX'; x.className = 'repx'; (sel.closest('.field,.inrow') || sel).after(x); }
 const r = sel.value, md = r === 'm' ? Number((document.getElementById('tRepDay') || {}).value) || ui.repMd || 0 : 0;
-x.innerHTML = repPickHTML(r, val('tDate') || today(), 'f', md);
+const rmd = r === 'm' && ctx.repByRem !== false ? remMonthDays(ctx.rems) : [];
+if (rmd.length) { const nx = repFirstDays(rmd, today()); x.innerHTML = `<p class="repx-n repx-rem">Повторюється щомісяця <b>${rmd.map((n) => n + '-го').join(', ')}</b> — за нагадуваннями вище.</p><p class="repx-n">Наступного разу: <b>${repDayLbl(nx)}</b> · <button type="button" class="txclr" data-a="repByRemOff">одне число замість цього</button></p>`; x.hidden = false; return; }
+x.innerHTML = repPickHTML(r, val('tDate') || today(), 'f', md) + (r === 'm' && remMonthDays(ctx.rems).length ? '<p class="repx-n"><button type="button" class="txclr" data-a="repByRemOn">повторювати за числами нагадувань</button></p>' : '');
 x.hidden = !r;
 }
 function repSetDate(d) { const i = document.getElementById('tDate'); if (!i) return; i.value = d; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); }
@@ -11339,7 +11342,7 @@ A.rmxMore = (d) => { const r = (ctx.rems || [])[Number(d.i)]; if (!r) return; co
 A.rmxLess = (d) => { const r = (ctx.rems || [])[Number(d.i)]; if (!r) return; const rp = rmxRep(), k = rp === 'm' ? 'md' : rp === 'w' || rp === 'w2' ? 'wd' : 'd', A0 = rmxVals(r, k).slice(); A0.splice(Number(d.j), 1); r[k + 's'] = A0; r[k] = A0[0]; rmxPaint(); rmxSave(); };
 function rmxHTML() {
 const L = ctx.rems || [], rp = rmxRep(), x = Object.assign({}, (ctx.id && S[ctx.id]) || {}, { rep: rp, date: val('tDate') || ((ctx.id && S[ctx.id]) || {}).date || '' }), nx = rmxNext(x, L);
-return `<span class="k rmx-k">НАГАДУВАННЯ З НАЗВОЮ${L.length ? ' · ' + L.length : ''}</span>${L.map((r, i) => rmxRow(r, i, rp)).join('')}<button type="button" class="pchip rmx-add" data-a="rmxAdd">+ ${L.length ? 'Ще нагадування' : 'Нагадування з назвою'}</button>${rp === 'm' && L.length ? '<p class="repx-n">Щомісяця у вказані числа. «+ ще число» — щоб те саме нагадування було кілька разів на місяць.</p>' : ''}${nx ? `<p class="repx-n">Найближче: <b>${repDayLbl(nx.d)}, ${esc(nx.r.t || '09:00')}</b>${nx.r.n ? ' — ' + esc(nx.r.n) : ''}</p>` : ''}`;
+return `<span class="k rmx-k">НАГАДУВАННЯ З НАЗВОЮ${L.length ? ' · ' + L.length : ''}</span>${L.map((r, i) => rmxRow(r, i, rp)).join('')}<button type="button" class="pchip rmx-add" data-a="rmxAdd">+ ${L.length ? 'Ще нагадування' : 'Нагадування з назвою'}</button>${rp === 'm' && L.length ? '<p class="repx-n">Щомісяця у вказані числа — і справа повторюється в ці ж числа. «+ ще число» — щоб те саме нагадування було кілька разів на місяць.</p>' : ''}${nx ? `<p class="repx-n">Найближче: <b>${repDayLbl(nx.d)}, ${esc(nx.r.t || '09:00')}</b>${nx.r.n ? ' — ' + esc(nx.r.n) : ''}</p>` : ''}`;
 }
 function rmxPaint() {
 const sel = document.getElementById('tRem') || document.getElementById('tRep'); if (!sel || !document.getElementById('tTitle')) return;
@@ -11423,6 +11426,17 @@ A.mergeOpen = () => { const id = ctx.id; if (!id || !S[id]) return toast('Спе
 A.mergeBack = () => { const id = ctx.mergeKeep; closeSheet(); if (id && S[id]) setTimeout(() => A.editTask({ id }), 260); };
 A.mergeDo = (d) => { const keep = ctx.mergeKeep, b = S[d.id]; if (!keep || !b) return; if (taskMerge(keep, d.id)) { closeSheet(); render(true); toast('Обʼєднано з «' + b.title + '»', true); setTimeout(() => A.editTask({ id: keep }), 300); } };
 { const osM = openSheet; openSheet = function () { const r = osM.apply(this, arguments); setTimeout(() => { try { const lk = document.getElementById('tLinks'); if (lk && ctx.id && S[ctx.id] && S[ctx.id].k === 'task' && !document.getElementById('mgBtn')) { const f = lk.closest('.field') || lk; const b = document.createElement('button'); b.type = 'button'; b.id = 'mgBtn'; b.className = 'pchip mg-btn'; b.dataset.a = 'mergeOpen'; b.textContent = '⤵ Обʼєднати з іншою справою'; f.after(b); } } catch (e) {} }, 0); return r; }; }
+/* ===== щомісячна справа повторюється в числа своїх нагадувань ===== */
+function remMonthDays(L) { const out = new Set(); (L || []).forEach((r) => rmxVals(r, 'md').forEach((v) => { const n = Number(v); if (n >= 1 && n <= 31) out.add(n); })); return [...out].sort((a, b) => a - b); }
+function repDaysOf(x) { if (!x || x.rep !== 'm') return null; if (x.repByRem !== false) { const d = remMonthDays(x.rems); if (d.length) return d; } return Array.isArray(x.repDays) && x.repDays.length ? x.repDays : null; }
+function repFirstDays(days, from) { let best = ''; for (const k of days) { const c = repFirst('m', from, { md: k }); if (!best || c < best) best = c; } return best || from; }
+{ const rnD = repNext; repNext = function (d, r, rd) { if (r === 'm' && Array.isArray(rd) && rd.length) { let best = ''; for (const k of rd) { const c = repFirst('m', addD(d, 1), { md: k }); if (!best || c < best) best = c; } return best; } return rnD.apply(this, arguments); }; }
+{ const roD = repOn; repOn = function (x, d) { const days = repDaysOf(x); if (days && x.date && d > x.date) { const b = parseD(d), L = lastDay(b.getFullYear(), b.getMonth()); return Math.round((b - parseD(x.date)) / 864e5) <= 400 && days.some((k) => b.getDate() === Math.min(k, L)); } return roD.apply(this, arguments); }; }
+A.repByRemOff = () => { ctx.repByRem = false; repXPaint(); };
+A.repByRemOn = () => { ctx.repByRem = true; repXPaint(); };
+{ const rsB = rmxSave; rmxSave = function () { const r = rsB.apply(this, arguments); try { if (val('tRep') === 'm') repXPaint(); } catch (e) {} return r; }; }
+{ const svB = A.saveTask; A.saveTask = function () { const byRem = ctx.repByRem, id0 = ctx.id, before = id0 ? null : new Set(Object.keys(S)), rem = remMonthDays(ctx.rems), isM = val('tRep') === 'm'; const r = svB.apply(this, arguments); try { let id = id0; if (!id && before) id = Object.keys(S).find((k) => !before.has(k) && S[k] && S[k].k === 'task'); const x = id && S[id]; if (x && isM) { const o = Object.assign({}, x, { repByRem: byRem === false ? false : true }); if (byRem !== false && rem.length) { o.repDays = rem; const cur = x.date || today(); const d0 = parseD(cur).getDate(); if (!rem.includes(Math.min(d0, 31)) || cur < today()) o.date = repFirstDays(rem, today()); } put(id, o); } } catch (e) {} return r; }; }
+{ const osB = openSheet; openSheet = function () { const r = osB.apply(this, arguments); setTimeout(() => { try { if (document.getElementById('tRep') && ctx && ctx.repByRem === undefined) { const x = ctx.id && S[ctx.id]; ctx.repByRem = x && x.repByRem === false ? false : true; if (document.getElementById('tRepX')) repXPaint(); } } catch (e) {} }, 5); return r; }; }
 try { if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('ios'); } catch (e) {}
 if (/github\.io$/.test(location.hostname)) { try { for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); } } catch (e) {} }
 window.__lad = { A, render, sync, syMeta, bkParse, bkPull, shareSave, put: (k, v) => put(k, v), qParse, carryList, whenFree, newsFrom, setNS(s, a) { sampleNS = s; assetsNS = a; }, get S() { return S; }, all, itemsOn, today, addD, get CSVS() { return CSVS; } };
